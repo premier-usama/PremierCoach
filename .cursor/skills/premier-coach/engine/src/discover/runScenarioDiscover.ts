@@ -41,6 +41,9 @@ function rankScenarioFile(path: string, primaryName: string): number {
   if (/newapinvoice/i.test(base)) {
     return 900;
   }
+  if (/expensespwa/i.test(base)) {
+    return 900;
+  }
   if (/scenario\.cs$/i.test(base)) {
     return 100;
   }
@@ -121,14 +124,30 @@ export async function runScenarioDiscover(
   const automationPaths = await client.listScopedPaths(automationScope);
   const allPaths = [...new Set([...areaPaths, ...automationPaths])];
   const area = target.scenarioAreaFolder.split("/").pop() ?? "AP";
-  const scenarioPaths = allPaths
+  let scenarioPaths = allPaths
     .filter((p) => matchesScenarioFile(p, area))
     .sort(
       (a, b) =>
         rankScenarioFile(b, target.primaryScenarioFileName) -
         rankScenarioFile(a, target.primaryScenarioFileName)
-    )
-    .slice(0, MAX_SCENARIO_FILES);
+    );
+
+  const primaryLower = target.primaryScenarioFileName.toLowerCase();
+  if (primaryLower && !primaryLower.includes("*")) {
+    const listedPrimary = scenarioPaths.find((p) =>
+      normalizePath(p).toLowerCase().endsWith(`/${primaryLower}`)
+    );
+    if (!listedPrimary) {
+      const constructed = `${areaScope}/${target.primaryScenarioFileName}`.replace(/\/+/g, "/");
+      const probe = await client.fetchFilesBatch([constructed]);
+      if ((probe.get(constructed) ?? "").length > 0) {
+        scenarioPaths = [constructed, ...scenarioPaths.filter((p) => p !== constructed)];
+        allPaths.push(constructed);
+      }
+    }
+  }
+
+  scenarioPaths = scenarioPaths.slice(0, MAX_SCENARIO_FILES);
 
   if (scenarioPaths.length === 0) {
     const prefix = scenarioAreaPrefix(target, connect).toLowerCase();
@@ -172,7 +191,9 @@ export async function runScenarioDiscover(
       commitId: connect.commitId,
       fullContent: true,
     });
-    if (p.toLowerCase().endsWith(target.primaryScenarioFileName.toLowerCase())) {
+    if (
+      normalizePath(p).toLowerCase().endsWith(`/${target.primaryScenarioFileName.toLowerCase()}`)
+    ) {
       parsedScenarios.push(parseScenarioCSharp(content, p));
     }
   }

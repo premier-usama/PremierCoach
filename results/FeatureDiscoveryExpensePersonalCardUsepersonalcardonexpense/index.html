@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Expense Personal Card — PremierCoach</title>
+  <link rel="stylesheet" href="./pc-workflow-assets/workflow-template.css" />
+  <style>
+    body { margin: 0; background: #e4ebf1; }
+    #pc-workflow-root { width: min(1180px, calc(100% - 32px)); margin: 16px auto; }
+    .pc-screen-guide {
+      width: min(1180px, calc(100% - 32px));
+      margin: 24px auto 48px;
+      padding: 0 0 24px;
+      font-family: system-ui, sans-serif;
+      color: #111;
+    }
+    .pc-screen-kicker { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: #456; margin: 0 0 0.25rem; }
+    .pc-screen-lead { max-width: 52rem; margin: 0 0 1rem; color: #333; }
+    .pc-screen-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .pc-screen-tab {
+      padding: 0.4rem 0.8rem;
+      border: 1px solid #444;
+      background: #fff;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .pc-screen-tab[aria-current="step"] { background: #1a4; color: #fff; border-color: #1a4; }
+    .pc-screen-panel {
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+    .pc-prereq { background: #f0f4ff; padding: 0.75rem; border-radius: 6px; margin-bottom: 1rem; }
+    .pc-prereq h4 { margin: 0 0 0.5rem; font-size: 0.95rem; }
+    .pc-control {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem;
+      margin: 0.5rem 0;
+      align-items: center;
+    }
+    .pc-control label { grid-column: 1 / -1; font-weight: 600; }
+    .pc-control input { padding: 0.4rem; border: 1px solid #999; border-radius: 4px; }
+    .pc-tip-btn {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      border: 1px solid #333;
+      background: #eef;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .pc-tooltip {
+      position: fixed;
+      max-width: min(420px, 90vw);
+      background: #222;
+      color: #fff;
+      padding: 0.75rem;
+      border-radius: 6px;
+      z-index: 100;
+      font-size: 0.9rem;
+    }
+    .pc-screen-shot { max-width: 100%; border: 1px solid #ccc; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div id="pc-workflow-root"></div>
+  <script type="application/json" id="pc-workflow-json">{"schemaVersion":"1.0","meta":{"dataStatus":"verified","sourceNote":"Content is based on Automation Staging PoC scenarios. Confirm field rules with your company procedures.","featureId":"expense-personal-card"},"feature":{"moduleName":"Expense Personal Card","featureName":"Expense Personal Card","description":"Primary path: Use personal card on expense. From the inbox you choose the company you are submitting expenses for and open drafts, items to send, or items in approval.","businessPurpose":"From the inbox you choose the company you are submitting expenses for and open drafts, items to send, or items in approval.","relatedModules":["Expense PWA","Approve AP Invoices","Credit Cards","Audit Report","Posted AP Invoices","Job"]},"prerequisites":[{"id":"req-company-on-the-expense-pwa-inbox-or-add-expe","name":"Company on the Expense PWA inbox or Add Expense screen","category":"Data entry","classification":"mandatory","description":"Required before you can complete this workflow.","explanation":"","screen":"Use personal card on expense","module":"Expense Personal Card","dependsOn":[]},{"id":"req-payment-card-set-to-your-personal-card-optio","name":"Payment Card set to your Personal Card option (for example Personal Card)","category":"Data entry","classification":"mandatory","description":"Required before you can complete this workflow.","explanation":"","screen":"Use personal card on expense","module":"Expense Personal Card","dependsOn":[]},{"id":"req-vendor-transaction-date-purchase-category-to","name":"Vendor, transaction date, purchase category, total, and line detail on Add Expense","category":"Data entry","classification":"mandatory","description":"Required before you can complete this workflow.","explanation":"","screen":"Use personal card on expense","module":"Expense Personal Card","dependsOn":[]},{"id":"req-job-when-submitting-a-job-based-multiline-ex","name":"Job when submitting a job-based multiline expense","category":"Data entry","classification":"conditional","description":"Needed only for certain paths.","explanation":"","screen":"Use personal card on expense","module":"Expense Personal Card","dependsOn":[]},{"id":"pr-you-are-provisioned-as-an-expense-pwa-user-wi","name":"You are provisioned as an Expense PWA user with access to the company you wil…","category":"Prerequisite","classification":"unspecified","description":"You are provisioned as an Expense PWA user with access to the company you will select.","explanation":"","screen":"Expense PWA inbox","module":"","dependsOn":[]},{"id":"pr-a-personal-card-option-appears-in-payment-car","name":"A Personal Card option appears in Payment Card — cards are assigned to your u…","category":"Prerequisite","classification":"unspecified","description":"A Personal Card option appears in Payment Card — cards are assigned to your user for the selected company (maintained in Premier credit card setup, not via a self-registration flow in these scenarios).","explanation":"","screen":"Add Expense","module":"","dependsOn":[]}],"workflow":{"startStepId":"start","steps":[{"id":"start","title":"Start","description":"","nodeType":"start","screen":"","expectedResult":""},{"id":"prep","title":"Personal card available for your user and company","description":"","nodeType":"action","screen":"","expectedResult":""},{"id":"expense-pwa","title":"Expense PWA","description":"","nodeType":"action","screen":"Expense PWA","expectedResult":""},{"id":"add-expense","title":"Add expense with Payment Card","description":"","nodeType":"action","screen":"Add expense with Payment Card","expectedResult":""},{"id":"send","title":"Send for approval","description":"","nodeType":"action","screen":"","expectedResult":""},{"id":"ap-decision","title":"AP approves or rejects","description":"","nodeType":"decision","screen":"","expectedResult":""},{"id":"pay","title":"Payment run and Credit Cards post","description":"","nodeType":"action","screen":"","expectedResult":""},{"id":"end","title":"Expense approved or closed","description":"","nodeType":"end","screen":"","expectedResult":""}],"connections":[{"id":"connection-1","from":"start","to":"prep","condition":"","kind":"primary"},{"id":"connection-2","from":"prep","to":"expense-pwa","condition":"","kind":"primary"},{"id":"connection-3","from":"expense-pwa","to":"add-expense","condition":"","kind":"primary"},{"id":"connection-4","from":"add-expense","to":"send","condition":"","kind":"primary"},{"id":"connection-5","from":"send","to":"ap-decision","condition":"","kind":"primary"},{"id":"connection-6","from":"ap-decision","to":"pay","condition":"Approved","kind":"primary"},{"id":"connection-7","from":"pay","to":"end","condition":"","kind":"primary"},{"id":"connection-8","from":"ap-decision","to":"end","condition":"Rejected","kind":"primary"}]},"scenarios":[{"id":"gl-personal-card-expense","title":"Submit a general-ledger expense paid with Personal Card","businessPurpose":"Record a single-line GL expense charged to your personal payment card and move it through approval to a paid, approved state.","description":"1. Open the Expense PWA and select your company if prompted on the inbox.\n2. Start a new expense and choose **Payment Card** **Personal Card**.\n3. Enter vendor, date, category, amount, and any receipt your company requires, then save.\n4. Review the line and **send for approval**.\n5. When accounts payable processes the invoice, they approve it in **Approve AP Invoices**, create and post a payment run if needed, and post from **Credit Cards** when that step applies.\n6. Return to the Expense PWA and confirm the expense is **approved**; AP staff confirm the invoice is **paid** on **Posted AP Invoices** where scenarios verify it.","whenToUse":"Actor: Employee using the Expense app","outcome":"The personal-card GL expense is approved in the Expense app and the related AP invoice reaches a paid status in the full happy-path scenario.","applicableStepIds":["start","prep","expense-pwa","add-expense","send","pay","end"]},{"id":"job-multiline-personal-card","title":"Submit a multiline job expense with Personal Card","businessPurpose":"Send a job-based expense with multiple lines using Personal Card and see how AP rejection flows back to the Expense app.","description":"1. Complete job setup your company requires before job expenses (staging references job and original estimates preparation).\n2. Open the Expense PWA, add a **multiline job expense**, and set **Payment Card** to **Personal Card**.\n3. Verify the summary section reflects all lines, then **send for approval**.\n4. An AP user opens **Approve AP Invoices** in Premier and **rejects** the invoice.\n5. In the Expense PWA, confirm the expense shows **rejected**, data matches expectations, and the expense is **closed**.","whenToUse":"Actor: Employee using the Expense app","outcome":"The multiline job expense with Personal Card is rejected at AP and the Expense app shows the rejected, closed status.","applicableStepIds":["prep","expense-pwa","add-expense","send","ap-decision","pay","end"]}],"explanations":[{"id":"e-prep","stepId":"prep","content":"Personal card available for your user and company","sequence":1},{"id":"e-expense-pwa","stepId":"expense-pwa","content":"Expense PWA","sequence":2},{"id":"e-add-expense","stepId":"add-expense","content":"Add expense with Payment Card\n\nOn Add Expense you describe the purchase, pick the payment card used (Personal Card for out-of-pocket spend), attach receipts when required, and add one or more expense lines.","sequence":3},{"id":"e-send","stepId":"send","content":"Send for approval","sequence":4},{"id":"e-ap-decision","stepId":"ap-decision","content":"AP approves or rejects","sequence":5},{"id":"e-pay","stepId":"pay","content":"Payment run and Credit Cards post","sequence":6}]}</script>
+  <script src="./pc-workflow-assets/sanitize.js"></script>
+  <script src="./pc-workflow-assets/adapter.js"></script>
+  <script src="./pc-workflow-assets/engine.js"></script>
+  <script src="./pc-workflow-assets/scenario-walkthrough.js"></script>
+  <script src="./pc-workflow-assets/render.js"></script>
+  <script src="./pc-workflow-assets/workflow-template.js"></script>
+  <script>
+    (function () {
+      var root = document.getElementById("pc-workflow-root");
+      if (root) PremierWorkflow.mount(root);
+    })();
+  </script>
+  
+  <section class="pc-screen-guide" id="pc-screen-guide" aria-labelledby="pc-screen-guide-title">
+    <p class="pc-screen-kicker">Screen guide</p>
+    <h2 id="pc-screen-guide-title">Premier screens and fields</h2>
+    <p class="pc-screen-lead">Wireframe-style reference for where to enter data. Tooltips describe what to prepare; they are not live Premier screens.</p>
+    <nav class="pc-screen-nav" aria-label="Screens"><button type="button" class="pc-screen-tab" data-goto="0" aria-current="step">Expense PWA inbox</button><button type="button" class="pc-screen-tab" data-goto="1" >Add Expense</button></nav>
+    
+    <section class="pc-screen-panel" data-screen-index="0" >
+      <header><h3>Expense PWA inbox</h3></header>
+      <aside class="pc-prereq"><h4>Prerequisites (where to fill)</h4><ul><li>You are provisioned as an Expense PWA user with access to the company you will select.</li></ul></aside>
+      <p class="pc-screen-narrative">From the inbox you choose the company you are submitting expenses for and open drafts, items to send, or items in approval.</p>
+      
+      <div class="pc-form-mock">
+        <div class="pc-control">
+          <label for="company-inbox">Company</label>
+          <input id="company-inbox" type="text" readonly aria-describedby="tip-company-inbox" />
+          <button type="button" class="pc-tip-btn" aria-label="Info for Company"
+            aria-controls="tip-company-inbox" data-tip="Company list for the signed-in expense user Before you start: Choose the company before creating or submitting expenses.">i</button>
+          <div id="tip-company-inbox" class="pc-tooltip" role="tooltip" hidden></div>
+        </div></div>
+    </section>
+
+    <section class="pc-screen-panel" data-screen-index="1" hidden>
+      <header><h3>Add Expense</h3></header>
+      <aside class="pc-prereq"><h4>Prerequisites (where to fill)</h4><ul><li>A Personal Card option appears in Payment Card — cards are assigned to your user for the selected company (maintained in Premier credit card setup, not via a self-registration flow in these scenarios).</li></ul></aside>
+      <p class="pc-screen-narrative">On Add Expense you describe the purchase, pick the payment card used (Personal Card for out-of-pocket spend), attach receipts when required, and add one or more expense lines.</p>
+      
+      <div class="pc-form-mock">
+        <div class="pc-control">
+          <label for="payment-card">Payment Card</label>
+          <input id="payment-card" type="text" readonly aria-describedby="tip-payment-card" />
+          <button type="button" class="pc-tip-btn" aria-label="Info for Payment Card"
+            aria-controls="tip-payment-card" data-tip="Personal Card and other cards assigned to you for the company Before you start: Select Personal Card when the expense was paid with your personal card.">i</button>
+          <div id="tip-payment-card" class="pc-tooltip" role="tooltip" hidden></div>
+        </div>
+
+        <div class="pc-control">
+          <label for="company-header">Company</label>
+          <input id="company-header" type="text" readonly aria-describedby="tip-company-header" />
+          <button type="button" class="pc-tip-btn" aria-label="Info for Company"
+            aria-controls="tip-company-header" data-tip="Expense company on the header">i</button>
+          <div id="tip-company-header" class="pc-tooltip" role="tooltip" hidden></div>
+        </div>
+
+        <div class="pc-control">
+          <label for="vendor">Vendor</label>
+          <input id="vendor" type="text" readonly aria-describedby="tip-vendor" />
+          <button type="button" class="pc-tip-btn" aria-label="Info for Vendor"
+            aria-controls="tip-vendor" data-tip="Vendor from staging expense test data">i</button>
+          <div id="tip-vendor" class="pc-tooltip" role="tooltip" hidden></div>
+        </div>
+
+        <div class="pc-control">
+          <label for="transaction-date">Transaction date</label>
+          <input id="transaction-date" type="text" readonly aria-describedby="tip-transaction-date" />
+          <button type="button" class="pc-tip-btn" aria-label="Info for Transaction date"
+            aria-controls="tip-transaction-date" data-tip="TransactionDate">i</button>
+          <div id="tip-transaction-date" class="pc-tooltip" role="tooltip" hidden></div>
+        </div>
+
+        <div class="pc-control">
+          <label for="purchase-category">Purchase category</label>
+          <input id="purchase-category" type="text" readonly aria-describedby="tip-purchase-category" />
+          <button type="button" class="pc-tip-btn" aria-label="Info for Purchase category"
+            aria-controls="tip-purchase-category" data-tip="PurchaseCategory">i</button>
+          <div id="tip-purchase-category" class="pc-tooltip" role="tooltip" hidden></div>
+        </div>
+
+        <div class="pc-control">
+          <label for="total">Total</label>
+          <input id="total" type="text" readonly aria-describedby="tip-total" />
+          <button type="button" class="pc-tip-btn" aria-label="Info for Total"
+            aria-controls="tip-total" data-tip="Total">i</button>
+          <div id="tip-total" class="pc-tooltip" role="tooltip" hidden></div>
+        </div>
+
+        <div class="pc-control">
+          <label for="memo">Memo</label>
+          <input id="memo" type="text" readonly aria-describedby="tip-memo" />
+          <button type="button" class="pc-tip-btn" aria-label="Info for Memo"
+            aria-controls="tip-memo" data-tip="Memo">i</button>
+          <div id="tip-memo" class="pc-tooltip" role="tooltip" hidden></div>
+        </div>
+
+        <div class="pc-control">
+          <label for="receipt">Receipt</label>
+          <input id="receipt" type="text" readonly aria-describedby="tip-receipt" />
+          <button type="button" class="pc-tip-btn" aria-label="Info for Receipt"
+            aria-controls="tip-receipt" data-tip="Receipt images or files when required">i</button>
+          <div id="tip-receipt" class="pc-tooltip" role="tooltip" hidden></div>
+        </div></div>
+    </section>
+  </section>
+  <script>
+    (function () {
+      var panels = [].slice.call(document.querySelectorAll(".pc-screen-panel"));
+      var navBtns = [].slice.call(document.querySelectorAll(".pc-screen-tab"));
+      function showScreen(i) {
+        panels.forEach(function (p, idx) { p.hidden = idx !== i; });
+        navBtns.forEach(function (b, idx) {
+          if (idx === i) b.setAttribute("aria-current", "step");
+          else b.removeAttribute("aria-current");
+        });
+      }
+      navBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () { showScreen(Number(btn.dataset.goto)); });
+      });
+      var openTip = null;
+      document.querySelectorAll(".pc-tip-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.getAttribute("aria-controls");
+          var tip = document.getElementById(id);
+          if (!tip) return;
+          if (openTip && openTip !== tip) openTip.hidden = true;
+          tip.textContent = btn.getAttribute("data-tip") || "";
+          var r = btn.getBoundingClientRect();
+          tip.style.left = Math.min(r.left, window.innerWidth - 440) + "px";
+          tip.style.top = r.bottom + 8 + "px";
+          tip.hidden = !tip.hidden;
+          openTip = tip.hidden ? null : tip;
+        });
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && openTip) { openTip.hidden = true; openTip = null; }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,618 @@
+{
+  "feature": "Expense Personal Card",
+  "defaultPath": "Use personal card on expense",
+  "screens": [
+    "Use personal card on expense",
+    "Posted AP Invoice",
+    "Audit Report"
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "label": "Start",
+      "type": "start"
+    },
+    {
+      "id": "prep",
+      "label": "Complete prerequisites on related screens",
+      "type": "action"
+    },
+    {
+      "id": "use-personal-card-on-expense",
+      "label": "Use personal card on expense",
+      "type": "screen"
+    },
+    {
+      "id": "post",
+      "label": "Post the batch",
+      "type": "action"
+    },
+    {
+      "id": "verify",
+      "label": "Confirm on audit report and Posted AP Invoices",
+      "type": "action"
+    },
+    {
+      "id": "end",
+      "label": "Complete",
+      "type": "end"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "prep"
+    },
+    {
+      "from": "prep",
+      "to": "use-personal-card-on-expense"
+    },
+    {
+      "from": "use-personal-card-on-expense",
+      "to": "post"
+    },
+    {
+      "from": "post",
+      "to": "verify"
+    },
+    {
+      "from": "verify",
+      "to": "end"
+    }
+  ],
+  "requiredData": [
+    {
+      "field": "Vendor, company, and invoice lines on New AP Invoice",
+      "required": true,
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "The expense is successfully approved with Payment Card",
+      "kind": "happy",
+      "steps": [
+        "Step 1: Log on to Expense PWA, Add GL based expense with single line and send for approval.",
+        "Open Web App.",
+        "Create a Payment Run and Post.",
+        "Post Payment from Credit Card Screen and Verify audit report.",
+        "Verify Invoice Status as Paid.",
+        "Verify Expense Status is Marked as Approved."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "The Personal Card Multiline Job expense is successfully Sent for Appr…",
+      "kind": "happy",
+      "steps": [
+        "Add Multiline Expense and Verify the Summary Section.",
+        "Open Web App and Verify the AP Invoice on Approve AP screen and Reject the Invoice.",
+        "Verify Expense Status as Rejected with verification of data and also verify the Closure of Expense."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "The Credit Card Single line Job expense is successfully Sent for Appr…",
+      "kind": "happy",
+      "steps": [
+        "Add Job.",
+        "Add Job Expense.",
+        "Verify the Data of Saved Expense.",
+        "Open Web App And Verify all the data and approve the invoice.",
+        "Verify OK check box is already on Bank Rec Screen.",
+        "Verify Expense is moved in  Approved list and Open with Readonly screen."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "The Credit Card Single line Job expense is successfully Sent for Appr…",
+      "kind": "happy",
+      "steps": [
+        "GetVendor Created for duplicate Vendor.",
+        "Get Configured Vendor Name on Bank Account.",
+        "Push Duplicate Bank feed in the System and Create a Job Expense.",
+        "Verify that Expense Opened in Pending Approval Screen is read only."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "The Error Messages appears on updating the Transaction Date and Total…",
+      "kind": "happy",
+      "steps": [
+        "Verify the Data of Saved Expense and Verification of error messages."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "BankFeed is Unreported on Unmatching the bank feed of Job expense",
+      "kind": "happy",
+      "steps": [
+        "Open PWA and Create Job Expense with bank Feed.",
+        "Verify the Data of Saved Expense and Unmatch the Bank Feed and Verify on Bank Feed Screen."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "User is able to Revise and Resubmit the Credit Card Single line Job e…",
+      "kind": "happy",
+      "steps": [
+        "Open PWA Expense APP and Add Job Expense with Amount greater than estimates.",
+        "Change the date of the image to current date.",
+        "Verify the Data of Saved Expense, Get Expense ID from database and Send it for approval.",
+        "Open Web App And Verify all the data and Verify the Error message on Approval due to over budget.",
+        "Verify Expense Status as Rejected with verification of Bankfeed is still attached.",
+        "Revise the Total amount and un match the bank feed and send it for approval.",
+        "Verification of Revision count from Database.",
+        "Open Web App And Verify all the data and approve the invoice."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "The Matching Expense is appearing for Bank Feed and User is able to m…",
+      "kind": "happy",
+      "steps": [
+        "Step 1: Log on to Expense PWA, Add GL based expense with single line.",
+        "Step 2: Add Another GLExpense based expense with single line.",
+        "Step 3: Create a Bank Feed in the System with same data."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "Sytem Auto Populate the data when user creates the expense from Bank …",
+      "kind": "happy",
+      "steps": [
+        "Step 1: Log on to Expense PWA,Push Bank Feed in the System.",
+        "Click on Bank Feed and Add Expense from there and Verify the fields are auto populated.",
+        "Verify the data of Expense from Not Sent screen."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "Multiline GL Expense is Approved",
+      "kind": "happy",
+      "steps": [
+        "Step 1: Log on to Expense PWA, Add GL based expense with single line and send for approval.",
+        "Change the date of the image to current date.",
+        "Push Bank Feed with Current date.",
+        "Open Web App with Default User.",
+        "Verify Expense Status is Marked as Approved."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "Multiline Job Expense is Approved",
+      "kind": "happy",
+      "steps": [
+        "Step 1: Log on to Expense PWA, Push BankFeed in System.",
+        "Step 2: Add Job based expense with single line and send for approval.",
+        "Open Web App.",
+        "Verify Expense Status is Marked as Approved."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "Business rules for GL Expense",
+      "kind": "happy",
+      "steps": [
+        "Step 1: Log on to Expense PWA, Add GL based expense with single line and send for approval."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    }
+  ],
+  "customerUsageScenarios": [
+    {
+      "id": "personalcardexpense",
+      "title": "The expense is successfully approved with Payment Card",
+      "actor": "Accounts Payable user",
+      "goal": "The expense is successfully approved with Payment Card",
+      "steps": [
+        "Step 1: Log on to Expense PWA, Add GL based expense with single line and send for approval.",
+        "Open Web App.",
+        "Create a Payment Run and Post.",
+        "Post Payment from Credit Card Screen and Verify audit report.",
+        "Verify Invoice Status as Paid.",
+        "Verify Expense Status is Marked as Approved."
+      ],
+      "outcome": "You achieve the intended result: the expense is successfully approved with Payment Card.",
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs#PersonalCardExpense",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "id": "personalcardjobexpensewithmultiline",
+      "title": "The Personal Card Multiline Job expense is successfully Sent for Appr…",
+      "actor": "Accounts Payable user",
+      "goal": "The Personal Card Multiline Job expense is successfully Sent for Approval and Rejected At AP",
+      "steps": [
+        "Add Multiline Expense and Verify the Summary Section.",
+        "Open Web App and Verify the AP Invoice on Approve AP screen and Reject the Invoice.",
+        "Verify Expense Status as Rejected with verification of data and also verify the Closure of Expense."
+      ],
+      "outcome": "You achieve the intended result: the Personal Card Multiline Job expense is successfully Sent for Approval and Rejected At AP.",
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs#PersonalCardJobExpenseWithMultiLine",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "id": "creditcardjobexpensewithautomatchbankfeed",
+      "title": "The Credit Card Single line Job expense is successfully Sent for Appr…",
+      "actor": "Accounts Payable user",
+      "goal": "The Credit Card Single line Job expense is successfully Sent for Approval for auto matched Bank Feed",
+      "steps": [
+        "Add Job.",
+        "Add Job Expense.",
+        "Verify the Data of Saved Expense.",
+        "Open Web App And Verify all the data and approve the invoice.",
+        "Verify OK check box is already on Bank Rec Screen.",
+        "Verify Expense is moved in  Approved list and Open with Readonly screen."
+      ],
+      "outcome": "You achieve the intended result: the Credit Card Single line Job expense is successfully Sent for Approval for auto matched Bank Feed.",
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs#CreditCardJobExpenseWithAutoMatchBankFeed",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "id": "creditcardjobexpensewithautomatchfromduplicateba",
+      "title": "The Credit Card Single line Job expense is successfully Sent for Appr…",
+      "actor": "Accounts Payable user",
+      "goal": "The Credit Card Single line Job expense is successfully Sent for Approval for auto matched Bank Feed",
+      "steps": [
+        "GetVendor Created for duplicate Vendor.",
+        "Get Configured Vendor Name on Bank Account.",
+        "Push Duplicate Bank feed in the System and Create a Job Expense.",
+        "Verify that Expense Opened in Pending Approval Screen is read only."
+      ],
+      "outcome": "You achieve the intended result: the Credit Card Single line Job expense is successfully Sent for Approval for auto matched Bank Feed.",
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs#CreditCardJobExpenseWithAutoMatchFromDuplicateBankFeed",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "id": "verifyerrormessagesonupdatedataofcreditcardjobex",
+      "title": "The Error Messages appears on updating the Transaction Date and Total…",
+      "actor": "Accounts Payable user",
+      "goal": "The Error Messages appears on updating the Transaction Date and Total Amount of Job expense with auto matched Bank Feed",
+      "steps": [
+        "Verify the Data of Saved Expense and Verification of error messages."
+      ],
+      "outcome": "The system behaves as expected for this rule: the Error Messages appears on updating the Transaction Date and Total Amount of Job expense with auto matched Bank Feed.",
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs#VerifyErrorMessagesOnUpdateDataOfCreditCardJobExpenseWithAttachedBankFeed",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "id": "unmatchtheattachedbankfeedofcreditcardjobexpense",
+      "title": "BankFeed is Unreported on Unmatching the bank feed of Job expense",
+      "actor": "Accounts Payable user",
+      "goal": "BankFeed is Unreported on Unmatching the bank feed of Job expense",
+      "steps": [
+        "Open PWA and Create Job Expense with bank Feed.",
+        "Verify the Data of Saved Expense and Unmatch the Bank Feed and Verify on Bank Feed Screen."
+      ],
+      "outcome": "BankFeed is Unreported on Unmatching the bank feed of Job expense.",
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs#UnMatchTheAttachedBankFeedOfCreditCardJobExpense",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "id": "verifyreviseandresubmitofcreditcardjobexpensewit",
+      "title": "User is able to Revise and Resubmit the Credit Card Single line Job e…",
+      "actor": "Accounts Payable user",
+      "goal": "User is able to Revise and Resubmit the Credit Card Single line Job expense with Matching Bank Feed",
+      "steps": [
+        "Open PWA Expense APP and Add Job Expense with Amount greater than estimates.",
+        "Change the date of the image to current date.",
+        "Verify the Data of Saved Expense, Get Expense ID from database and Send it for approval.",
+        "Open Web App And Verify all the data and Verify the Error message on Approval due to over budget.",
+        "Verify Expense Status as Rejected with verification of Bankfeed is still attached.",
+        "Revise the Total amount and un match the bank feed and send it for approval.",
+        "Verification of Revision count from Database.",
+        "Open Web App And Verify all the data and approve the invoice."
+      ],
+      "outcome": "User is able to Revise and Resubmit the Credit Card Single line Job expense with Matching Bank Feed.",
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs#VerifyReviseAndResubmitOfCreditCardJobExpenseWithAutoMatchBankFeed",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "id": "verifymatchingexpenseonbankfeedscreen",
+      "title": "The Matching Expense is appearing for Bank Feed and User is able to m…",
+      "actor": "Accounts Payable user",
+      "goal": "The Matching Expense is appearing for Bank Feed and User is able to match the expense from there",
+      "steps": [
+        "Step 1: Log on to Expense PWA, Add GL based expense with single line.",
+        "Step 2: Add Another GLExpense based expense with single line.",
+        "Step 3: Create a Bank Feed in the System with same data."
+      ],
+      "outcome": "The Matching Expense is appearing for Bank Feed and User is able to match the expense from there.",
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs#VerifyMatchingExpenseOnBankFeedScreen",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "id": "addexpensefrombankfeedscreen",
+      "title": "Sytem Auto Populate the data when user creates the expense from Bank …",
+      "actor": "Accounts Payable user",
+      "goal": "Sytem Auto Populate the data when user creates the expense from Bank Feed Screen ",
+      "steps": [
+        "Step 1: Log on to Expense PWA,Push Bank Feed in the System.",
+        "Click on Bank Feed and Add Expense from there and Verify the fields are auto populated.",
+        "Verify the data of Expense from Not Sent screen."
+      ],
+      "outcome": "Sytem Auto Populate the data when user creates the expense from Bank Feed Screen .",
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs#AddExpenseFromBankFeedScreen",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "id": "multilineglexpense",
+      "title": "Multiline GL Expense is Approved",
+      "actor": "Accounts Payable user",
+      "goal": "Multiline GL Expense is Approved",
+      "steps": [
+        "Step 1: Log on to Expense PWA, Add GL based expense with single line and send for approval.",
+        "Change the date of the image to current date.",
+        "Push Bank Feed with Current date.",
+        "Open Web App with Default User.",
+        "Verify Expense Status is Marked as Approved."
+      ],
+      "outcome": "Multiline GL Expense is Approved.",
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs#MultiLineGLExpense",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "id": "multilinejobexpense",
+      "title": "Multiline Job Expense is Approved",
+      "actor": "Accounts Payable user",
+      "goal": "Multiline Job Expense is Approved",
+      "steps": [
+        "Step 1: Log on to Expense PWA, Push BankFeed in System.",
+        "Step 2: Add Job based expense with single line and send for approval.",
+        "Open Web App.",
+        "Verify Expense Status is Marked as Approved."
+      ],
+      "outcome": "Multiline Job Expense is Approved.",
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs#MultiLineJobExpense",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "id": "verifybusinessrulesforglexpense",
+      "title": "Business rules for GL Expense",
+      "actor": "Accounts Payable user",
+      "goal": "Business rules for GL Expense",
+      "steps": [
+        "Step 1: Log on to Expense PWA, Add GL based expense with single line and send for approval."
+      ],
+      "outcome": "Business rules for GL Expense.",
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs#VerifyBusinessRulesForGLExpense",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    }
+  ],
+  "mockupScreens": [
+    {
+      "id": "use-personal-card-on-expense",
+      "title": "Use personal card on expense",
+      "order": 1,
+      "narrative": "On **New AP Invoice** you enter vendor invoices, link subcontracts or purchase orders when needed, and post a batch. After posting, review the **audit report**, then confirm the invoice on **Posted AP Invoices**. You can pay from New AP Invoice or follow up on Posted AP Invoices for memos, revisions, and reversals.",
+      "prerequisites": [
+        {
+          "text": "AP Invoice test data — PrepareTestData loads vendor, company, and batch fields from PoC TestData (Automation Staging).",
+          "sources": [
+            {
+              "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs",
+              "branch": "Staging",
+              "commit": "35305"
+            }
+          ]
+        }
+      ],
+      "controls": []
+    }
+  ],
+  "sources": [
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/TaskLogReportScenario.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestComponents/Screens/TasksPWA/TaskLogReportCriteriaTestComponent.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestComponents/Screens/TasksPWA/TaskLogReportOuputTestComponent.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/TasksPWAScenarios.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestComponents/Screens/ExpensePWA/ExpenseRegistryReportCriteriaTestComponent.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/Contracts/TestData/TasksPWA/ITasksTestData.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestComponents/Screens/TasksPWA/TasksTestComponentPWA.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/ScreenElements/PWA/TasksPWAElements.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestData/TasksPWA/TasksTestData.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/Contracts/TestData/AP/INewAPInvoicesTestData.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestData/AP/NewAPInvoicesTestData.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestComponents/Screens/AP/NewAPInvoicesTestComponent.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/ScreenElements/AccountsPayable/NewAPInvoicesElements.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/Core/Utilities/PWAppList.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    }
+  ]
+}

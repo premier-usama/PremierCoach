@@ -18,10 +18,15 @@ const AREA_ALIASES: Record<string, string> = {
   gl: "GL",
   te: "TE",
   subcontract: "Subcontract",
+  pwa: "PWA",
+  expense: "PWA",
+  expenses: "PWA",
+  "expense app": "PWA",
 };
 
 const PRIMARY_SCENARIO: Record<string, string> = {
   AP: "NewAPInvoicesScenario.cs",
+  PWA: "ExpensesPWAScenarios.cs",
 };
 
 export function parseModuleRequest(prompt: string, creationMethod?: string): ModuleTarget {
@@ -74,6 +79,21 @@ function parseFeatureRequestFromPrompt(
       "New AP Invoice",
       "NewAPInvoicesScenario",
       "AccountsPayable",
+    ];
+  }
+
+  const expensePwa =
+    text.includes("expense") &&
+    (text.includes("pwa") || text.includes("personal card") || text.includes("payment card"));
+
+  if (expensePwa) {
+    featureName = "Expense Personal Card";
+    defaultPath = creationMethod?.trim() || "Use personal card on expense";
+    searchKeywords = [
+      "ExpensesPWAScenarios",
+      "PersonalCard",
+      "ExpensePWA",
+      "PaymentCard",
     ];
   }
 

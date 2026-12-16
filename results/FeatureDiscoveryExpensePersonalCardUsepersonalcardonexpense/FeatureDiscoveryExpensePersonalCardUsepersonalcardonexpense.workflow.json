@@ -1,0 +1,351 @@
+{
+  "feature": "Expense Personal Card",
+  "defaultPath": "Use personal card on expense",
+  "screens": [
+    "Expense PWA",
+    "Approve AP Invoices",
+    "Credit Cards",
+    "Audit Report",
+    "Posted AP Invoices",
+    "Job"
+  ],
+  "nodes": [
+    { "id": "start", "label": "Start", "type": "start" },
+    { "id": "prep", "label": "Personal card available for your user and company", "type": "action" },
+    { "id": "expense-pwa", "label": "Expense PWA", "type": "screen" },
+    { "id": "add-expense", "label": "Add expense with Payment Card", "type": "screen" },
+    { "id": "send", "label": "Send for approval", "type": "action" },
+    { "id": "ap-decision", "label": "AP approves or rejects", "type": "decision" },
+    { "id": "pay", "label": "Payment run and Credit Cards post", "type": "action" },
+    { "id": "end", "label": "Expense approved or closed", "type": "end" }
+  ],
+  "edges": [
+    { "from": "start", "to": "prep" },
+    { "from": "prep", "to": "expense-pwa" },
+    { "from": "expense-pwa", "to": "add-expense" },
+    { "from": "add-expense", "to": "send" },
+    { "from": "send", "to": "ap-decision" },
+    { "from": "ap-decision", "to": "pay", "label": "Approved" },
+    { "from": "pay", "to": "end" },
+    { "from": "ap-decision", "to": "end", "label": "Rejected" }
+  ],
+  "requiredData": [
+    {
+      "field": "Company on the Expense PWA inbox or Add Expense screen",
+      "required": true,
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/Contracts/TestData/ExpensePWA/IExpenseTestDataPWA.cs",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "field": "Payment Card set to your Personal Card option (for example Personal Card)",
+      "required": true,
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/ScreenElements/PWA/ExpensePWAElements.cs",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "field": "Vendor, transaction date, purchase category, total, and line detail on Add Expense",
+      "required": true,
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/Contracts/TestData/ExpensePWA/IExpenseTestDataPWA.cs",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "field": "Job when submitting a job-based multiline expense",
+      "required": false,
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs#PersonalCardJobExpenseWithMultiLine",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "GL expense with Personal Card through approval and payment",
+      "kind": "happy",
+      "steps": [
+        "Log on to the Expense PWA and add a general-ledger expense with a single line.",
+        "Choose Payment Card Personal Card and complete required header and line fields.",
+        "Send the expense for approval.",
+        "In Premier, approve the related AP invoice, run payment, and post from Credit Cards when your process requires it.",
+        "Confirm the expense shows as approved and the AP invoice is paid where scenarios verify status."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "Multiline job expense with Personal Card rejected at AP",
+      "kind": "alternate",
+      "steps": [
+        "Ensure the job and estimates prerequisites your company uses are in place.",
+        "Add a multiline job expense in the Expense PWA with Payment Card Personal Card.",
+        "Send for approval and confirm summary amounts.",
+        "From Premier, open Approve AP Invoices and reject the invoice.",
+        "Confirm the expense status is rejected and the expense is closed per staging expectations."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    }
+  ],
+  "customerUsageScenarios": [
+    {
+      "id": "gl-personal-card-expense",
+      "title": "Submit a general-ledger expense paid with Personal Card",
+      "actor": "Employee using the Expense app",
+      "goal": "Record a single-line GL expense charged to your personal payment card and move it through approval to a paid, approved state.",
+      "steps": [
+        "Open the Expense PWA and select your company if prompted on the inbox.",
+        "Start a new expense and choose **Payment Card** **Personal Card**.",
+        "Enter vendor, date, category, amount, and any receipt your company requires, then save.",
+        "Review the line and **send for approval**.",
+        "When accounts payable processes the invoice, they approve it in **Approve AP Invoices**, create and post a payment run if needed, and post from **Credit Cards** when that step applies.",
+        "Return to the Expense PWA and confirm the expense is **approved**; AP staff confirm the invoice is **paid** on **Posted AP Invoices** where scenarios verify it."
+      ],
+      "outcome": "The personal-card GL expense is approved in the Expense app and the related AP invoice reaches a paid status in the full happy-path scenario.",
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs#PersonalCardExpense",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "id": "job-multiline-personal-card",
+      "title": "Submit a multiline job expense with Personal Card",
+      "actor": "Employee using the Expense app",
+      "goal": "Send a job-based expense with multiple lines using Personal Card and see how AP rejection flows back to the Expense app.",
+      "steps": [
+        "Complete job setup your company requires before job expenses (staging references job and original estimates preparation).",
+        "Open the Expense PWA, add a **multiline job expense**, and set **Payment Card** to **Personal Card**.",
+        "Verify the summary section reflects all lines, then **send for approval**.",
+        "An AP user opens **Approve AP Invoices** in Premier and **rejects** the invoice.",
+        "In the Expense PWA, confirm the expense shows **rejected**, data matches expectations, and the expense is **closed**."
+      ],
+      "outcome": "The multiline job expense with Personal Card is rejected at AP and the Expense app shows the rejected, closed status.",
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs#PersonalCardJobExpenseWithMultiLine",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    }
+  ],
+  "mockupScreens": [
+    {
+      "id": "expense-inbox",
+      "title": "Expense PWA inbox",
+      "order": 1,
+      "narrative": "From the inbox you choose the company you are submitting expenses for and open drafts, items to send, or items in approval.",
+      "prerequisites": [
+        {
+          "text": "You are provisioned as an Expense PWA user with access to the company you will select.",
+          "sources": [
+            {
+              "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs",
+              "branch": "Staging",
+              "commit": "35305"
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "company-inbox",
+          "label": "Company",
+          "controlType": "dropdown",
+          "dataSource": "Company list for the signed-in expense user",
+          "prerequisites": ["Choose the company before creating or submitting expenses."],
+          "sources": [
+            {
+              "path": "$/Automation/Staging/PhoenixAutomation/ScreenElements/PWA/ExpensePWAElements.cs",
+              "branch": "Staging",
+              "commit": "35305"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "add-expense",
+      "title": "Add Expense",
+      "order": 2,
+      "narrative": "On Add Expense you describe the purchase, pick the payment card used (Personal Card for out-of-pocket spend), attach receipts when required, and add one or more expense lines.",
+      "prerequisites": [
+        {
+          "text": "A Personal Card option appears in Payment Card — cards are assigned to your user for the selected company (maintained in Premier credit card setup, not via a self-registration flow in these scenarios).",
+          "sources": [
+            {
+              "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs#PersonalCardExpense",
+              "branch": "Staging",
+              "commit": "35305"
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "payment-card",
+          "label": "Payment Card",
+          "controlType": "dropdown",
+          "dataSource": "Personal Card and other cards assigned to you for the company",
+          "prerequisites": ["Select Personal Card when the expense was paid with your personal card."],
+          "sources": [
+            {
+              "path": "$/Automation/Staging/PhoenixAutomation/ScreenElements/PWA/ExpensePWAElements.cs",
+              "branch": "Staging",
+              "commit": "35305"
+            }
+          ]
+        },
+        {
+          "id": "company-header",
+          "label": "Company",
+          "controlType": "dropdown",
+          "dataSource": "Expense company on the header",
+          "prerequisites": [],
+          "sources": [
+            {
+              "path": "$/Automation/Staging/PhoenixAutomation/PoC/Contracts/TestData/ExpensePWA/IExpenseTestDataPWA.cs",
+              "branch": "Staging",
+              "commit": "35305"
+            }
+          ]
+        },
+        {
+          "id": "vendor",
+          "label": "Vendor",
+          "controlType": "search",
+          "dataSource": "Vendor from staging expense test data",
+          "prerequisites": [],
+          "sources": [
+            {
+              "path": "$/Automation/Staging/PhoenixAutomation/PoC/Contracts/TestData/ExpensePWA/IExpenseTestDataPWA.cs",
+              "branch": "Staging",
+              "commit": "35305"
+            }
+          ]
+        },
+        {
+          "id": "transaction-date",
+          "label": "Transaction date",
+          "controlType": "date",
+          "dataSource": "TransactionDate",
+          "prerequisites": [],
+          "sources": [
+            {
+              "path": "$/Automation/Staging/PhoenixAutomation/PoC/Contracts/TestData/ExpensePWA/IExpenseTestDataPWA.cs",
+              "branch": "Staging",
+              "commit": "35305"
+            }
+          ]
+        },
+        {
+          "id": "purchase-category",
+          "label": "Purchase category",
+          "controlType": "dropdown",
+          "dataSource": "PurchaseCategory",
+          "prerequisites": [],
+          "sources": [
+            {
+              "path": "$/Automation/Staging/PhoenixAutomation/PoC/Contracts/TestData/ExpensePWA/IExpenseTestDataPWA.cs",
+              "branch": "Staging",
+              "commit": "35305"
+            }
+          ]
+        },
+        {
+          "id": "total",
+          "label": "Total",
+          "controlType": "currency",
+          "dataSource": "Total",
+          "prerequisites": [],
+          "sources": [
+            {
+              "path": "$/Automation/Staging/PhoenixAutomation/PoC/Contracts/TestData/ExpensePWA/IExpenseTestDataPWA.cs",
+              "branch": "Staging",
+              "commit": "35305"
+            }
+          ]
+        },
+        {
+          "id": "memo",
+          "label": "Memo",
+          "controlType": "text",
+          "dataSource": "Memo",
+          "prerequisites": [],
+          "sources": [
+            {
+              "path": "$/Automation/Staging/PhoenixAutomation/PoC/Contracts/TestData/ExpensePWA/IExpenseTestDataPWA.cs",
+              "branch": "Staging",
+              "commit": "35305"
+            }
+          ]
+        },
+        {
+          "id": "receipt",
+          "label": "Receipt",
+          "controlType": "attachment",
+          "dataSource": "Receipt images or files when required",
+          "prerequisites": [],
+          "sources": [
+            {
+              "path": "$/Automation/Staging/PhoenixAutomation/PoC/Contracts/TestData/ExpensePWA/IExpenseTestDataPWA.cs",
+              "branch": "Staging",
+              "commit": "35305"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/PWA/ExpensesPWAScenarios.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestComponents/Screens/ExpensePWA/ExpensesTestComponentPWA.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/ScreenElements/PWA/ExpensePWAElements.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/Contracts/TestData/ExpensePWA/IExpenseTestDataPWA.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    }
+  ]
+}
