@@ -3,6 +3,6 @@ Agent/local-pat.txt
 .env
 .env.*
 
-# PremierCoach engine (skill is under parent workspace .cursor/)
-../.cursor/skills/premier-coach/engine/node_modules/
-../.cursor/skills/premier-coach/engine/.runs/
+# PremierCoach engine
+.cursor/skills/premier-coach/engine/node_modules/
+.cursor/skills/premier-coach/engine/.runs/

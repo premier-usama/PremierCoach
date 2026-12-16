@@ -4,7 +4,7 @@ Feature Discovery and teaching agent for Premier applications, backed by TFVC **
 
 ## Cursor skill
 
-The skill lives at [`.cursor/skills/premier-coach`](../.cursor/skills/premier-coach) when the workspace root is `D:\PremierCoach`. See [docs/README.md](../.cursor/skills/premier-coach/docs/README.md) for PAT and engine setup.
+The skill lives at [`.cursor/skills/premier-coach`](.cursor/skills/premier-coach). See [docs/README.md](.cursor/skills/premier-coach/docs/README.md) for PAT and engine setup.
 
 ## Quick start
 
