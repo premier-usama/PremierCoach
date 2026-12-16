@@ -1,35 +1,82 @@
-Based on the previous project analysis, define the functional capabilities of the new Feature Discovery & Business Flow Understanding Agent.
+Define the functional capabilities of PremierCoach — Feature Discovery & Business Flow Understanding Agent.
+
+Discover and analyse any Premier application feature end-to-end. Explain business purpose, workflows, configurations, dependencies, business rules, and customer usage scenarios. The agent teaches users how a feature works; it is not only a static report generator.
 
 Business objective:
 
 A user should be able to ask questions such as:
 
 "Teach me AP Invoice."
+"How to create an AP Invoice."
 
-The agent should discover and explain the feature end-to-end, including:
+The planned agent discovers and explains the feature end-to-end using evidence from Automation Staging tests, including:
 
 Feature overview and business purpose.
-Customer usage scenarios.
-End-to-end business workflows.
-User roles and responsibilities.
-Prerequisites.
-Configurations and settings.
-Business rules and validations.
-Dependencies on other features or modules.
-Alternative workflows and exception scenarios.
-Related automation test cases.
-Expected application behavior.
-Frequently asked questions.
+Customer Usage Scenarios (required deliverable; see definition below).
+End-to-end business workflows (for the chosen screen or creation path).
+User roles and responsibilities (only if supported by tests or configs in Automation).
+Prerequisites and required test data.
+Configurations and settings referenced in tests.
+Business rules and validations exercised in tests.
+Dependencies on other features or modules visible in test flows.
+Alternative workflows and exception scenarios (each with source paths).
+Related automation test cases (paths on Staging).
+Required fields and screens for data entry (from tests, not imagination).
+Frequently asked questions grounded in test coverage gaps.
+
+Creation path rule:
+
+If the user does not specify how to create the feature, default deep-dive is the New AP Invoice screen.
+Enumerate other creation methods only when found in Automation Staging; document them under alternatives without guessing steps.
+
+Inputs and outputs:
+
+Input: natural language feature or screen request (for example "Teach me AP Invoice"); optional creation method.
+Outputs (future agent) — all evidence-backed from Automation Staging:
+
+Deliverable 1 — Interactive HTML (results/FeatureDiscovery{FeatureOrScreen}/index.html):
+- Wireframe-style mockup of each screen in the default workflow (and optional tabs/links for alternate paths found on Staging).
+- Each field, grid column, or key control shows a tooltip icon (for example info-circle).
+- Tooltip content per control: field label, data source (which screen, lookup, or master-data setup creates this value — cite test/setup steps), prerequisites (company, vendor, permissions, configs, prior screens — only if in tests), Staging source path.
+- Screen-level prerequisites listed in a sidebar or header on each mockup page.
+- Navigation between screens follows the default end-to-end workflow (New AP Invoice when unspecified).
+- Static HTML/CSS/JS only unless planning justifies a minimal bundler; must work offline from the results folder.
+- Do not use real Premier screenshots unless captured and referenced from approved assets; prefer labeled mockups derived from test field names.
+
+Deliverable 2 — Comprehensive functional documentation (results/FeatureDiscovery{FeatureOrScreen}.md):
+- Full sections per prompt 9: overview, purpose, scenarios, prerequisites, roles, configs, workflow, rules, alternatives, exceptions, dependencies, tests, required data, limitations, FAQ.
+- Written for business and functional readers, with technical traceability via Automation Staging paths.
+
+Deliverable 3 — Customer Usage Scenarios (markdown section + JSON customerUsageScenarios[]):
+- See definition below.
+
+Also output: results/FeatureDiscovery{FeatureOrScreen}.workflow.json for workflow diagrams and machine-readable screen/field metadata feeding the HTML tooltips.
+
+Customer Usage Scenarios (required):
+
+A customer usage scenario is a concise story of who uses the feature, why, and what they do, derived only from Automation Staging evidence (test names/descriptions, categories/tags, role or company in test data, multi-test flows).
+
+Each scenario must include: Title, Actor (role/user type if stated; else Unknown), Goal, Steps (high-level user journey, not full technical test steps), Outcome (from assertions or expected state), Sources (Automation Staging paths).
+
+Minimum scenario set for a feature request:
+- At least one scenario for the default deep-dive path (New AP Invoice when creation method is unspecified).
+- One scenario per alternate creation path found on Staging (title/goal only if tests do not support full steps).
+- Scenarios must appear in both the markdown Customer Usage Scenarios section and workflow JSON customerUsageScenarios[].
+- Never invent personas or business reasons not supported by tests.
+
+Non-functional and guard rails:
+
+Do not clone Automation.
+PAT from Agent/local-pat.txt or ADO_PAT; never print; STOP on missing, empty, or 401.
+Evidence only: label gaps as "Unknown — not found in Automation Staging" with search terms used.
+No running tests against live Premier environments unless a later phase explicitly adds it.
 
 Also define:
 
-Agent responsibilities.
-Functional requirements.
-Non-functional requirements.
-Expected inputs and outputs.
-Supported user interactions.
-Knowledge gaps and limitations.
+Agent responsibilities (orchestration vs engine).
+Functional requirements and non-functional requirements.
+Supported user interactions (teach, how-to, specify screen); after generation, user opens interactive HTML to explore screens and tooltips while reading the markdown doc.
+Knowledge gaps and limitations the agent must disclose.
+Non-goals: inventing ERP behavior, cloning repos, exposing secrets.
 
-Reuse existing project capabilities wherever possible.
-
-Do not implement anything. Provide a detailed functional specification.
+Do not implement anything. Provide a detailed functional specification for a later build phase.

@@ -1,28 +1,41 @@
-Investigate all available knowledge sources in the existing project that can help an AI agent understand application features.
+Investigate all knowledge sources available to plan PremierCoach's Feature Discovery agent.
 
-Consider:
+Primary source (required for MVP):
 
-Automation test cases
-Application source code
-API definitions
-Configuration files
-Database schemas and models
-Existing functional documentation
-Existing AI agents
-Business rules and validation logic
-Application metadata
+Automation Git repository on Staging: https://dev.azure.com/JonasPremier/Core/_git/Automation
+Tests, fixtures, screen names, test data, configurations referenced in automation code.
+Customer Usage Scenarios extractable from test naming, descriptions, roles in data, and grouped flows (who/why/what/outcome with Staging path citations).
+Access: remote Git REST only; do not clone.
+
+Secondary sources in this repo:
+
+PremierCoach/Agent/Prompts (these planning prompts).
+PremierCoach/Templates/Templates.txt (future templates for outputs).
+Agent/local-pat.txt (credential location only; never read or expose contents in output).
+PremierCoach/.gitignore (PAT handling).
+
+Process template (not feature knowledge):
+
+review-lens-agent skill: ordered steps, PAT gate, engine pattern, STOP rules.
+Path: D:\Core\Phoenix\Staging\.cursor\skills\review-lens-agent\SKILL.md
+
+Optional later sources (not required for MVP planning unless you justify them):
+
+Phoenix Staging application source, APIs, database scripts — only if Automation tests are insufficient and the plan explicitly adds read-only Phoenix access.
 
 For each source, explain:
 
-What information it contains.
-How it can be accessed.
-How information can be extracted.
-How it can be associated with an application feature.
-Its reliability as a source of business knowledge.
-Its limitations.
+What business or process information it contains.
+How PremierCoach can access it (API, file path, skill reference).
+How information would be extracted and linked to a feature or screen.
+Reliability as business knowledge.
+Limitations and risk of hallucination if used without evidence (note: automation tests often omit explicit business "why"; scenarios may have Unknown actor or goal).
 
-Identify existing utilities and components that can be reused.
+Rules:
+
+If Automation Staging cannot be reached (PAT missing or 401), STOP live inventory of test files. Still document how each source would be used once PAT is valid.
+Every factual claim about a feature must eventually cite an Automation Staging path in the future agent outputs (comprehensive markdown, workflow JSON, and interactive HTML tooltips).
 
 Do not create or modify any files.
 
-Provide a knowledge-source inventory with actual file paths.
+Provide a knowledge-source inventory with paths and a recommended priority order for MVP (AP Invoice / New AP Invoice).

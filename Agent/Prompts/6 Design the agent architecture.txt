@@ -1,31 +1,33 @@
-Design the technical architecture for the Feature Discovery & Business Flow Understanding Agent based on the actual existing project architecture.
+Design the technical architecture for PremierCoach based on this repository and the review-lens-agent pattern.
+
+Target shape:
+
+One Cursor skill: .cursor/skills/premier-coach/SKILL.md (planned location; do not create in this step).
+Optional TypeScript engine under the skill folder for Azure DevOps Git REST calls (connect, search, fetch file content).
+Results written under a results/ folder in the PremierCoach repo.
 
 Requirements:
 
-Reuse existing agent implementation patterns.
-Reuse existing LLM integrations and configurations.
-Reuse existing prompt management patterns.
-Reuse existing tools and shared services.
-Reuse the automation test framework as a knowledge source.
-Avoid unnecessary new frameworks or dependencies.
-Maintain compatibility with existing agents.
+Reuse review-lens patterns: ordered steps, setup/PAT gate, progress lines in chat, STOP on failure, engine CLI where deterministic access helps.
+Knowledge retrieval only from Automation Staging via REST; no local clone of Automation.
+Auth: Agent/local-pat.txt or ADO_PAT; never log or print the token.
+Default screen: New AP Invoice when creation method is unspecified.
+Avoid unnecessary frameworks; align with review-lens engine style (Node, axios, tsx) if an engine is justified.
 
 Define:
 
-Agent entry point.
-Agent execution flow.
-Knowledge retrieval approach.
-Test case analysis mechanism.
-Application source analysis mechanism.
-Configuration analysis mechanism.
-Business workflow understanding mechanism.
-Context management.
-Documentation generation.
-Conversation handling.
-Error handling.
+Skill entry: when user invokes PremierCoach or names a feature.
+Step sequence (example): (1) setup PAT gate, (2) connect Staging, (3) parse feature/screen, (4) search and fetch tests, (5) extract verified facts including screen/field/tooltip metadata, (6) derive Customer Usage Scenarios, (7) write comprehensive FeatureDiscovery markdown, (8) write workflow JSON (customerUsageScenarios[], mockupScreens[]), (9) generate interactive HTML mockups with prerequisite and data-source tooltips, (10) summarize in chat (link to results folder; do not dump full doc or HTML).
+Connect gate: APIs to call, success criteria, STOP on 401 or missing branch.
+Feature identification and default path selection.
+Remote test search and file fetch strategy.
+Business workflow reconstruction from multiple test files.
+How verified vs inferred/unknown is labeled.
+Context and conversation handling within a Cursor session.
+Error handling and recovery (revoked PAT, empty search, conflicting tests).
 
-Explain whether the implementation should use one agent or multiple specialized agents based on the existing architecture.
+Explain whether one skill is enough or whether subagents/steps should be split (default: one skill + one engine).
 
-Provide an architecture diagram and component responsibilities.
+Provide an architecture diagram (text or mermaid) and component responsibilities.
 
-Do not modify code.
+Do not modify code. Do not create files. Planning output only.

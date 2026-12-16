@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "feature",
+    "defaultPath",
+    "screens",
+    "nodes",
+    "edges",
+    "requiredData",
+    "scenarios",
+    "customerUsageScenarios",
+    "mockupScreens",
+    "sources"
+  ],
+  "properties": {
+    "feature": { "type": "string" },
+    "defaultPath": { "type": "string" },
+    "screens": { "type": "array", "items": { "type": "string" } },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "type"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "type": { "enum": ["start", "screen", "action", "decision", "end"] }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to"],
+        "properties": {
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "label": { "type": "string" }
+        }
+      }
+    },
+    "requiredData": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["field", "required", "sources"],
+        "properties": {
+          "field": { "type": "string" },
+          "required": { "type": "boolean" },
+          "sources": { "type": "array", "items": { "$ref": "#/$defs/sourceRef" } }
+        }
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "kind", "steps", "sources"],
+        "properties": {
+          "name": { "type": "string" },
+          "kind": { "enum": ["happy", "alternate", "exception"] },
+          "steps": { "type": "array", "items": { "type": "string" } },
+          "sources": { "type": "array", "items": { "$ref": "#/$defs/sourceRef" } }
+        }
+      }
+    },
+    "customerUsageScenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "actor", "goal", "steps", "outcome", "sources"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "actor": { "type": "string" },
+          "goal": { "type": "string" },
+          "steps": { "type": "array", "items": { "type": "string" } },
+          "outcome": { "type": "string" },
+          "sources": { "type": "array", "items": { "$ref": "#/$defs/sourceRef" } }
+        }
+      }
+    },
+    "mockupScreens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "order", "prerequisites", "controls"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "order": { "type": "number" },
+          "prerequisites": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["text", "sources"],
+              "properties": {
+                "text": { "type": "string" },
+                "sources": { "type": "array", "items": { "$ref": "#/$defs/sourceRef" } }
+              }
+            }
+          },
+          "controls": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "label", "dataSource", "prerequisites", "sources"],
+              "properties": {
+                "id": { "type": "string" },
+                "label": { "type": "string" },
+                "controlType": { "type": "string" },
+                "dataSource": { "type": "string" },
+                "prerequisites": { "type": "array", "items": { "type": "string" } },
+                "sources": { "type": "array", "items": { "$ref": "#/$defs/sourceRef" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sources": { "type": "array", "items": { "$ref": "#/$defs/sourceRef" } }
+  },
+  "$defs": {
+    "sourceRef": {
+      "type": "object",
+      "required": ["path", "branch"],
+      "properties": {
+        "path": { "type": "string" },
+        "branch": { "type": "string" },
+        "commit": { "type": "string" }
+      }
+    }
+  }
+}

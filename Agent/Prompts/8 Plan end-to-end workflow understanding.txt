@@ -1,30 +1,49 @@
-Design the business workflow understanding capability.
+Design the business workflow understanding capability for PremierCoach.
 
-Example request:
+Example requests:
 
 "Teach me AP Invoice."
+"How to create an AP Invoice."
 
-The agent should discover the complete business process instead of simply summarizing automation test cases.
+The agent must reconstruct the business process from Automation Staging tests, not summarize tests without workflow structure.
 
-Plan how to identify:
+When the user does not name a creation method, build the primary workflow for the New AP Invoice screen. Other creation paths are separate alternative workflows with source paths only.
 
-Workflow initiation.
-Preconditions.
-User actions.
-System processing.
-Business validations.
-Approval and authorization.
-Workflow transitions.
-Successful completion.
-Alternative scenarios.
-Exception handling.
-Downstream dependencies.
-Customer-facing outcomes.
+Plan how to identify from combined test evidence:
 
-Explain how information from multiple test cases can be combined to reconstruct an end-to-end workflow.
+Workflow initiation (entry screen, navigation, roles if stated in tests).
+Preconditions (company, vendor, permissions, existing master data in test data).
+User actions (fields filled, buttons, grids, dialogs).
+System processing (posts, saves, validations, messages).
+Business validations (required fields, totals, tax, holdback, etc. — only if in tests).
+Approval and authorization steps if covered by tests.
+Workflow transitions (draft → pending → posted, or equivalent as tested).
+Successful completion criteria from assertions.
+Alternative scenarios (other creation paths found on Staging).
+Exception handling and negative tests.
+Downstream dependencies (other screens or modules referenced in tests).
+Customer-facing outcomes described in test names or descriptions.
 
-Define how the agent should differentiate verified behavior from inferred business logic.
+Customer Usage Scenarios (tie to workflow):
 
-Include an example AP Invoice workflow using only information supported by the existing project.
+Each scenario's Outcome should match customer-facing results from tests (saved invoice state, message shown, grid updated, etc.).
+When tests overlap on steps but differ by actor, company, or business goal, produce separate customer usage scenarios instead of one merged story.
+When tests only cover technical variants (for example tax or holdback), add a scenario only if test names or data clearly imply a distinct customer goal; otherwise reference the variant under the default scenario or Business Rules.
+Default path workflows (New AP Invoice) must have at least one customer usage scenario when supporting tests exist on Staging.
+
+Screen order from the workflow drives interactive HTML mockup sequence; prerequisites identified per screen and per field feed tooltip content in the HTML deliverable.
+
+Explain how information from multiple test files on Staging is merged into one end-to-end workflow:
+
+Ordering steps when tests are partial or overlapping.
+Deduplicating duplicate coverage.
+Tagging each step with source path(s).
+
+Define how the agent differentiates:
+
+Verified behavior (explicit in test steps or assertions).
+Unknown (not found in Automation Staging after documented search).
+
+Include an example AP Invoice workflow plan using only facts you can support from Automation Staging. If PAT is revoked and Staging is unreachable, STOP live example and provide the workflow template with placeholders marked Unknown.
 
 Do not modify files.

@@ -1,22 +1,38 @@
-Analyze the existing automation test framework and all relevant automation test case patterns.
+Plan how PremierCoach will use the Automation Git repository on Staging as its primary knowledge source for application features.
 
-My objective is to reuse existing automation test cases as a knowledge source for the Feature Discovery & Business Flow Understanding Agent.
+Repository: https://dev.azure.com/JonasPremier/Core/_git/Automation
+Branch: Staging
+Access: Azure DevOps Git REST only. Do not clone, fetch, or checkout locally.
 
-Investigate:
+Before analysis, apply the connect gate:
 
-Automation framework and test architecture.
+Confirm Agent/local-pat.txt exists and is non-empty, or ADO_PAT is set. Check existence/size only; never read or print the PAT contents.
+Verify access to the Automation repo and that branch Staging exists (repository API, refs API).
+If the PAT is missing, empty, revoked (401), or Staging is unreachable, STOP. Document the intended inspection strategy without fabricating test examples.
+
+When Staging is reachable, investigate:
+
+Automation framework and test architecture (projects, runners, UI vs API tests).
 Test case organization and naming conventions.
-How application features are represented in test cases.
+How application features and screens (for example New AP Invoice) are represented in tests.
 How test steps and expected results are defined.
-How preconditions and postconditions are represented.
-How positive and negative scenarios are implemented.
-How test data and configurations are maintained.
-How tests represent business workflows.
-How related test cases can be grouped by application feature.
-Whether test cases contain sufficient information to identify business rules and dependencies.
+How preconditions, test data, and configurations are maintained.
+How positive, negative, and alternative scenarios are implemented.
+How tests represent end-to-end business workflows.
+How related tests can be grouped by feature or screen.
+Whether tests contain enough information to infer business rules, validations, and dependencies.
+How multiple creation paths for one feature (New screen, copy, import, automation ingest, etc.) appear in the tree.
+How tests signal Customer Usage Scenarios: test names and descriptions, suites or categories, traits or tags, data-driven cases, company or user or role fixtures in test data, and multi-step flows that imply who does what and why.
+Whether that metadata is sufficient to derive customer-facing scenarios without inventing personas or business goals.
 
-Identify reusable parsers, utilities, test metadata, and existing reporting mechanisms.
+Identify what a later engine could parse or search remotely without cloning (paths, metadata APIs, search terms).
+
+Default example feature: AP Invoice. When the user does not specify a creation method, prioritize tests and data tied to the New AP Invoice screen.
+
+For interactive HTML mockups later: note whether tests expose field labels, navigation between screens, setup steps on other screens (vendor, company, etc.) that tooltips can cite as data source and prerequisites.
 
 Do not modify files.
 
-Provide actual examples from existing test cases and identify limitations in using them as business knowledge.
+Provide actual examples from Automation Staging when accessible, with full repo paths.
+When not accessible, provide a explicit search and grouping plan and mark live analysis as blocked.
+List limitations of automation tests as business documentation (what tests usually omit).

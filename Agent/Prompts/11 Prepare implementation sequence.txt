@@ -1,20 +1,35 @@
-Create a detailed, dependency-aware implementation roadmap for the Feature Discovery & Business Flow Understanding Agent.
+Create a detailed, dependency-aware implementation roadmap for PremierCoach.
 
-Break implementation into small phases:
+Break implementation into phases for a later build (no code in this planning step):
 
-Phase 1: Foundation and agent integration. Phase 2: Feature identification. Phase 3: Automation test case knowledge extraction. Phase 4: Application and configuration analysis. Phase 5: Business workflow reconstruction. Phase 6: Business rules and dependency identification. Phase 7: Functional documentation generation. Phase 8: Interactive conversational experience. Phase 9: Testing and validation. Phase 10: Integration and rollout.
+Phase 0: Credential and connect gate — Agent/local-pat.txt handling, verify Automation Staging via REST, STOP on 401 or missing branch.
+Phase 1: Skill skeleton — SKILL.md with review-lens-style ordered steps and chat progress rules.
+Phase 2: Engine foundation — ADO Git client (pat auth, no token logging), connect and ref resolution for Staging.
+Phase 3: Remote search and fetch — find tests by feature/screen keywords without cloning.
+Phase 4: Feature identification — map user prompt to feature and screen; default New AP Invoice for AP Invoice creation questions.
+Phase 5: Knowledge extraction — steps, data, rules, alternatives, and Customer Usage Scenarios (map tests to actor/goal/outcome with Staging sources) from fetched files.
+Phase 6: Workflow reconstruction — merge tests into default path workflow; align scenario outcomes with customer-facing results; label unknowns.
+Phase 6b (may merge with 6): Validate customer usage scenarios — at least one for default path when tests exist; one per alternate creation path when tests exist.
+Phase 7: Comprehensive functional documentation — write FeatureDiscovery md (all sections including Customer Usage Scenarios).
+Phase 7b: Workflow JSON — customerUsageScenarios[], mockupScreens[], technical scenarios[].
+Phase 8: Interactive HTML — generate mockup screens, tooltip icons, data-source and prerequisite content from mockupScreens[]; static assets under results/.
+Phase 9: Interactive teaching experience — teach/how-to prompts, optional user-specified creation method; user opens index.html + reads md.
+Phase 10: Testing and validation — PAT gate tests, AP Invoice MVP ("Teach me AP Invoice") produces all three deliverables.
+Phase 11: Documentation and rollout — README, template alignment, team usage.
 
 For every phase provide:
 
 Objective.
 Tasks.
-Existing files to reuse.
-Files to create or modify.
+Files to create or modify (proposed paths from prompt 10).
 Dependencies on previous phases.
-Expected deliverables.
+Deliverables.
 Acceptance criteria.
-Unit and integration testing requirements.
 
-Prioritize an MVP that can successfully answer "Teach me AP Invoice" using existing automation test cases and available project knowledge.
+MVP priority:
+
+Successfully answer "Teach me AP Invoice" / "How to create an AP Invoice" using the New AP Invoice path from Automation Staging only, with: (1) interactive HTML mockups and tooltips for data source and prerequisites, (2) comprehensive functional documentation, (3) Customer Usage Scenarios in md and JSON, plus source traceability throughout.
+
+If PAT is revoked during planning, Phase 0 acceptance is "STOP with clear message"; live MVP validation waits for a new PAT.
 
 Do not write code or modify files.

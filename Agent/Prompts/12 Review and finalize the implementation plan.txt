@@ -1,28 +1,44 @@
-Review the complete proposed architecture and implementation roadmap for the Feature Discovery & Business Flow Understanding Agent.
+Review the complete proposed architecture and implementation roadmap for PremierCoach produced by planning prompts 1 through 11.
 
 Perform a critical review:
 
-Check whether the design follows existing project architecture.
-Identify unnecessary new components.
-Identify duplicated functionality.
-Check whether existing agents can be reused effectively.
-Verify that automation test cases can support the proposed knowledge extraction.
-Identify missing dependencies and integration risks.
-Identify potential performance and scalability issues.
-Check source traceability and knowledge accuracy.
-Verify that the MVP is achievable incrementally.
-Identify any assumptions that need confirmation.
+Does the design follow the review-lens-agent guard-rail pattern (ordered steps, STOP on gate failure, no secrets in chat)?
+Are unnecessary components avoided (no clone, no Phoenix coupling for MVP)?
+Is functionality duplicated between skill and engine without reason?
+Does Automation Staging alone support the proposed knowledge extraction, with explicit unknowns where tests are silent?
+Are PAT handling and 401 STOP documented everywhere?
+Is the default New AP Invoice rule applied consistently for unspecified creation methods?
+Will all three deliverables be defined: interactive HTML (mockups + tooltips), comprehensive functional documentation (md), and Customer Usage Scenarios (md + customerUsageScenarios[]), plus workflow JSON with mockupScreens[] and source paths?
+Can MVP ("How to create an AP Invoice" via New AP Invoice) be built incrementally starting at Phase 0 connect gate?
+Are assumptions listed (valid PAT, repo name Automation, branch Staging, test coverage limits)?
+
+Checklist (must pass in the finalized blueprint):
+
+No clone of Automation repository.
+PAT never printed; local-pat.txt or ADO_PAT only.
+STOP if PAT missing, empty, or 401.
+Evidence only; Unknown — not found in Automation Staging for gaps.
+Alternative creation paths listed only with Staging paths.
+Customer Usage Scenarios present when Staging tests support them: evidence-backed (Title, Actor, Goal, Steps, Outcome, Sources) in md and customerUsageScenarios[] in JSON; no invented personas.
+Interactive HTML: mockup screens in workflow order; tooltip icons on controls with data source screen and prerequisites from tests only; Unknown when tests silent.
+Comprehensive functional doc covers full feature (purpose, workflow, configs, rules, dependencies, alternatives), not test dump only.
+No implementation until explicit approval after this review.
 
 Produce the final implementation blueprint with:
 
-Approved architecture.
-Component responsibilities.
-Data and knowledge flow.
-Agent execution flow.
-Exact file-level implementation plan.
-Ordered development tasks.
+Approved architecture summary.
+Component responsibilities (skill vs engine).
+Data and knowledge flow from user prompt to result files.
+Agent execution flow (steps).
+Exact file-level plan (from prompt 10).
+Ordered development tasks (from prompt 11).
 Testing strategy.
 MVP acceptance criteria.
-Future enhancements.
+Future enhancements (optional Phoenix source, more features, diagram rendering).
 
-Important: Do not modify any project files. Do not start implementation. Wait for explicit approval before proceeding.
+Important:
+
+Do not modify any project files.
+Do not create files.
+Do not start implementation.
+Wait for explicit human approval before any build phase.

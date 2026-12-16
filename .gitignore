@@ -2,3 +2,7 @@ Agent/local-pat.txt
 *.pat
 .env
 .env.*
+
+# PremierCoach engine
+.cursor/skills/premier-coach/engine/node_modules/
+.cursor/skills/premier-coach/engine/.runs/

@@ -1,0 +1,22 @@
+{
+  "feature": "AP Invoice",
+  "defaultPath": "New AP Invoice",
+  "connect": {
+    "repositoryId": "00000000-0000-0000-0000-000000000001",
+    "repositoryName": "Automation",
+    "branch": "Staging",
+    "commitId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "commitShort": "aaaaaaaa"
+  },
+  "searchTerms": ["New AP Invoice", "APInvoice", "ApInvoice"],
+  "matchedPaths": ["Tests/AP/NewAPInvoiceTests.cs"],
+  "files": [
+    {
+      "path": "Tests/AP/NewAPInvoiceTests.cs",
+      "excerpt": "Navigate to New AP Invoice\nEnter \"Vendor\"\nSetText(\"InvoiceNumber\", \"1001\")\nSave invoice",
+      "branch": "Staging",
+      "commitId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "alternatePathHints": ["Tests/AP/CopyAPInvoice.cs"]
+}

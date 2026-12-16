@@ -1,0 +1,16 @@
+<!-- PremierCoach renders production HTML via engine render-html; this template documents structure. -->
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8" /><title>{{FEATURE}}</title></head>
+<body>
+  <h1>{{FEATURE}}</h1>
+  <nav aria-label="Screens"><!-- screen tabs --></nav>
+  <section class="screen-mockup">
+    <aside class="prerequisites"><!-- screen prerequisites with sources --></aside>
+    <div class="controls">
+      <!-- each control: label, wireframe input, tooltip button (data source + prerequisites + Staging path) -->
+    </div>
+  </section>
+  <section id="customer-usage-scenarios"><!-- scenarios from workflow JSON --></section>
+</body>
+</html>

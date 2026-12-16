@@ -1,23 +1,45 @@
-I want to implement a new AI agent called "Feature Discovery & Business Flow Understanding Agent" in this existing project.
+Plan a new Cursor agent skill called "PremierCoach" (Feature Discovery & Business Flow Understanding Agent) in this repository.
 
-Before implementation, analyze the complete project architecture.
+Before any implementation, analyze how PremierCoach should be structured and what it will connect to.
+
+PremierCoach goal (context):
+
+A user asks to teach or explain a Premier application feature (for example "Teach me AP Invoice" or "How to create an AP Invoice"). The agent discovers and analyses the feature end-to-end from automation tests: business purpose, workflows, configurations, dependencies, business rules, and customer usage scenarios. It must not guess flows, screens, fields, or required data when tests do not support them.
+
+Expected user-facing outcome: an interactive experience that teaches how the feature works, backed by evidence.
+
+Three planned deliverable types (future agent):
+
+1. Interactive HTML — mockup screen walkthrough with per-control tooltip icons (info icons) showing where field data comes from (source screen or master data) and prerequisites; opens in a browser from results/ without requiring Premier.
+2. Comprehensive functional documentation — structured markdown covering the full feature (not a test summary only).
+3. Customer Usage Scenarios — who uses the feature, why, and what they do (evidence from tests).
+
+Fixed constraints for the planned agent:
+
+- Knowledge source: Azure DevOps Git repository https://dev.azure.com/JonasPremier/Core/_git/Automation, branch Staging only.
+- Do not clone the Automation repository. Plan remote access via Azure DevOps Git REST APIs (repository metadata, refs, items, search, file content).
+- PAT: Agent/local-pat.txt (or environment variable ADO_PAT). Never print, echo, or log the PAT. If the file is missing, empty, or the API returns 401, the agent must STOP and not continue.
+- Guard rails: follow the same discipline as review-lens-agent (ordered steps, stop on failed gates, no secrets in chat, no inventing paths or outputs).
+- Reference pattern: D:\Core\Phoenix\Staging\.cursor\skills\review-lens-agent\SKILL.md (skill folder, optional engine, PAT at branch root for that skill; for PremierCoach the PAT is Agent/local-pat.txt in this repo).
+- Default creation path: when the user does not specify how to create a feature, deep-dive the "New AP Invoice" screen; list other creation methods only when found in Automation Staging with source paths.
+- Planned deliverables (future agent), under results/FeatureDiscovery{FeatureOrScreen}/ or equivalent naming:
+  - FeatureDiscovery{FeatureOrScreen}.md — comprehensive functional documentation
+  - FeatureDiscovery{FeatureOrScreen}.workflow.json — workflow diagram data + customerUsageScenarios[]
+  - index.html (plus optional assets/) — interactive mockup screens with tooltips for data lineage and prerequisites
 
 Tasks:
 
-Identify the technology stack, frameworks, and libraries.
-Analyze the folder and file structure.
-Identify existing AI agents and their responsibilities.
-Understand the agent execution and orchestration mechanism.
-Identify LLM integrations, model configurations, and prompt management.
-Identify existing tools, services, utilities, and shared components.
-Understand how agents receive inputs and return outputs.
-Identify logging, exception handling, and testing patterns.
+Identify what already exists in this PremierCoach repository (folder layout, Agent/Prompts, Templates, .gitignore, local-pat.txt handling).
+Contrast PremierCoach with an in-Phoenix LLM agent: PremierCoach is a Cursor skill + optional small engine, not code inside Phoenix Application.
+Propose skill vs engine responsibilities (what runs in SKILL.md steps vs what a CLI does against Azure DevOps).
+Describe how Staging will be reached without a local clone (auth, connect gate, branch ref).
+List integration points: review-lens patterns to reuse, Automation repo identity, result file naming.
+Note current limitation: if PAT is revoked or missing, live Staging inspection must STOP; planning can still describe the connect gate.
 
 Important:
 
 Do not modify any files.
 Do not create any files.
-Do not suggest a completely new architecture without first understanding the existing one.
-Provide actual file paths and code references for your findings.
-
-Output a structured architecture analysis with reusable components and potential integration points.
+Do not implement anything.
+Provide actual file paths in this repo for your findings.
+Provide a structured architecture analysis with reusable patterns and proposed integration points for a later implementation phase.

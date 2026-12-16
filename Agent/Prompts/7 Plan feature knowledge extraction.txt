@@ -1,24 +1,49 @@
-Design the knowledge extraction strategy for the Feature Discovery Agent.
+Design the knowledge extraction strategy for PremierCoach.
 
-The agent must be able to identify a requested feature, such as AP Invoice, and collect all relevant information from existing project knowledge sources.
+The agent must identify a requested feature (for example AP Invoice) and collect relevant information from Automation Staging only, without cloning the repository.
 
 Plan the following:
 
-Feature identification and classification.
-Mapping automation test cases to features.
-Grouping related test cases.
-Extracting test steps and expected results.
-Identifying business rules and validations.
-Identifying application configurations.
-Identifying dependencies between modules.
-Identifying alternative and exception scenarios.
-Extracting information from application source code.
-Linking extracted knowledge to its original source.
+Feature identification and classification from user prompts (synonyms, module names, screen names).
+Mapping automation tests on Staging to features and screens.
+Grouping related test cases (happy path, negative, alternate creation paths).
+Remote search strategy: keywords, folder patterns, screen names (for example "New AP Invoice", APInvoiceNew).
+Extracting test steps, assertions, and expected results from fetched file content.
+Identifying business rules and validations expressed in tests.
+Identifying configurations and test data files referenced by tests.
+Identifying dependencies between modules or screens as shown in test navigation.
+Identifying alternative and exception scenarios; do not merge them into the default path.
+Extracting Customer Usage Scenarios from tests:
+- Map test files to scenarios by actor/goal (test name, suite, traits, category, description).
+- Use company, user, or role fixtures in test data as Actor when present.
+- Derive Goal and Outcome from what the test exercises and asserts.
+- Write high-level Steps from navigation and key user actions in tests, not every assertion line.
+- Group tests with the same actor and goal into one scenario; keep distinct scenarios when goals or creation paths differ.
+- Link default path scenarios to New AP Invoice when creation method is unspecified; link alternate paths only when tests exist on Staging.
+Extracting screen mockup and tooltip metadata for interactive HTML:
+- List screens in workflow order from test navigation (default: New AP Invoice path).
+- Per screen: controls/fields mentioned in test steps (labels, selectors, grid columns).
+- Per control: dataSourceScreen or dataOrigin (where tests set up or navigate to obtain the value — vendor, company, job, etc.), prerequisites[] (master data, config, permission, prior step), stagingSources[].
+- If tests do not state where a value comes from, tooltip shows Unknown — not found in Automation Staging.
+Linking every extracted fact to its Automation Staging path and branch/commit when available.
 
-Define the proposed knowledge representation and relationships between features, workflows, business rules, configurations, and test cases.
+Default path rule:
 
-Explain how the agent should handle missing, conflicting, or incomplete information.
+Unspecified creation method → deep-dive New AP Invoice only.
+Other methods → list with paths under alternatives; extract detail only if user names that method.
 
-Reuse existing project components.
+Knowledge representation (for planning):
 
-Do not implement anything.
+Relationships between feature, screens, workflows, customer usage scenarios, rules, configurations, test cases, and required data.
+Structure that feeds comprehensive FeatureDiscovery markdown, customerUsageScenarios[] and mockupScreens[] in workflow JSON, interactive HTML generation, and technical scenarios[] for diagrams.
+
+Handling missing, conflicting, or incomplete information:
+
+Mark unknowns explicitly; never fill with generic ERP knowledge.
+If two tests conflict, report both with sources and recommend human review.
+
+Connect gate:
+
+If PAT invalid or Staging unreachable, STOP extraction; output only the planned strategy.
+
+Do not implement anything. Planning document only.
