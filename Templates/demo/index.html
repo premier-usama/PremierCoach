@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workflow template evaluation</title>
+  <link rel="stylesheet" href="../css/workflow-template.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <header class="demo-top">
+    <p class="demo-kicker">Premier Construction Software</p>
+    <h1>Workflow visualization template</h1>
+    <p>One template renders prerequisites, workflow execution, and usage scenarios from JSON. Switch samples to confirm another module uses the same layout.</p>
+    <div class="demo-switch" id="sample-switch" role="group" aria-label="Sample workflow"></div>
+  </header>
+
+  <section class="demo-sync" aria-label="External explanation sync">
+    <h2>External explanation sync</h2>
+    <p>These controls sit outside the template. Choosing one sends a step command, the same event an agent narration would send. The diagram does not advance on a timer.</p>
+    <div class="sync-list" id="sync-list"></div>
+  </section>
+
+  <main id="mount"></main>
+
+  <section class="demo-validate" id="validation" aria-labelledby="validation-title">
+    <div class="demo-validate-head">
+      <h2 id="validation-title">Validation</h2>
+      <button type="button" id="rerun">Run again</button>
+    </div>
+    <p id="validation-summary">Running checks…</p>
+    <ul id="validation-list"></ul>
+  </section>
+
+  <script src="../js/sanitize.js"></script>
+  <script src="../js/adapter.js"></script>
+  <script src="../js/engine.js"></script>
+  <script src="../js/render.js"></script>
+  <script src="../js/workflow-template.js"></script>
+  <script src="../js/self-test.js"></script>
+  <script src="../samples/catalog.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

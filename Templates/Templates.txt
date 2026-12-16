@@ -1,0 +1,3 @@
+Unified workflow template demo: Templates/demo/index.html
+Sample AP Invoice page: Templates/demo/ap-invoice.html
+Integration notes: Templates/INTEGRATION.md

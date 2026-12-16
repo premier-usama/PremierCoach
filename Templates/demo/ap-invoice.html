@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create an AP Invoice — sample workflow</title>
+  <link rel="stylesheet" href="../css/workflow-template.css">
+  <style>
+    body { margin: 0; background: #e4ebf1; }
+    #pc-workflow-root { width: min(1180px, calc(100% - 32px)); margin: 16px auto; }
+  </style>
+</head>
+<body>
+  <div id="pc-workflow-root" data-workflow-url="../samples/ap-invoice.json"></div>
+  <script src="../js/sanitize.js"></script>
+  <script src="../js/adapter.js"></script>
+  <script src="../js/engine.js"></script>
+  <script src="../js/render.js"></script>
+  <script src="../js/workflow-template.js"></script>
+  <script src="../samples/catalog.js"></script>
+  <script>
+    (function () {
+      var root = document.getElementById("pc-workflow-root");
+      if (location.protocol === "file:" && window.PC_WORKFLOW_CATALOG) {
+        PremierWorkflow.mount(root, window.PC_WORKFLOW_CATALOG["ap-invoice"]);
+        return;
+      }
+      PremierWorkflow.mount(root);
+    })();
+  </script>
+</body>
+</html>

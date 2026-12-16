@@ -1,0 +1,418 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "dataStatus": "illustrative",
+    "featureId": "sample-ap-invoice-create",
+    "sourceNote": "Illustrative sample for template evaluation. This repository does not contain verified Premier Construction procedures, screens, or business rules. Do not use this content as product documentation."
+  },
+  "feature": {
+    "moduleName": "Accounts Payable",
+    "featureName": "Create an AP Invoice",
+    "description": "A walkthrough of recording a vendor bill: what has to be in place, how the invoice is entered, and the business situations that change the path.",
+    "businessPurpose": "Record a vendor bill so it can be checked, approved when the situation calls for it, and included in later payment processing.",
+    "relatedModules": ["Vendors", "General Ledger", "Jobs", "Purchase Orders", "Subcontracts"]
+  },
+  "prerequisites": [
+    {
+      "id": "vendor-setup",
+      "name": "Vendor configuration",
+      "category": "Master data",
+      "classification": "mandatory",
+      "description": "A vendor record to attach the invoice to.",
+      "explanation": "The sample treats the vendor as the party being billed. Without a vendor, the invoice has no one to pay.",
+      "screen": "Vendor screen",
+      "module": "Vendors",
+      "dependsOn": [],
+      "sources": ["Illustrative sample — no Premier source was available in this repository"]
+    },
+    {
+      "id": "company-setup",
+      "name": "Company and accounting setup",
+      "category": "Accounting",
+      "classification": "mandatory",
+      "description": "A company context with its accounting structure available.",
+      "explanation": "Invoice entry in this sample sits inside a company and uses that company's accounting setup.",
+      "screen": "Company setup",
+      "module": "General Ledger",
+      "dependsOn": []
+    },
+    {
+      "id": "permissions",
+      "name": "User permissions",
+      "category": "Security",
+      "classification": "mandatory",
+      "description": "Permission to create an accounts payable invoice.",
+      "explanation": "The person entering the invoice needs access to the invoice screen. This sample does not list specific Premier security roles.",
+      "screen": "User security",
+      "module": "Security",
+      "dependsOn": []
+    },
+    {
+      "id": "gl-accounts",
+      "name": "Required GL accounts",
+      "category": "Accounting",
+      "classification": "mandatory",
+      "description": "General ledger accounts that can receive the invoice distribution.",
+      "explanation": "Distributions in this sample need accounts to post against. Which accounts are valid is not specified by this repository.",
+      "screen": "Chart of accounts",
+      "module": "General Ledger",
+      "dependsOn": ["company-setup"]
+    },
+    {
+      "id": "period",
+      "name": "Open accounting period",
+      "category": "Accounting",
+      "classification": "mandatory",
+      "description": "An accounting period that can accept the invoice.",
+      "explanation": "The sample expects the invoice date to fall in a period that is available for entry.",
+      "screen": "Accounting periods",
+      "module": "General Ledger",
+      "dependsOn": ["company-setup"]
+    },
+    {
+      "id": "job",
+      "name": "Job or project",
+      "category": "Jobs",
+      "classification": "conditional",
+      "description": "A job or project when the invoice should be associated with project cost.",
+      "explanation": "Use this when the bill is job-costed. A general overhead bill in this sample does not require a job.",
+      "screen": "Job setup",
+      "module": "Jobs",
+      "dependsOn": ["company-setup"]
+    },
+    {
+      "id": "purchase-order",
+      "name": "Purchase order availability",
+      "category": "Purchasing",
+      "classification": "optional",
+      "description": "An existing purchase order when the invoice should be matched to one.",
+      "explanation": "Only the purchase-order scenario uses this. A standard invoice can be entered without one.",
+      "screen": "Purchase order screen",
+      "module": "Purchase Orders",
+      "dependsOn": ["vendor-setup"]
+    },
+    {
+      "id": "subcontract",
+      "name": "Subcontract availability",
+      "category": "Subcontracts",
+      "classification": "optional",
+      "description": "An existing subcontract when the invoice should be matched to one.",
+      "explanation": "Only the subcontract and SubPay sample scenarios use this. It is not required for a standard vendor bill.",
+      "screen": "Subcontract screen",
+      "module": "Subcontracts",
+      "dependsOn": ["vendor-setup"]
+    }
+  ],
+  "workflow": {
+    "startStepId": "open",
+    "steps": [
+      {
+        "id": "open",
+        "title": "Open the AP Invoice screen",
+        "nodeType": "start",
+        "description": "Go to the accounts payable invoice area.",
+        "screen": "AP Invoice screen",
+        "expectedResult": "The invoice area is open."
+      },
+      {
+        "id": "create",
+        "title": "Start a new invoice",
+        "nodeType": "action",
+        "description": "Begin a new invoice record.",
+        "screen": "AP Invoice screen",
+        "expectedResult": "A blank invoice is ready for entry."
+      },
+      {
+        "id": "vendor",
+        "title": "Select the vendor",
+        "nodeType": "action",
+        "description": "Choose the vendor that sent the bill.",
+        "screen": "AP Invoice screen",
+        "expectedResult": "The invoice is tied to one vendor."
+      },
+      {
+        "id": "match-decision",
+        "title": "Matched to a commitment?",
+        "nodeType": "decision",
+        "description": "Decide whether this bill references a purchase order, a subcontract, or neither.",
+        "screen": "AP Invoice screen",
+        "expectedResult": "The matching path for this invoice is chosen."
+      },
+      {
+        "id": "po-reference",
+        "title": "Reference a purchase order",
+        "nodeType": "optional",
+        "description": "Attach the invoice to an existing purchase order.",
+        "screen": "AP Invoice screen",
+        "expectedResult": "The invoice references a purchase order."
+      },
+      {
+        "id": "subcontract-reference",
+        "title": "Reference a subcontract",
+        "nodeType": "optional",
+        "description": "Attach the invoice to an existing subcontract.",
+        "screen": "AP Invoice screen",
+        "expectedResult": "The invoice references a subcontract."
+      },
+      {
+        "id": "header",
+        "title": "Enter invoice header details",
+        "nodeType": "action",
+        "description": "Enter the invoice number, dates, and amount for the bill header.",
+        "screen": "AP Invoice screen",
+        "expectedResult": "The header identifies the bill."
+      },
+      {
+        "id": "lines",
+        "title": "Add invoice lines",
+        "nodeType": "action",
+        "description": "Add the lines that make up the bill.",
+        "screen": "AP Invoice screen",
+        "expectedResult": "The invoice has one or more lines."
+      },
+      {
+        "id": "distributions",
+        "title": "Enter accounting distributions",
+        "nodeType": "action",
+        "description": "Distribute the invoice amount to the appropriate accounts, and to a job when the bill is job-costed.",
+        "screen": "AP Invoice screen",
+        "expectedResult": "The distributions account for the invoice amount."
+      },
+      {
+        "id": "validate",
+        "title": "Do the invoice checks pass?",
+        "nodeType": "decision",
+        "description": "Review the invoice before it is saved. This sample does not assert Premier's actual validation rules.",
+        "screen": "AP Invoice screen",
+        "expectedResult": "The invoice is either ready to save or sent back for correction."
+      },
+      {
+        "id": "correct",
+        "title": "Correct the invoice",
+        "nodeType": "action",
+        "description": "Fix the header, lines, or distributions that failed the check.",
+        "screen": "AP Invoice screen",
+        "expectedResult": "The invoice is ready to be checked again."
+      },
+      {
+        "id": "save",
+        "title": "Save the invoice",
+        "nodeType": "action",
+        "description": "Save the invoice record.",
+        "screen": "AP Invoice screen",
+        "expectedResult": "The invoice is stored."
+      },
+      {
+        "id": "approval-decision",
+        "title": "Is approval required?",
+        "nodeType": "decision",
+        "description": "Decide whether this sample invoice needs an approval step before it is ready for later payment processing.",
+        "screen": "AP Invoice screen",
+        "expectedResult": "The invoice follows the approval path or the ready-for-posting path."
+      },
+      {
+        "id": "submit-approval",
+        "title": "Submit for approval",
+        "nodeType": "optional",
+        "description": "Send the saved invoice into an approval step.",
+        "screen": "AP Invoice screen",
+        "expectedResult": "The invoice is waiting on approval."
+      },
+      {
+        "id": "ready-post",
+        "title": "Mark ready for posting",
+        "nodeType": "action",
+        "description": "Leave the saved invoice ready for later posting and payment processing.",
+        "screen": "AP Invoice screen",
+        "expectedResult": "The invoice is recorded and ready for the next accounting step."
+      },
+      {
+        "id": "recorded",
+        "title": "Invoice is recorded",
+        "nodeType": "end",
+        "description": "The invoice exists and the entry workflow is complete.",
+        "screen": "AP Invoice screen",
+        "expectedResult": "The bill is available for later payment processing."
+      }
+    ],
+    "connections": [
+      { "id": "c-open", "from": "open", "to": "create", "kind": "primary" },
+      { "id": "c-create", "from": "create", "to": "vendor", "kind": "primary" },
+      { "id": "c-vendor", "from": "vendor", "to": "match-decision", "kind": "primary" },
+      { "id": "c-po", "from": "match-decision", "to": "po-reference", "kind": "alternate", "condition": "Purchase order" },
+      { "id": "c-sub", "from": "match-decision", "to": "subcontract-reference", "kind": "alternate", "condition": "Subcontract" },
+      { "id": "c-standard", "from": "match-decision", "to": "header", "kind": "primary", "condition": "No commitment" },
+      { "id": "c-po-header", "from": "po-reference", "to": "header", "kind": "primary" },
+      { "id": "c-sub-header", "from": "subcontract-reference", "to": "header", "kind": "primary" },
+      { "id": "c-header", "from": "header", "to": "lines", "kind": "primary" },
+      { "id": "c-lines", "from": "lines", "to": "distributions", "kind": "primary" },
+      { "id": "c-dist", "from": "distributions", "to": "validate", "kind": "primary" },
+      { "id": "c-pass", "from": "validate", "to": "save", "kind": "primary", "condition": "Checks pass" },
+      { "id": "c-fail", "from": "validate", "to": "correct", "kind": "alternate", "condition": "Checks fail" },
+      { "id": "c-loop", "from": "correct", "to": "distributions", "kind": "loop", "condition": "Correct and recheck" },
+      { "id": "c-save", "from": "save", "to": "approval-decision", "kind": "primary" },
+      { "id": "c-needs-approval", "from": "approval-decision", "to": "submit-approval", "kind": "alternate", "condition": "Approval required" },
+      { "id": "c-no-approval", "from": "approval-decision", "to": "ready-post", "kind": "primary", "condition": "No approval" },
+      { "id": "c-approved", "from": "submit-approval", "to": "recorded", "kind": "primary" },
+      { "id": "c-ready", "from": "ready-post", "to": "recorded", "kind": "primary" }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "sc-standard",
+      "title": "Standard AP invoice",
+      "businessPurpose": "Record a regular vendor bill that is not matched to a purchase order or subcontract.",
+      "description": "The vendor sent a bill for goods or services that are entered directly.",
+      "whenToUse": "When the bill stands on its own and is not matched to a commitment in this sample.",
+      "whyItApplies": "This is the direct path: vendor, header, lines, distributions, save.",
+      "relatedModules": ["Accounts Payable", "General Ledger"],
+      "applicableStepIds": ["open", "create", "vendor", "match-decision", "header", "lines", "distributions", "validate", "save", "approval-decision", "ready-post", "recorded"],
+      "conditions": ["No purchase order is referenced", "No subcontract is referenced"],
+      "workflowDifferences": "After the matching decision, the flow goes straight to the invoice header."
+    },
+    {
+      "id": "sc-po",
+      "title": "Purchase order invoice",
+      "businessPurpose": "Record a vendor bill against an existing purchase order.",
+      "description": "The invoice is associated with a purchase order before the header and lines are completed.",
+      "whenToUse": "When the bill should be matched to a purchase order that is already available.",
+      "whyItApplies": "Matching gives the invoice a purchasing commitment to reference.",
+      "relatedModules": ["Accounts Payable", "Purchase Orders"],
+      "applicableStepIds": ["open", "create", "vendor", "match-decision", "po-reference", "header", "lines", "distributions", "validate", "save", "approval-decision", "ready-post", "recorded"],
+      "conditions": ["A purchase order is available for the vendor"],
+      "workflowDifferences": "The matching decision takes the purchase order branch before the shared header, lines, and distributions."
+    },
+    {
+      "id": "sc-subcontract",
+      "title": "Subcontract invoice",
+      "businessPurpose": "Record a vendor bill against an existing subcontract.",
+      "description": "The invoice is associated with a subcontract, then completed like the other invoice paths.",
+      "whenToUse": "When the bill should be matched to a subcontract.",
+      "whyItApplies": "The subcontract identifies the commitment being billed.",
+      "relatedModules": ["Accounts Payable", "Subcontracts"],
+      "applicableStepIds": ["open", "create", "vendor", "match-decision", "subcontract-reference", "header", "lines", "distributions", "validate", "save", "approval-decision", "ready-post", "recorded"],
+      "conditions": ["A subcontract is available for the vendor"],
+      "workflowDifferences": "The matching decision takes the subcontract branch, then rejoins the shared entry steps."
+    },
+    {
+      "id": "sc-subpay",
+      "title": "SubPay application",
+      "businessPurpose": "Show a subcontract-related bill that also passes through an approval step.",
+      "description": "This scenario reuses the subcontract branch and the approval branch already drawn in the sample.",
+      "whenToUse": "When you want to see a subcontract-related path that includes approval.",
+      "whyItApplies": "It highlights how the same diagram can emphasize a different subset of steps.",
+      "relatedModules": ["Accounts Payable", "Subcontracts"],
+      "applicableStepIds": ["open", "create", "vendor", "match-decision", "subcontract-reference", "header", "lines", "distributions", "validate", "save", "approval-decision", "submit-approval", "recorded"],
+      "conditions": ["A subcontract is available", "The sample routes the invoice through approval"],
+      "workflowDifferences": "Same entry path as the subcontract invoice, with the approval branch instead of the ready-for-posting branch.",
+      "supportNote": "Illustrative placeholder. This repository does not verify a Premier SubPay procedure, so this scenario only reuses the subcontract and approval steps in the sample workflow."
+    },
+    {
+      "id": "sc-bank",
+      "title": "Bank reconciliation context",
+      "businessPurpose": "Point at the recorded invoice as something later cash activity may need to recognize.",
+      "description": "Bank reconciliation is not an invoice-entry path in this sample. It is shown as downstream context after the invoice exists.",
+      "whenToUse": "When the question is how a recorded invoice relates to later bank activity, not how to create the invoice.",
+      "whyItApplies": "The creation workflow ends when the invoice is recorded. Cash matching would happen after that.",
+      "relatedModules": ["Accounts Payable", "Bank Reconciliation"],
+      "applicableStepIds": ["recorded"],
+      "conditions": ["The invoice has already been recorded"],
+      "workflowDifferences": "No separate entry steps are added. The diagram highlights only the recorded outcome.",
+      "supportNote": "Illustrative placeholder. This sample does not describe a Premier bank reconciliation procedure."
+    }
+  ],
+  "explanations": [
+    {
+      "id": "e-open",
+      "stepId": "open",
+      "sequence": 1,
+      "content": "Start in the accounts payable invoice area. This sample does not name a specific Premier menu path."
+    },
+    {
+      "id": "e-create",
+      "stepId": "create",
+      "sequence": 2,
+      "content": "Create a new invoice so the rest of the entry has a record to fill in."
+    },
+    {
+      "id": "e-vendor",
+      "stepId": "vendor",
+      "sequence": 3,
+      "content": "Select the vendor that issued the bill. The vendor should already exist in the prerequisite setup."
+    },
+    {
+      "id": "e-match",
+      "stepId": "match-decision",
+      "sequence": 4,
+      "content": "Choose whether this bill is matched to a purchase order, matched to a subcontract, or entered with no commitment. The step-by-step tour follows the no-commitment path. Use a usage scenario, or view the full workflow, to open the other branches."
+    },
+    {
+      "id": "e-header",
+      "stepId": "header",
+      "sequence": 5,
+      "content": "Enter the header details that identify the bill, such as the invoice number, invoice date, and amount."
+    },
+    {
+      "id": "e-lines",
+      "stepId": "lines",
+      "sequence": 6,
+      "content": "Add the lines that describe what is being billed."
+    },
+    {
+      "id": "e-dist",
+      "stepId": "distributions",
+      "sequence": 7,
+      "content": "Distribute the amount to general ledger accounts. Include a job when the bill is job-costed."
+    },
+    {
+      "id": "e-validate",
+      "stepId": "validate",
+      "sequence": 8,
+      "content": "Check the invoice before saving. If the check fails, the correction loop returns to the distributions. The tour continues on the path where the checks pass."
+    },
+    {
+      "id": "e-save",
+      "stepId": "save",
+      "sequence": 9,
+      "content": "Save the invoice once the header, lines, and distributions are in place."
+    },
+    {
+      "id": "e-approval",
+      "stepId": "approval-decision",
+      "sequence": 10,
+      "content": "Decide whether this invoice needs an approval step. The tour follows the path that does not require approval."
+    },
+    {
+      "id": "e-ready",
+      "stepId": "ready-post",
+      "sequence": 11,
+      "content": "Mark the saved invoice ready for later posting. This sample does not describe a posting or payment run."
+    },
+    {
+      "id": "e-recorded",
+      "stepId": "recorded",
+      "sequence": 12,
+      "content": "The invoice is recorded. Later payment processing, including any bank activity, happens after this workflow."
+    },
+    {
+      "id": "e-po",
+      "stepId": "po-reference",
+      "content": "On the purchase order path, reference the existing purchase order before entering the shared header and lines."
+    },
+    {
+      "id": "e-sub",
+      "stepId": "subcontract-reference",
+      "content": "On the subcontract path, reference the existing subcontract before entering the shared header and lines."
+    },
+    {
+      "id": "e-correct",
+      "stepId": "correct",
+      "content": "Correct the invoice and return to the distributions so the check can run again."
+    },
+    {
+      "id": "e-submit",
+      "stepId": "submit-approval",
+      "content": "When the approval branch is used, submit the saved invoice for approval before it is treated as recorded."
+    }
+  ]
+}

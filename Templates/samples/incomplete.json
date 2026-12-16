@@ -1,0 +1,21 @@
+{
+  "feature": {
+    "moduleName": "Accounts Receivable",
+    "featureName": "Progress billing"
+  },
+  "prerequisites": [
+    { "name": "Customer" },
+    {
+      "id": "contract",
+      "name": "Contract",
+      "classification": "conditional",
+      "dependsOn": ["customer-missing"]
+    }
+  ],
+  "workflow": {
+    "steps": [
+      { "id": "open-billing", "title": "Open progress billing" },
+      { "title": "Enter the application" }
+    ]
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "dataStatus": "illustrative",
+    "featureId": "sample-purchase-order-create",
+    "sourceNote": "Illustrative sample for template evaluation. This repository does not contain verified Premier Construction procedures, screens, or business rules. Do not use this content as product documentation."
+  },
+  "feature": {
+    "moduleName": "Purchase Orders",
+    "featureName": "Create a purchase order",
+    "description": "A walkthrough of raising a purchase order, including an approval branch when the sample routes the order that way.",
+    "businessPurpose": "Commit to buy from a vendor so later receiving and invoicing have a purchase order to reference.",
+    "relatedModules": ["Vendors", "Jobs", "Accounts Payable"]
+  },
+  "prerequisites": [
+    {
+      "id": "vendor",
+      "name": "Vendor record",
+      "category": "Master data",
+      "classification": "mandatory",
+      "description": "A vendor to issue the purchase order to.",
+      "explanation": "The sample purchase order is addressed to one vendor.",
+      "screen": "Vendor screen",
+      "module": "Vendors",
+      "dependsOn": []
+    },
+    {
+      "id": "permission",
+      "name": "Buyer permission",
+      "category": "Security",
+      "classification": "mandatory",
+      "description": "Permission to create a purchase order.",
+      "screen": "User security",
+      "module": "Security",
+      "dependsOn": []
+    },
+    {
+      "id": "cost-code",
+      "name": "Cost code",
+      "category": "Accounting",
+      "classification": "mandatory",
+      "description": "A cost code or account the lines can use.",
+      "explanation": "Lines in this sample need somewhere to classify the committed cost.",
+      "screen": "Cost codes",
+      "module": "Jobs",
+      "dependsOn": []
+    },
+    {
+      "id": "job",
+      "name": "Job",
+      "category": "Jobs",
+      "classification": "conditional",
+      "description": "A job when the purchase order is for project materials.",
+      "explanation": "A general purchase in this sample can be entered without a job.",
+      "screen": "Job setup",
+      "module": "Jobs",
+      "dependsOn": ["cost-code"]
+    }
+  ],
+  "workflow": {
+    "startStepId": "open",
+    "steps": [
+      {
+        "id": "open",
+        "title": "Open purchase orders",
+        "nodeType": "start",
+        "description": "Go to the purchase order area.",
+        "screen": "Purchase order screen",
+        "expectedResult": "The purchase order area is open."
+      },
+      {
+        "id": "create",
+        "title": "Start a purchase order",
+        "nodeType": "action",
+        "description": "Begin a new purchase order.",
+        "screen": "Purchase order screen",
+        "expectedResult": "A blank purchase order is ready."
+      },
+      {
+        "id": "vendor",
+        "title": "Select the vendor",
+        "nodeType": "action",
+        "description": "Choose the vendor that will supply the order.",
+        "screen": "Purchase order screen",
+        "expectedResult": "The order is tied to one vendor."
+      },
+      {
+        "id": "lines",
+        "title": "Add purchase order lines",
+        "nodeType": "action",
+        "description": "Add the items, quantities, and costs being committed.",
+        "screen": "Purchase order screen",
+        "expectedResult": "The order has one or more lines."
+      },
+      {
+        "id": "threshold",
+        "title": "Route for approval?",
+        "nodeType": "decision",
+        "description": "The sample either saves the order directly or sends it through an approval branch. No Premier threshold is asserted.",
+        "screen": "Purchase order screen",
+        "expectedResult": "The order follows the direct save path or the approval path."
+      },
+      {
+        "id": "approve",
+        "title": "Route for approval",
+        "nodeType": "optional",
+        "description": "Send the order to an approval step.",
+        "screen": "Purchase order screen",
+        "expectedResult": "The order is in approval."
+      },
+      {
+        "id": "revise",
+        "title": "Revise the order",
+        "nodeType": "action",
+        "description": "Change the lines after the order is returned.",
+        "screen": "Purchase order screen",
+        "expectedResult": "The lines reflect the revision."
+      },
+      {
+        "id": "save",
+        "title": "Save the purchase order",
+        "nodeType": "action",
+        "description": "Save the order on the direct path.",
+        "screen": "Purchase order screen",
+        "expectedResult": "The purchase order is stored."
+      },
+      {
+        "id": "issued",
+        "title": "Purchase order is issued",
+        "nodeType": "end",
+        "description": "The purchase order is issued in this sample.",
+        "screen": "Purchase order screen",
+        "expectedResult": "The commitment is available for later receiving or invoicing."
+      }
+    ],
+    "connections": [
+      { "id": "c1", "from": "open", "to": "create", "kind": "primary" },
+      { "id": "c2", "from": "create", "to": "vendor", "kind": "primary" },
+      { "id": "c3", "from": "vendor", "to": "lines", "kind": "primary" },
+      { "id": "c4", "from": "lines", "to": "threshold", "kind": "primary" },
+      { "id": "c5", "from": "threshold", "to": "save", "kind": "primary", "condition": "Save directly" },
+      { "id": "c6", "from": "threshold", "to": "approve", "kind": "alternate", "condition": "Needs approval" },
+      { "id": "c7", "from": "approve", "to": "issued", "kind": "primary", "condition": "Approved" },
+      { "id": "c8", "from": "approve", "to": "revise", "kind": "alternate", "condition": "Returned" },
+      { "id": "c9", "from": "revise", "to": "lines", "kind": "loop", "condition": "Revise lines" },
+      { "id": "c10", "from": "save", "to": "issued", "kind": "primary" }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "po-standard",
+      "title": "Standard purchase order",
+      "businessPurpose": "Commit to a straightforward vendor purchase.",
+      "description": "Create and issue an order without the approval branch.",
+      "whenToUse": "When the sample saves the order directly.",
+      "whyItApplies": "This is the primary path through vendor, lines, and save.",
+      "relatedModules": ["Purchase Orders", "Vendors"],
+      "applicableStepIds": ["open", "create", "vendor", "lines", "threshold", "save", "issued"],
+      "conditions": ["The sample does not route the order for approval"],
+      "workflowDifferences": "The decision takes the direct save branch."
+    },
+    {
+      "id": "po-job",
+      "title": "Job materials order",
+      "businessPurpose": "Commit materials for a job.",
+      "description": "Same entry flow, with the conditional job prerequisite in play.",
+      "whenToUse": "When the order is for a specific job.",
+      "whyItApplies": "The job is selected as setup, not as a different diagram.",
+      "relatedModules": ["Purchase Orders", "Jobs"],
+      "applicableStepIds": ["open", "create", "vendor", "lines", "threshold", "save", "issued"],
+      "conditions": ["A job is available"],
+      "workflowDifferences": "The steps match the standard order. The difference is the job prerequisite."
+    },
+    {
+      "id": "po-approval",
+      "title": "Order routed for approval",
+      "businessPurpose": "Send an order through the sample approval branch before it is issued.",
+      "description": "The decision takes the approval branch. A return follows the correction loop back to the lines.",
+      "whenToUse": "When you want to see the alternate approval path on the same diagram.",
+      "whyItApplies": "It exercises the decision, the return loop, and the issued outcome.",
+      "relatedModules": ["Purchase Orders"],
+      "applicableStepIds": ["open", "create", "vendor", "lines", "threshold", "approve", "issued"],
+      "conditions": ["The sample routes the order for approval"],
+      "workflowDifferences": "The direct save step is not part of this path. Approval leads to the issued order.",
+      "supportNote": "Illustrative placeholder. No Premier approval threshold is asserted."
+    }
+  ],
+  "explanations": [
+    { "id": "pe1", "stepId": "open", "sequence": 1, "content": "Open the purchase order area. No Premier menu path is asserted." },
+    { "id": "pe2", "stepId": "create", "sequence": 2, "content": "Start a new purchase order." },
+    { "id": "pe3", "stepId": "vendor", "sequence": 3, "content": "Select the vendor that will receive the order." },
+    { "id": "pe4", "stepId": "lines", "sequence": 4, "content": "Add the lines that describe the commitment." },
+    { "id": "pe5", "stepId": "threshold", "sequence": 5, "content": "Choose the direct save path or the approval branch. The tour follows the direct save path." },
+    { "id": "pe6", "stepId": "save", "sequence": 6, "content": "Save the purchase order." },
+    { "id": "pe7", "stepId": "issued", "sequence": 7, "content": "The purchase order is issued in this sample and can be referenced later." },
+    { "id": "pe8", "stepId": "approve", "content": "The approval branch routes the order before it is issued. A return sends it back through the revision loop." },
+    { "id": "pe9", "stepId": "revise", "content": "Revise the lines, then the flow returns to the line step." }
+  ]
+}

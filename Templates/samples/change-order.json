@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "dataStatus": "illustrative",
+    "featureId": "sample-change-order",
+    "sourceNote": "Illustrative sample for template evaluation. This repository does not contain verified Premier Construction procedures, screens, or business rules."
+  },
+  "feature": {
+    "moduleName": "Change Orders",
+    "featureName": "Issue a change order",
+    "description": "A short conditional workflow used to confirm the same template can render another module.",
+    "businessPurpose": "Record a change to contracted work and carry it through a sample pricing decision.",
+    "relatedModules": ["Jobs", "Subcontracts"]
+  },
+  "prerequisites": [
+    {
+      "id": "contract",
+      "name": "Existing contract",
+      "category": "Contracts",
+      "classification": "mandatory",
+      "description": "A contract the change applies to.",
+      "screen": "Contract screen",
+      "module": "Change Orders",
+      "dependsOn": []
+    },
+    {
+      "id": "permission",
+      "name": "Permission to issue a change",
+      "category": "Security",
+      "classification": "mandatory",
+      "description": "Permission to draft a change order.",
+      "dependsOn": []
+    },
+    {
+      "id": "cost",
+      "name": "Cost detail",
+      "category": "Cost",
+      "classification": "conditional",
+      "description": "Pricing detail when the change affects cost.",
+      "explanation": "A no-cost change in this sample does not need a price.",
+      "dependsOn": ["contract"]
+    }
+  ],
+  "workflow": {
+    "startStepId": "open",
+    "steps": [
+      { "id": "open", "title": "Open change orders", "nodeType": "start", "description": "Go to the change order area.", "screen": "Change order screen", "expectedResult": "The change order area is open." },
+      { "id": "describe", "title": "Describe the change", "nodeType": "action", "description": "State what is changing.", "screen": "Change order screen", "expectedResult": "The change is described." },
+      { "id": "impact", "title": "Does the change affect cost?", "nodeType": "decision", "description": "Split priced changes from no-cost changes.", "screen": "Change order screen", "expectedResult": "The pricing path is chosen." },
+      { "id": "price", "title": "Enter the price", "nodeType": "action", "description": "Enter the sample price for the change.", "screen": "Change order screen", "expectedResult": "The change has a price." },
+      { "id": "reject", "title": "Revise the change", "nodeType": "action", "description": "Update the description after the price is returned.", "screen": "Change order screen", "expectedResult": "The description is revised." },
+      { "id": "issue", "title": "Issue the change order", "nodeType": "end", "description": "Issue the change in this sample.", "screen": "Change order screen", "expectedResult": "The change order is issued." }
+    ],
+    "connections": [
+      { "id": "c1", "from": "open", "to": "describe", "kind": "primary" },
+      { "id": "c2", "from": "describe", "to": "impact", "kind": "primary" },
+      { "id": "c3", "from": "impact", "to": "price", "kind": "primary", "condition": "Priced change" },
+      { "id": "c4", "from": "impact", "to": "issue", "kind": "alternate", "condition": "No cost change" },
+      { "id": "c5", "from": "price", "to": "issue", "kind": "primary", "condition": "Accepted" },
+      { "id": "c6", "from": "price", "to": "reject", "kind": "alternate", "condition": "Returned" },
+      { "id": "c7", "from": "reject", "to": "describe", "kind": "loop", "condition": "Revise and resubmit" }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "co-priced",
+      "title": "Priced owner change",
+      "businessPurpose": "Record a change that has a price.",
+      "description": "The decision takes the pricing branch before the change is issued.",
+      "whenToUse": "When the change affects cost.",
+      "whyItApplies": "Pricing is the primary branch in this sample.",
+      "relatedModules": ["Change Orders"],
+      "applicableStepIds": ["open", "describe", "impact", "price", "issue"],
+      "workflowDifferences": "Includes the price step. The no-cost branch is not highlighted."
+    },
+    {
+      "id": "co-nocost",
+      "title": "No-cost change",
+      "businessPurpose": "Record a change that does not affect cost.",
+      "description": "The decision issues the change without a price.",
+      "whenToUse": "When the sample treats the change as no-cost.",
+      "whyItApplies": "It shows the alternate outcome on the same diagram.",
+      "relatedModules": ["Change Orders", "Jobs"],
+      "applicableStepIds": ["open", "describe", "impact", "issue"],
+      "workflowDifferences": "Skips the price step and uses the no-cost branch."
+    }
+  ],
+  "explanations": [
+    { "id": "ce1", "stepId": "open", "sequence": 1, "content": "Open the change order area." },
+    { "id": "ce2", "stepId": "describe", "sequence": 2, "content": "Describe the change being issued." },
+    { "id": "ce3", "stepId": "impact", "sequence": 3, "content": "Decide whether the change has a price. The tour follows the priced branch." },
+    { "id": "ce4", "stepId": "price", "sequence": 4, "content": "Enter the sample price. A return would loop back to the description." },
+    { "id": "ce5", "stepId": "issue", "sequence": 5, "content": "Issue the change order." },
+    { "id": "ce6", "stepId": "reject", "content": "Revise the change and return to the description." }
+  ]
+}

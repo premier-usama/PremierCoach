@@ -1,0 +1,78 @@
+body {
+  margin: 0;
+  background: #e4ebf1;
+  color: #1c2834;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+.demo-top,
+.demo-sync,
+.demo-validate {
+  width: min(1180px, calc(100% - 32px));
+  margin: 16px auto;
+}
+
+.demo-top h1,
+.demo-sync h2,
+.demo-validate h2 { margin: 0 0 6px; }
+
+.demo-kicker {
+  margin: 0;
+  color: #b8612e;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.demo-top p,
+.demo-sync p { max-width: 75ch; color: #4a5968; }
+
+.demo-switch,
+.sync-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.demo-switch button,
+.sync-btn,
+.demo-validate button {
+  border: 1px solid #c5d0db;
+  background: #fff;
+  color: #12324d;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.demo-switch button[aria-pressed="true"],
+.sync-btn[aria-current="true"] {
+  background: #12324d;
+  color: #fff;
+  border-color: #12324d;
+}
+
+#mount { width: min(1180px, calc(100% - 32px)); margin: 0 auto 24px; }
+
+.demo-validate {
+  background: #fff;
+  border: 1px solid #d5dde6;
+  border-radius: 16px;
+  padding: 16px 18px 8px;
+}
+
+.demo-validate-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+#validation-list { list-style: none; padding: 0; margin: 8px 0 0; }
+#validation-list li { padding: 4px 0; border-top: 1px solid #eef2f6; font-size: 14px; }
+#validation-list li.fail { color: #8f2d2d; font-weight: 700; }
+#validation-summary.fail { color: #8f2d2d; font-weight: 700; }
+#validation-summary.pass { color: #1e7a4d; font-weight: 700; }

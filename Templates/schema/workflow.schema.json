@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://premier.local/schemas/workflow-template-1.0.json",
+  "title": "Premier workflow visualization",
+  "description": "Normalized document consumed by the unified workflow template. The adapter also accepts looser agent field names; this schema describes the canonical shape.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["feature", "workflow"],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "meta": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "dataStatus": { "enum": ["illustrative", "verified", "unknown"] },
+        "sourceNote": { "type": "string" },
+        "featureId": { "type": "string" }
+      }
+    },
+    "feature": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["moduleName", "featureName"],
+      "properties": {
+        "moduleName": { "type": "string" },
+        "featureName": { "type": "string" },
+        "description": { "type": "string" },
+        "businessPurpose": { "type": "string" },
+        "relatedModules": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["id", "name", "classification"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "category": { "type": "string" },
+          "classification": { "enum": ["mandatory", "optional", "conditional"] },
+          "explanation": { "type": "string" },
+          "screen": { "type": "string" },
+          "module": { "type": "string" },
+          "dependsOn": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "sources": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "workflow": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["steps"],
+      "properties": {
+        "startStepId": { "type": "string" },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": ["id", "title", "nodeType"],
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "type": "string" },
+              "description": { "type": "string" },
+              "nodeType": { "enum": ["start", "action", "decision", "optional", "end"] },
+              "screen": { "type": "string" },
+              "expectedResult": { "type": "string" },
+              "sources": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            }
+          }
+        },
+        "connections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": ["id", "from", "to", "kind"],
+            "properties": {
+              "id": { "type": "string" },
+              "from": { "type": "string" },
+              "to": { "type": "string" },
+              "condition": { "type": "string" },
+              "kind": { "enum": ["primary", "alternate", "loop", "optional"] }
+            }
+          }
+        }
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["id", "title"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "businessPurpose": { "type": "string" },
+          "description": { "type": "string" },
+          "whenToUse": { "type": "string" },
+          "whyItApplies": { "type": "string" },
+          "relatedModules": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "applicableStepIds": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "conditions": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "workflowDifferences": { "type": "string" },
+          "supportNote": { "type": "string" },
+          "sources": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "explanations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["id", "stepId", "content"],
+        "properties": {
+          "id": { "type": "string" },
+          "stepId": { "type": "string" },
+          "content": { "type": "string" },
+          "sequence": { "type": ["number", "null"] }
+        }
+      }
+    }
+  }
+}
