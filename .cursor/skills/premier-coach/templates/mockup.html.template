@@ -1,16 +1,9 @@
-<!-- PremierCoach renders production HTML via engine render-html; this template documents structure. -->
-<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="utf-8" /><title>{{FEATURE}}</title></head>
-<body>
-  <h1>{{FEATURE}}</h1>
-  <nav aria-label="Screens"><!-- screen tabs --></nav>
-  <section class="screen-mockup">
-    <aside class="prerequisites"><!-- screen prerequisites with sources --></aside>
-    <div class="controls">
-      <!-- each control: label, wireframe input, tooltip button (data source + prerequisites + Staging path) -->
-    </div>
-  </section>
-  <section id="customer-usage-scenarios"><!-- scenarios from workflow JSON --></section>
-</body>
-</html>
+<!-- PremierCoach render-html output (do not hand-edit in results folders; re-run render-html). -->
+<!--
+  Layout:
+  1. Premier Workflow viewer — see Templates/demo/ap-invoice.html and Templates/INTEGRATION.md
+     Mount: #pc-workflow-root + embedded <script type="application/json" id="pc-workflow-json">
+     Assets: ./pc-workflow-assets/ (workflow-template.css, sanitize.js, adapter.js, engine.js, render.js, workflow-template.js)
+  2. Screen guide — tabbed mockupScreens from FeatureDiscovery*.workflow.json (fields, tooltips, screenshots)
+  Source JSON for the viewer is produced at render time from .workflow.json via the engine converter (not the raw agent schema).
+-->

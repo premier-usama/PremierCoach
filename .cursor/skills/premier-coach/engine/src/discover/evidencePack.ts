@@ -2,12 +2,14 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import type { ConnectResult } from "../ado/types.js";
 import { runsDir } from "../config.js";
+import type { ParsedScenarioFile } from "./parseScenarioCs.js";
 
 export interface EvidenceFile {
   path: string;
   excerpt: string;
   branch: string;
   commitId: string;
+  fullContent?: boolean;
 }
 
 export interface EvidencePack {
@@ -18,6 +20,11 @@ export interface EvidencePack {
   matchedPaths: string[];
   files: EvidenceFile[];
   alternatePathHints: string[];
+  evidenceSource?: "automation-poc-scenarios" | "legacy-keyword-search";
+  scenarioAreaPath?: string;
+  primaryScenarioPath?: string;
+  parsedScenarios?: ParsedScenarioFile[];
+  prerequisites?: string[];
 }
 
 const EXCERPT_MAX = 4000;

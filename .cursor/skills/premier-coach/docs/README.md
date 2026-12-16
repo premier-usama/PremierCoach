@@ -1,62 +1,70 @@
 # PremierCoach developer setup
 
-PremierCoach reads evidence from **`Core/Phoenix/Staging` on disk** by default (`ADO_SOURCE=local`, folder `D:\Core\Phoenix\Staging` or `PHOENIX_STAGING_ROOT`). Optional TFVC: `ADO_SOURCE=tfvc` and `TFVC_SCOPE_PATH=$/Core/Phoenix/Staging`.
+PremierCoach teaches Premier modules from **Automation Staging** PoC scenarios (`PhoenixAutomation/PoC/TestScenarios`), not from Phoenix application source.
+
+## Evidence source (pick one)
+
+| Mode | Environment | Use when |
+|------|-------------|----------|
+| **tfvc** (default) | `ADO_SOURCE=tfvc`, `TFVC_SCOPE_PATH=$/Automation/Staging` | TFVC Automation branch (typical) |
+| **git** | `ADO_SOURCE=git`, `ADO_REPO_NAME=Automation`, `ADO_BRANCH=Staging` | Git mirror of Automation |
+| **local-automation** | `ADO_SOURCE=local-automation`, `AUTOMATION_STAGING_ROOT=<path>` | Offline checkout of Automation/Staging |
+
+Collection: `https://dev.azure.com/JonasPremier`, project: `Core`.
 
 ## PAT
 
 1. Create an Azure DevOps PAT with **Code (Read)** scope.
-2. Put the token on **one line** in `PremierCoach/Agent/local-pat.txt` (relative to this workspace), or set `ADO_PAT`.
-3. Never commit the PAT. The file is listed in `.gitignore`.
+2. Put the token on **one line** in `PremierCoach/Agent/local-pat.txt`, or set `ADO_PAT`.
+3. Never commit the PAT.
 
 ## Engine install
 
 ```powershell
 cd .cursor\skills\premier-coach\engine
 npm install
+npx playwright install chromium
 ```
+
+`playwright` is used only for optional screen capture (Step 6).
 
 ## Verify setup
 
 ```powershell
+$env:ADO_SOURCE = "tfvc"
+$env:TFVC_SCOPE_PATH = "$/Automation/Staging"
 npx tsx src/cli.ts setup-check
 npx tsx src/cli.ts connect
 ```
 
-If connect returns 401, replace the PAT and try again. The agent must **STOP** and not continue without a valid connection.
+If connect returns 401, replace the PAT.
 
 ## Commands
 
 | Command | Purpose |
 |--------|---------|
 | `setup-check` | PAT presence and `node_modules` |
-| `connect` | Verify `$/Core/Phoenix/Staging` (TFVC REST) |
-| `list-repos` | TFVC branches under scope (or Git repos if `ADO_SOURCE=git`) |
-
-Environment (optional):
-
-- `TFVC_SCOPE_PATH` — default `$/Core/Phoenix/Staging`
-- `ADO_PROJECT` — default `Core`
-- `ADO_BRANCH` — default `Staging`
-- `ADO_SOURCE` — `local` (default), `tfvc`, or `git`
-- `PHOENIX_STAGING_ROOT` — override path to `Core/Phoenix/Staging`
-| `discover --prompt "..."` | Search/fetch tests into evidence pack |
+| `connect` | Verify Automation Staging |
+| `discover --prompt "Teach me AP Invoice"` | Fetch `*Scenario.cs` + helpers into evidence pack |
+| `discover --legacy-discover` | Old Phoenix keyword search (not for teaching) |
 | `synthesize --pack <json>` | Bootstrap workflow + markdown from evidence |
 | `validate --dir <folder>` | Schema and md/json consistency |
-| `render-html --dir <folder>` | Build `index.html` from workflow JSON |
-| `mvp --prompt "Teach me AP Invoice"` | End-to-end bootstrap for MVP |
-
-Set `PREMIER_COACH_REQUIRE_HTML=1` when validating after HTML render.
+| `render-html --dir <folder>` | Build `index.html` (workflow template + screen guide; copies `pc-workflow-assets/`) |
+| `capture-screens --dir <folder> ...` | Optional live app screenshots |
+| `mvp --prompt "..." --bootstrap-only` | Discover + draft outputs only |
 
 ## Results
 
 Outputs live under `PremierCoach/results/FeatureDiscovery{FeatureOrScreen}/`:
 
 - `FeatureDiscovery*.md` — functional documentation
-- `FeatureDiscovery*.workflow.json` — scenarios and mockup metadata
-- `index.html` — offline interactive mockups with tooltips
+- `FeatureDiscovery*.workflow.json` — scenarios and mockup metadata (includes traceability `sources`)
+- `index.html` — interactive teaching view (workflow diagram + screen guide; open directly in a browser, no HTTP server required)
+- `pc-workflow-assets/` — workflow viewer CSS/JS copied from repo `Templates/` on each render
+- `screens/` — optional captures from Step 6
 
-## Troubleshooting
+## Invoke in Cursor
 
-- **Missing branch Staging**: confirm repo name `Automation` and branch spelling.
-- **Empty search results**: feature may use different folder naming; refine keywords in the skill extraction step.
-- **Unknown fields in HTML**: tests did not cite field lineage; expected per guard rails.
+Ask PremierCoach to teach a module by name, for example: **Teach me AP Invoice** or **How does New AP Invoice work?**
+
+For screenshots, include application URL, username, password, and client id in the same request (password is never stored in results).

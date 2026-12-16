@@ -120,6 +120,43 @@ export class LocalStagingClient implements AutomationSourceClient {
     return out;
   }
 
+  async listScopedPaths(scopePath: string): Promise<string[]> {
+    const root = this.ensureRoot();
+    const prefix = `${this.getActiveProject()}/`;
+    const relative = scopePath.startsWith(prefix)
+      ? scopePath.slice(prefix.length)
+      : scopePath.replace(/^\$\/Automation\/Staging\/?/i, "");
+    const targetDir = path.join(root, relative.replace(/\//g, path.sep));
+    if (!fs.existsSync(targetDir)) {
+      return [];
+    }
+    const out: string[] = [];
+    const skipDirs = new Set(["node_modules", "bin", "obj", ".git", "packages"]);
+    const walk = (dir: string): void => {
+      let entries: fs.Dirent[];
+      try {
+        entries = fs.readdirSync(dir, { withFileTypes: true });
+      } catch {
+        return;
+      }
+      for (const entry of entries) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          if (!skipDirs.has(entry.name)) {
+            walk(full);
+          }
+        } else if (entry.isFile()) {
+          const rel = path.relative(root, full).replace(/\\/g, "/");
+          out.push(`${this.getActiveProject()}/${rel}`);
+        }
+      }
+    };
+    if (fs.statSync(targetDir).isDirectory()) {
+      walk(targetDir);
+    }
+    return out;
+  }
+
   async fetchFilesBatch(paths: string[]): Promise<Map<string, string>> {
     const root = this.ensureRoot();
     const prefix = `${this.getActiveProject()}/`;

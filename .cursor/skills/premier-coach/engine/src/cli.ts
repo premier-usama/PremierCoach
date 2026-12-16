@@ -8,9 +8,13 @@ import {
 } from "./ado/gitClient.js";
 import { TfvcClient, TfvcScopeMissingError } from "./ado/tfvcClient.js";
 import { LocalStagingMissingError } from "./ado/localStagingClient.js";
+import { LocalAutomationMissingError } from "./ado/localAutomationClient.js";
 import { loadConfig, resultsRoot } from "./config.js";
 import { parseFeatureRequest } from "./discover/featurePlan.js";
+import { parseModuleRequest } from "./discover/moduleResolver.js";
 import { runDiscover } from "./discover/runDiscover.js";
+import { runScenarioDiscover } from "./discover/runScenarioDiscover.js";
+import { captureScreens } from "./capture/captureScreens.js";
 import type { EvidencePack } from "./discover/evidencePack.js";
 import { synthesizeWorkflowFromEvidence } from "./extract/synthesize.js";
 import { renderFeatureDiscoveryMarkdown } from "./extract/writeMarkdown.js";
@@ -52,14 +56,15 @@ async function main(): Promise<void> {
   const mode = process.argv[2];
   if (!mode) {
     throw new Error(
-      "Usage: cli.ts setup-check | connect | list-repos | probe-tfvc | discover --prompt <text> [--method <method>] | synthesize --pack <evidence.json> | validate --dir <folder> | render-html --dir <folder> | mvp --prompt <text>"
+      "Usage: cli.ts setup-check | connect | list-repos | probe-tfvc | discover --prompt <text> [--method <method>] [--module] | synthesize --pack <evidence.json> | validate --dir <folder> | render-html --dir <folder> | capture-screens --dir <folder> [--url <u>] [--user <u>] [--password <p>] [--client-id <id>] | mvp --prompt <text> [--bootstrap-only]"
     );
   }
 
   if (mode === "setup-check") {
     const status = checkSetup();
     const config = loadConfig();
-    const needsPat = config.adoSource !== "local";
+    const needsPat =
+      config.adoSource !== "local" && config.adoSource !== "local-automation";
     const setup = needsPat ? status : { ...status, ok: status.engineReady, patPresent: true };
     printJson({ ...setup, adoSource: config.adoSource, localStagingRoot: config.localStagingRoot });
     if (!setup.ok) {
@@ -127,14 +132,31 @@ async function main(): Promise<void> {
   if (mode === "discover") {
     const prompt = required("--prompt");
     const method = arg("--method");
+    const useModule = process.argv.includes("--module") || !process.argv.includes("--legacy-discover");
     const config = loadConfig();
     const client = createAutomationClient(config);
     const connect = await client.connect();
-    const target = parseFeatureRequest(prompt, method);
     const runId = `discover-${Date.now()}`;
+    if (useModule) {
+      const target = parseModuleRequest(prompt, method);
+      const { packPath, pack } = await runScenarioDiscover(client, connect, target, runId);
+      printJson({
+        status: "discovered",
+        mode: "automation-poc-scenarios",
+        evidencePackPath: packPath,
+        matchedCount: pack.matchedPaths.length,
+        fetchedCount: pack.files.length,
+        primaryScenarioPath: pack.primaryScenarioPath,
+        parsedMethodCount: pack.parsedScenarios?.[0]?.methods.length ?? 0,
+        target,
+      });
+      return;
+    }
+    const target = parseFeatureRequest(prompt, method);
     const { packPath, pack } = await runDiscover(client, connect, target, runId);
     printJson({
       status: "discovered",
+      mode: "legacy-keyword-search",
       evidencePackPath: packPath,
       matchedCount: pack.matchedPaths.length,
       fetchedCount: pack.files.length,
@@ -182,20 +204,43 @@ async function main(): Promise<void> {
     const workflow = WorkflowSchema.parse(
       JSON.parse(await fs.readFile(path.join(dir, jsonFile), "utf8"))
     );
-    const htmlPath = await renderHtml(workflow, dir);
+    const htmlPath = await renderHtml(workflow, dir, {
+      repoRoot: loadConfig().premierCoachRepoRoot,
+    });
     printJson({ status: "rendered", htmlPath });
+    return;
+  }
+
+  if (mode === "capture-screens") {
+    const dir = required("--dir");
+    const url = arg("--url") ?? process.env.PREMIER_COACH_APP_URL;
+    const user = arg("--user") ?? process.env.PREMIER_COACH_APP_USER;
+    const password = arg("--password") ?? process.env.PREMIER_COACH_APP_PASSWORD;
+    const clientId = arg("--client-id") ?? process.env.PREMIER_COACH_CLIENT_ID;
+    const result = await captureScreens({
+      featureDir: dir,
+      url,
+      user,
+      password,
+      clientId,
+    });
+    printJson(result);
+    if (!result.ok) {
+      process.exit(1);
+    }
     return;
   }
 
   if (mode === "mvp") {
     const prompt = required("--prompt");
     const method = arg("--method");
+    const bootstrapOnly = process.argv.includes("--bootstrap-only");
     const config = loadConfig();
     const client = createAutomationClient(config);
     const connect = await client.connect();
-    const target = parseFeatureRequest(prompt, method);
+    const target = parseModuleRequest(prompt, method);
     const runId = `mvp-${Date.now()}`;
-    const { packPath, pack } = await runDiscover(client, connect, target, runId);
+    const { packPath, pack } = await runScenarioDiscover(client, connect, target, runId);
     const workflow = synthesizeWorkflowFromEvidence(pack);
     const featureDir = path.join(resultsRoot(config), target.sanitizedFolder);
     await fs.mkdir(featureDir, { recursive: true });
@@ -204,11 +249,17 @@ async function main(): Promise<void> {
     const mdPath = path.join(featureDir, `${base}.md`);
     await fs.writeFile(jsonPath, JSON.stringify(workflow, null, 2), "utf8");
     await fs.writeFile(mdPath, renderFeatureDiscoveryMarkdown(workflow, pack), "utf8");
-    await renderHtml(workflow, featureDir);
+    await renderHtml(workflow, featureDir, { repoRoot: config.premierCoachRepoRoot });
     process.env.PREMIER_COACH_REQUIRE_HTML = "1";
     const validation = await validateFeatureFolder(featureDir, config);
     printJson({
-      status: validation.ok ? "complete" : "complete-with-validation-errors",
+      status: bootstrapOnly
+        ? validation.ok
+          ? "bootstrap-draft"
+          : "bootstrap-draft-with-validation-errors"
+        : validation.ok
+          ? "complete"
+          : "complete-with-validation-errors",
       featureDir,
       evidencePackPath: packPath,
       validation,
@@ -229,7 +280,8 @@ main().catch((error: unknown) => {
     error instanceof AdoAuthError ||
     error instanceof RepositoryNotFoundError ||
     error instanceof TfvcScopeMissingError ||
-    error instanceof LocalStagingMissingError
+    error instanceof LocalStagingMissingError ||
+    error instanceof LocalAutomationMissingError
   ) {
     process.stderr.write(`${error.message}\n`);
     process.exit(1);

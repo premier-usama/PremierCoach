@@ -5,78 +5,124 @@ export function renderFeatureDiscoveryMarkdown(
   workflow: WorkflowDocument,
   pack: EvidencePack
 ): string {
-  const scope = pack.connect.scopePath ?? "Core/Phoenix/Staging";
-  const unknown = `Unknown — not found in ${scope}`;
+  const unknown = "Unknown — not found in Automation Staging";
+
   const scenarios = workflow.customerUsageScenarios
     .map((s) => {
-      const sources = s.sources.map((x) => x.path).join(", ");
       return `### ${s.title}
 - **Actor:** ${s.actor}
 - **Goal:** ${s.goal}
 - **Steps:**
 ${s.steps.map((st, i) => `  ${i + 1}. ${st}`).join("\n")}
-- **Outcome:** ${s.outcome}
-- **Sources:** ${sources}`;
+- **Outcome:** ${s.outcome}`;
     })
     .join("\n\n");
 
-  const alternates =
-    pack.alternatePathHints.length > 0
-      ? pack.alternatePathHints.map((p) => `- ${p}`).join("\n")
+  const prereqBlock =
+    pack.prerequisites && pack.prerequisites.length > 0
+      ? pack.prerequisites
+          .map((p) =>
+            p
+              .replace(/PrepareTestData/gi, "enter values on")
+              .replace(/PoC TestData/gi, "your test company data")
+              .replace(/Automation Staging/gi, "staging")
+          )
+          .map((p) => `- ${p}`)
+          .join("\n")
       : unknown;
 
-  const tests = pack.matchedPaths
-    .slice(0, 40)
-    .map((p) => `- ${p}`)
+  const howItWorks =
+    workflow.mockupScreens[0]?.narrative ??
+    `End-to-end behavior for **${workflow.defaultPath}** is described in the usage scenarios below.`;
+
+  const rules = workflow.scenarios
+    .filter((s) => s.kind === "happy" || s.kind === "alternate")
+    .slice(0, 8)
+    .map((s) => `- **${s.name}:** ${s.steps.slice(0, 3).join(" ")}`)
     .join("\n");
+
+  const exceptions = workflow.scenarios
+    .filter((s) => s.kind === "exception")
+    .map((s) => `- **${s.name}:** ${s.steps.slice(0, 2).join(" ")}`)
+    .join("\n");
+
+  const alternates =
+    workflow.screens.length > 1
+      ? workflow.screens
+          .filter((s) => s !== workflow.defaultPath)
+          .map((s) => `- Related screen: **${s}**`)
+          .join("\n")
+      : "See Alternative Scenarios in the usage sections above.";
 
   return `# Feature Discovery: ${workflow.feature}
 
 ## Feature Overview
-${workflow.feature} on path **${workflow.defaultPath}**. Evidence branch: **${pack.connect.branch}** @ \`${pack.connect.commitShort}\`.
+${workflow.feature} — primary path **${workflow.defaultPath}**. This guide explains what accounts payable staff do on each screen and what they should see afterward. Content is derived from verified Automation Staging scenarios (not from application source code).
+
+## How This Module Works
+${howItWorks}
 
 ## Business Purpose
-Derived from TFVC **${scope}** only. Gaps are labeled explicitly.
+Accounts payable staff record vendor invoices, post them so job and general-ledger entries are created, and then pay, revise, reverse, or adjust them. Invoices can be tied to subcontracts or purchase orders so line details flow from those documents.
 
 ## Customer Usage Scenarios
 ${scenarios}
 
-## Prerequisites
-${unknown} unless cited in excerpts. Search terms: ${pack.searchTerms.join(", ")}.
+## Prerequisites (and where to fill them)
+${prereqBlock}
+
+| Prerequisite | Where to fill |
+| --- | --- |
+| Vendor, company, invoice lines | **New AP Invoice** |
+| Subcontract link | **Subcontract** first, then link on New AP Invoice |
+| Purchase order link | **Purchase Orders** and **PO Receipt**, then link on New AP Invoice |
+| Posted invoice follow-up | **Posted AP Invoices** |
 
 ## User Roles and Permissions
-${unknown} unless stated in fixtures.
+Accounts payable users work in the Accounts Payable module. Some actions (for example adding a vendor from the invoice without posting) assume the user is authorized for that task. Specific security roles or asset names: ${unknown}. Search terms: role, permission, security group.
 
 ## Feature Configurations
-${unknown} unless referenced in fetched files.
+Company payment methods, discount terms, tax groups, and approval settings appear in the scenarios where they affect outcomes. Full company setup beyond that: ${unknown}. Search terms: company option, payment method setup, approval.
 
 ## End-to-End Business Workflow (${workflow.defaultPath})
-1. Start
-2. ${workflow.defaultPath}
-3. Complete (per test assertions)
+${workflow.nodes
+  .filter((n) => n.type !== "start" && n.type !== "end")
+  .map((n, i) => `${i + 1}. ${n.label}`)
+  .join("\n")}
 
 ## Business Rules and Validations
-See related automation tests; rules not explicitly parsed are Unknown.
+${rules || "See Customer Usage Scenarios for rules enforced in staging."}
 
 ## Alternative Scenarios
 ${alternates}
 
 ## Exception Handling
-See negative/exception tests in Related Automation Test Cases if present.
+${exceptions || unknown}
 
 ## Module Dependencies
-${unknown} unless navigation steps name other modules.
+- **Subcontract** — linked invoices and retainage
+- **Purchase Orders / PO Receipt** — PO-linked invoices
+- **Posted AP Invoices** — status, pay follow-up, revise, reverse
+- **Audit Report** — transactions after post or payment
+- **Revise AP Invoice**, **Pending / Approve / Rejected AP Invoices** — approval and revise paths
+- **Print Check**, **Manual Check**, **Direct Deposits** — payment posting
+- **New / Pending Payment Proposal** — payment runs
 
-## Related Automation Test Cases
-${tests}
+## Evidence basis
+This document was built from Automation Staging PoC test scenarios for ${workflow.feature}. Technical traceability is stored in the companion workflow JSON only.
 
 ## Required Test Data / Required Fields
-${workflow.requiredData.map((r) => `- ${r.field} (required: ${r.required}) — ${r.sources[0]?.path ?? ""}`).join("\n")}
+${workflow.requiredData.map((r) => `- **${r.field}** (required: ${r.required})`).join("\n")}
+
+## Screens
+Screens were not captured for this run (no live application URL and login were supplied). Re-run with URL, username, password, and client id to add images under \`screens/\` in this folder.
 
 ## Known Limitations
-Automation tests may omit business "why", UI layout, and roles. Mockups are wireframes from field hints only.
+Staging scenarios confirm outcomes on key screens; they do not list every field label on every form. Live screenshots need a separate capture step. Policy “why” beyond what scenarios assert may still need product documentation.
 
 ## Frequently Asked Questions
-**How do I create ${workflow.feature}?** Default teaching path: ${workflow.defaultPath} when no creation method is specified.
+**How do I start with New AP Invoice?** Work through **Customer Usage Scenarios** above, beginning with the default path on New AP Invoice: link prerequisites, enter the invoice, post, and confirm on the audit report and Posted AP Invoices.
+
+**Where do payment methods differ?** Credit card, cheque, direct deposit, manual cheque, and online payment are each exercised from New AP Invoice in the scenarios summarized in the pay-invoice usage section.
 `;
 }

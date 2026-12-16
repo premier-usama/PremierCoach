@@ -107,8 +107,11 @@ export class TfvcClient implements AutomationSourceClient {
   }
 
   async listAllPaths(): Promise<string[]> {
-    const scope = this.config.tfvcScopePath;
-    const items = await this.listItems(scope, "Full");
+    return this.listScopedPaths(this.config.tfvcScopePath);
+  }
+
+  async listScopedPaths(scopePath: string): Promise<string[]> {
+    const items = await this.listItems(scopePath, "Full");
     return items
       .filter((i) => !i.isFolder && i.path)
       .map((i) => i.path!)

@@ -227,9 +227,14 @@ export class AdoGitClient implements AutomationSourceClient {
   }
 
   async listAllPaths(): Promise<string[]> {
+    return this.listScopedPaths("/");
+  }
+
+  async listScopedPaths(scopePath: string): Promise<string[]> {
     const commit = this.getCommitId();
+    const normalized = scopePath.startsWith("/") ? scopePath : `/${scopePath}`;
     const data = await this.getJson<{ value: GitItem[] }>(
-      `${this.repoSegment()}/items?scopePath=/&recursionLevel=Full&versionDescriptor.versionType=commit&versionDescriptor.version=${commit}&api-version=7.1`
+      `${this.repoSegment()}/items?scopePath=${encodeURIComponent(normalized)}&recursionLevel=Full&versionDescriptor.versionType=commit&versionDescriptor.version=${commit}&api-version=7.1`
     );
     return data.value
       .filter((i) => i.gitObjectType === "blob" && i.path)

@@ -113,14 +113,22 @@
 
   function readFeature(input) {
     var block = input.feature || input.featureOverview || input.overview || {};
-    if (typeof block === "string") block = { description: block };
+    if (typeof block === "string") {
+      block = { featureName: block, description: block };
+    }
     if (!block || typeof block !== "object" || Array.isArray(block)) block = {};
+    if (!asText(block.featureName).trim() && typeof input.feature === "string") {
+      block.featureName = input.feature;
+    }
+    var defaultPathHint = asText(input.defaultPath).trim();
+    var description = asText(block.description || block.summary || block.overview || input.description).trim();
+    if (!description && defaultPathHint) description = "Primary path: " + defaultPathHint;
     return {
       moduleName: asText(block.moduleName || block.module || input.moduleName || input.module).trim(),
       featureName: asText(
         block.featureName || block.name || block.title || input.featureName || input.title
       ).trim(),
-      description: asText(block.description || block.summary || block.overview || input.description).trim(),
+      description: description,
       businessPurpose: asText(
         block.businessPurpose || block.purpose || input.businessPurpose || input.purpose
       ).trim(),
@@ -437,6 +445,20 @@
     } else if (Array.isArray(input.steps)) {
       rawSteps = input.steps;
       if (Array.isArray(input.connections)) rawConnections = input.connections;
+    } else if (Array.isArray(input.nodes) && input.nodes.length) {
+      rawSteps = input.nodes.map(function (node) {
+        if (!node || typeof node !== "object") return node;
+        return {
+          id: node.id,
+          title: node.label || node.title || node.name,
+          type: node.type || node.nodeType,
+          screen: node.screen || node.premierScreen,
+          description: node.description
+        };
+      });
+      if (Array.isArray(input.edges)) rawConnections = input.edges;
+      else if (Array.isArray(input.connections)) rawConnections = input.connections;
+      startRaw = asText(input.startStepId || "").trim();
     } else if (workflowInput != null) {
       warn("Workflow steps were not a list and were skipped.");
     }

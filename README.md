@@ -1,6 +1,6 @@
 # PremierCoach
 
-Feature Discovery and teaching agent for Premier applications, backed by TFVC **`$/Core/Phoenix/Staging`** on Azure DevOps (REST only).
+Module teaching agent for Premier applications, backed by **Automation Staging** PoC test scenarios (`$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios`).
 
 ## Cursor skill
 
@@ -10,7 +10,7 @@ The skill lives at [`.cursor/skills/premier-coach`](.cursor/skills/premier-coach
 
 1. Place a Code (Read) PAT in `Agent/local-pat.txt`.
 2. `npm install` in `.cursor/skills/premier-coach/engine`.
-3. Invoke **premier-coach** in Cursor or run:
-   `npx tsx src/cli.ts mvp --prompt "Teach me AP Invoice"` from the engine folder.
+3. Invoke **premier-coach** in Cursor (e.g. **Teach me AP Invoice**) or run:
+   `npx tsx src/cli.ts discover --prompt "Teach me AP Invoice"` from the engine folder, then refine outputs per the skill.
 
 Results are written under `results/FeatureDiscovery*/`.

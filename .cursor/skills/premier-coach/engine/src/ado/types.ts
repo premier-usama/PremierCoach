@@ -36,6 +36,8 @@ export interface ConnectResult {
 export interface AutomationSourceClient {
   connect(): Promise<ConnectResult>;
   listAllPaths(): Promise<string[]>;
+  /** List file paths under a TFVC/Git scope or folder prefix (preferred for scenario discover). */
+  listScopedPaths(scopePath: string): Promise<string[]>;
   fetchFilesBatch(paths: string[]): Promise<Map<string, string>>;
   getActiveProject(): string;
 }

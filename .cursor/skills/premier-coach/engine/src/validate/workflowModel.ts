@@ -55,6 +55,8 @@ export const WorkflowSchema = z.object({
       id: z.string(),
       title: z.string(),
       order: z.number(),
+      narrative: z.string().optional(),
+      screenshot: z.string().optional(),
       prerequisites: z.array(
         z.object({
           text: z.string(),

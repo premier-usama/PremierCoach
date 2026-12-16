@@ -9,9 +9,12 @@ loadEnv();
 const ConfigSchema = z.object({
   adoCollectionUrl: z.string().url(),
   adoProject: z.string().min(1),
-  adoSource: z.enum(["local", "tfvc", "git"]).default("local"),
+  adoSource: z
+    .enum(["local", "local-automation", "tfvc", "git"])
+    .default("tfvc"),
   localStagingRoot: z.string().optional(),
-  tfvcScopePath: z.string().min(1).default("$/Core/Phoenix/Staging"),
+  automationStagingRoot: z.string().optional(),
+  tfvcScopePath: z.string().min(1).default("$/Automation/Staging"),
   adoRepoName: z.string().min(1).default("Automation"),
   adoBranch: z.string().min(1),
   adoPat: z.string().optional(),
@@ -64,9 +67,14 @@ export function loadConfig(): AppConfig {
   const raw = {
     adoCollectionUrl: process.env.ADO_COLLECTION_URL ?? "https://dev.azure.com/JonasPremier",
     adoProject: process.env.ADO_PROJECT ?? "Core",
-    adoSource: (process.env.ADO_SOURCE ?? "local") as "local" | "tfvc" | "git",
+    adoSource: (process.env.ADO_SOURCE ?? "tfvc") as
+      | "local"
+      | "local-automation"
+      | "tfvc"
+      | "git",
     localStagingRoot: process.env.PHOENIX_STAGING_ROOT || undefined,
-    tfvcScopePath: process.env.TFVC_SCOPE_PATH ?? "$/Core/Phoenix/Staging",
+    automationStagingRoot: process.env.AUTOMATION_STAGING_ROOT || undefined,
+    tfvcScopePath: process.env.TFVC_SCOPE_PATH ?? "$/Automation/Staging",
     adoRepoName: process.env.ADO_REPO_NAME ?? "Automation",
     adoBranch: process.env.ADO_BRANCH ?? "Staging",
     adoPat: process.env.ADO_PAT || readPat(repoRoot),

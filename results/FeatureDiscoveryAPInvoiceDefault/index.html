@@ -4,142 +4,176 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>AP Invoice — PremierCoach</title>
+  <link rel="stylesheet" href="./pc-workflow-assets/workflow-template.css" />
   <style>
-    :root { font-family: system-ui, sans-serif; color: #111; background: #f6f6f8; }
-    body { margin: 0; padding: 1rem 1.5rem 3rem; max-width: 960px; }
-    header.page { margin-bottom: 1rem; }
-    nav.steps { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
-  nav.steps button { padding: .4rem .8rem; border: 1px solid #444; background: #fff; cursor: pointer; }
-    nav.steps button[aria-current="step"] { background: #1a4; color: #fff; border-color: #1a4; }
-    .screen-panel { background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 1rem; }
-    .prereq { background: #f0f4ff; padding: .75rem; border-radius: 6px; margin-bottom: 1rem; }
-    .control { display: grid; grid-template-columns: 1fr auto; gap: .5rem; margin: .5rem 0; align-items: center; }
-    .control label { grid-column: 1 / -1; font-weight: 600; }
-    .control input { padding: .4rem; border: 1px solid #999; border-radius: 4px; }
-    .tip-btn { width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid #333; background: #eef; cursor: pointer; font-weight: bold; }
-    .tip-btn:focus-visible { outline: 2px solid #06c; outline-offset: 2px; }
-    .tooltip { position: fixed; max-width:  min(420px, 90vw); background: #222; color: #fff; padding: .75rem; border-radius: 6px; z-index: 10; font-size: .9rem; }
-    #scenarios { margin-top: 2rem; }
-    .scenario { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 1rem; }
+    body { margin: 0; background: #e4ebf1; }
+    #pc-workflow-root { width: min(1180px, calc(100% - 32px)); margin: 16px auto; }
+    .pc-screen-guide {
+      width: min(1180px, calc(100% - 32px));
+      margin: 24px auto 48px;
+      padding: 0 0 24px;
+      font-family: system-ui, sans-serif;
+      color: #111;
+    }
+    .pc-screen-kicker { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: #456; margin: 0 0 0.25rem; }
+    .pc-screen-lead { max-width: 52rem; margin: 0 0 1rem; color: #333; }
+    .pc-screen-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .pc-screen-tab {
+      padding: 0.4rem 0.8rem;
+      border: 1px solid #444;
+      background: #fff;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .pc-screen-tab[aria-current="step"] { background: #1a4; color: #fff; border-color: #1a4; }
+    .pc-screen-panel {
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+    .pc-prereq { background: #f0f4ff; padding: 0.75rem; border-radius: 6px; margin-bottom: 1rem; }
+    .pc-prereq h4 { margin: 0 0 0.5rem; font-size: 0.95rem; }
+    .pc-control {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem;
+      margin: 0.5rem 0;
+      align-items: center;
+    }
+    .pc-control label { grid-column: 1 / -1; font-weight: 600; }
+    .pc-control input { padding: 0.4rem; border: 1px solid #999; border-radius: 4px; }
+    .pc-tip-btn {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      border: 1px solid #333;
+      background: #eef;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .pc-tooltip {
+      position: fixed;
+      max-width: min(420px, 90vw);
+      background: #222;
+      color: #fff;
+      padding: 0.75rem;
+      border-radius: 6px;
+      z-index: 100;
+      font-size: 0.9rem;
+    }
+    .pc-screen-shot { max-width: 100%; border: 1px solid #ccc; border-radius: 4px; }
   </style>
 </head>
 <body>
-  <header class="page">
-    <h1>AP Invoice</h1>
-    <p>Default path: <strong>New AP Invoice</strong>. Evidence from <strong>Core/Phoenix/Staging</strong> only.</p>
-  </header>
-  <nav class="steps" aria-label="Screens">
-    <button type="button" data-goto="0" aria-current="step">New AP Invoice</button>
-  </nav>
+  <div id="pc-workflow-root"></div>
+  <script type="application/json" id="pc-workflow-json">{"schemaVersion":"1.0","meta":{"dataStatus":"verified","sourceNote":"Content is based on Automation Staging PoC scenarios. Confirm field rules with your company procedures.","featureId":"ap-invoice"},"feature":{"moduleName":"Accounts Payable","featureName":"AP Invoice","description":"Primary path: New AP Invoice. Enter vendor invoices in a batch. Link a subcontract or purchase order when the invoice should pull lines from those documents. Post when ready, or pay from here after posting.","businessPurpose":"Enter vendor invoices in a batch. Link a subcontract or purchase order when the invoice should pull lines from those documents. Post when ready, or pay from here after posting.","relatedModules":["New AP Invoice","Posted AP Invoices","Audit Report","Revise AP Invoice","Pending AP Invoices","Approve AP Invoices","PO Receipt","Purchase Orders","Subcontract","Print Check","Direct Deposits"]},"prerequisites":[{"id":"req-vendor","name":"Vendor","category":"Data entry","classification":"mandatory","description":"Required before you can complete this workflow.","explanation":"","screen":"New AP Invoice","module":"Accounts Payable","dependsOn":[]},{"id":"req-invoice-number-unique-per-vendor-not-case-se","name":"Invoice number (unique per vendor, not case-sensitive)","category":"Data entry","classification":"mandatory","description":"Required before you can complete this workflow.","explanation":"","screen":"New AP Invoice","module":"Accounts Payable","dependsOn":[]},{"id":"req-cost-item-on-distribution-lines","name":"Cost item on distribution lines","category":"Data entry","classification":"mandatory","description":"Required before you can complete this workflow.","explanation":"","screen":"New AP Invoice","module":"Accounts Payable","dependsOn":[]},{"id":"req-subcontract-when-invoice-is-subcontract-link","name":"Subcontract (when invoice is subcontract-linked)","category":"Data entry","classification":"conditional","description":"Needed only for certain paths.","explanation":"","screen":"New AP Invoice","module":"Accounts Payable","dependsOn":[]},{"id":"req-purchase-order-and-posted-po-receipt-when-po","name":"Purchase order and posted PO receipt (when PO-linked)","category":"Data entry","classification":"conditional","description":"Needed only for certain paths.","explanation":"","screen":"New AP Invoice","module":"Accounts Payable","dependsOn":[]},{"id":"req-job-when-costs-go-to-a-job","name":"Job (when costs go to a job)","category":"Data entry","classification":"conditional","description":"Needed only for certain paths.","explanation":"","screen":"New AP Invoice","module":"Accounts Payable","dependsOn":[]},{"id":"req-invoice-date-and-payment-terms-due-date-is-c","name":"Invoice date and payment terms (due date is calculated)","category":"Data entry","classification":"mandatory","description":"Required before you can complete this workflow.","explanation":"","screen":"New AP Invoice","module":"Accounts Payable","dependsOn":[]},{"id":"pr-approved-subcontract-on-the-subcontract-scree","name":"Approved subcontract on the Subcontract screen, or PO plus posted receipt, wh…","category":"Prerequisite","classification":"unspecified","description":"Approved subcontract on the Subcontract screen, or PO plus posted receipt, when you are linking.","explanation":"","screen":"New AP Invoice","module":"","dependsOn":[]},{"id":"pr-vendor-and-invoice-details-your-company-requi","name":"Vendor and invoice details your company requires before post.","category":"Prerequisite","classification":"unspecified","description":"Vendor and invoice details your company requires before post.","explanation":"","screen":"New AP Invoice","module":"","dependsOn":[]},{"id":"pr-invoice-must-already-be-posted-from-new-ap-in","name":"Invoice must already be posted from New AP Invoice or approval path.","category":"Prerequisite","classification":"unspecified","description":"Invoice must already be posted from New AP Invoice or approval path.","explanation":"","screen":"Posted AP Invoices","module":"","dependsOn":[]},{"id":"pr-batch-or-payment-was-just-posted","name":"Batch or payment was just posted.","category":"Prerequisite","classification":"unspecified","description":"Batch or payment was just posted.","explanation":"","screen":"Audit report","module":"","dependsOn":[]}],"workflow":{"startStepId":"start","steps":[{"id":"start","title":"Start","description":"","nodeType":"start","screen":"","expectedResult":""},{"id":"prep","title":"Complete prerequisites (subcontract, PO, or job as needed)","description":"","nodeType":"action","screen":"","expectedResult":""},{"id":"new-ap","title":"New AP Invoice — enter and link the invoice","description":"","nodeType":"action","screen":"New AP Invoice","expectedResult":""},{"id":"post","title":"Post the batch","description":"","nodeType":"action","screen":"","expectedResult":""},{"id":"audit","title":"Review the audit report","description":"","nodeType":"action","screen":"","expectedResult":""},{"id":"posted","title":"Confirm on Posted AP Invoices","description":"","nodeType":"action","screen":"Posted AP Invoices","expectedResult":""},{"id":"end","title":"Done","description":"","nodeType":"end","screen":"","expectedResult":""}],"connections":[{"id":"connection-1","from":"start","to":"prep","condition":"","kind":"primary"},{"id":"connection-2","from":"prep","to":"new-ap","condition":"","kind":"primary"},{"id":"connection-3","from":"new-ap","to":"post","condition":"","kind":"primary"},{"id":"connection-4","from":"post","to":"audit","condition":"","kind":"primary"},{"id":"connection-5","from":"audit","to":"posted","condition":"","kind":"primary"},{"id":"connection-6","from":"posted","to":"end","condition":"","kind":"primary"}]},"scenarios":[{"id":"create-post-subcontract","title":"Create and post an invoice linked to a subcontract","businessPurpose":"Record a vendor invoice tied to an approved subcontract and post it.","description":"1. On Subcontract, create the subcontract and confirm it is approved.\n2. On New AP Invoice, select that subcontract, enter the invoice, and add it to the batch.\n3. Post the batch.\n4. Review the audit report for job and general-ledger transactions.\n5. On Posted AP Invoices, confirm the invoice shows as posted.","whenToUse":"Actor: Accounts Payable user","applicableStepIds":["new-ap","post","audit","posted","prep"]},{"id":"create-post-po","title":"Create and post an invoice linked to a purchase order","businessPurpose":"Invoice against a purchase order after the material or service has been received.","description":"1. Create the purchase order on Purchase Orders.\n2. On PO Receipt, receive against that order and post the receipt.\n3. On New AP Invoice, link the purchase order, enter the invoice, and post the batch.\n4. Review the audit report, then confirm the invoice on Posted AP Invoices.","whenToUse":"Actor: Accounts Payable user","applicableStepIds":["new-ap","post","audit","posted"]},{"id":"pay-invoice","title":"Pay a posted invoice from New AP Invoice","businessPurpose":"Pay vendor invoices using the payment method your company uses.","description":"1. Create and post the invoice on New AP Invoice if it is not already posted.\n2. From New AP Invoice, open Pay Invoices and choose a method: credit card, cheque, direct deposit, manual cheque, or online payment.\n3. For cheque payments, print and post cheques on Print Check when prompted.\n4. For direct deposit, complete the direct deposit screen and, where your bank requires it, generate and validate the payment file (CPA, NACHA, ABA, or ANZ formats are exercised in staging).\n5. Confirm the audit report for the payment, then verify the invoice shows as paid on Posted AP Invoices.","whenToUse":"Actor: Accounts Payable user","applicableStepIds":["prep","new-ap","audit","posted"]},{"id":"pay-many-invoices","title":"Pay many invoices in one batch or payment run","businessPurpose":"Settle large volumes without paying invoices one at a time.","description":"1. Enter multiple invoices in one or more batches on New AP Invoice (staging covers batches of 25 to 50 invoices).\n2. Either use Pay Invoices from New AP Invoice, or create a payment run on New Payment Proposal and post it (or post through Pending Payment Proposal).\n3. Print and post cheques when paying by cheque.\n4. Review the audit report and spot-check paid status on Posted AP Invoices.","whenToUse":"Actor: Accounts Payable user","applicableStepIds":["new-ap","post","audit","posted"]},{"id":"adjust-posted","title":"Adjust a posted invoice (memo, date, revise, reverse)","businessPurpose":"Correct or undo posted invoices after the fact.","description":"1. Start from a posted subcontract-linked invoice.\n2. Credit or debit memo: on Posted AP Invoices, add a memo, adjust the line amount on New AP Invoice, and post.\n3. Transaction date: change the date on the posted invoice when your process allows.\n4. Revise: open Revise AP Invoice to change distribution or amounts; post the revision and confirm the original invoice is voided or reversed as expected.\n5. Reverse: reverse the invoice from Posted AP Invoices when no blocking payment run exists.","whenToUse":"Actor: Accounts Payable user","applicableStepIds":["start","new-ap","posted","prep"]},{"id":"refresh-linked-lines","title":"Refresh invoice lines when the subcontract, change order, or PO changes","businessPurpose":"Pick up new prices or quantities from the linked document before posting.","description":"1. Create the invoice linked to a subcontract, subcontract change order, or purchase order.\n2. After the linked document is revised and posted, return to New AP Invoice.\n3. Use Refresh Lines so the grid matches the updated subcontract, change order, or PO.\n4. Post when the lines and budget control look correct.","whenToUse":"Actor: Accounts Payable user","applicableStepIds":["new-ap","posted","prep"]},{"id":"copy-and-add-from","title":"Copy an existing invoice with Add From","businessPurpose":"Start a new invoice from one that was already posted.","description":"1. Post an invoice on New AP Invoice.\n2. Open a new invoice on New AP Invoice and use Add From to copy the prior invoice.\n3. Confirm vendor, amounts, and distributions copied correctly before posting.","whenToUse":"Actor: Accounts Payable user","applicableStepIds":["new-ap","posted"]},{"id":"vendor-job-po-rules","title":"Vendor, job, purchase order, and duplicate-number rules","businessPurpose":"Avoid data-entry mistakes the system is designed to catch.","description":"1. Changing the vendor clears subcontract and purchase order selections on New AP Invoice and Pending AP Invoices.\n2. Job and purchase order are not filled in for you until you choose them.\n3. Posting stops if a required cost item is missing on a line.\n4. The same invoice number for the same vendor is rejected even if the letters differ only by case; duplicates are also caught on pending, approval, and revise screens.\n5. Due date follows the invoice date and payment terms you select.","whenToUse":"Actor: Accounts Payable user","applicableStepIds":["new-ap","posted","prep"]},{"id":"retainage-tax-discount","title":"Retainage, tax, and discount on the invoice","businessPurpose":"Understand calculated amounts on linked subcontracts and discounted lines.","description":"1. When the subcontract uses retainage, retainage amount, percent, and invoice total should calculate before you post.\n2. Tax on multiple lines on the main grid should recalculate when you add or edit lines.\n3. When a discount term credits expense or revenue, the expense column should reflect the discount and the discount should not post as a separate general-ledger account.\n4. Tax should apply to the discounted amount, not the pre-discount total.\n5. A discounted purchase order line can default unit cost on the first and later AP invoices, including while an earlier invoice is still pending.","whenToUse":"Actor: Accounts Payable user","applicableStepIds":["new-ap","posted","prep"]},{"id":"approval-and-subcontract-on-later-screens","title":"Approvals and changing the subcontract on later screens","businessPurpose":"Move invoices through pending and approval and know when subcontract can change.","description":"1. Save batches to Pending AP Invoices; send for approval and post from Pending or Approve AP Invoices as your process requires.\n2. On a normal invoice you can update the subcontract on Pending, Approve, Rejected, and Revise screens.\n3. Invoices created from Sub Pay App keep the subcontract locked on those screens.\n4. If a pending payment run is deleted, invoices that were marked ready to pay should return to outstanding; invoices already paid stay paid.\n5. You cannot reverse an invoice when its payment run has already posted.","whenToUse":"Actor: Accounts Payable user","applicableStepIds":["new-ap","post","posted","prep"]},{"id":"quick-add-vendor","title":"Add a new vendor from the invoice without posting","businessPurpose":"Create a vendor in the moment and keep working on an unposted batch.","description":"1. On New AP Invoice, open the vendor lookup and choose Add Vendor.\n2. Enter vendor code, name, purchase category, and address, then save.\n3. Add the invoice line but leave the batch unposted; close and save.\n4. Confirm the vendor appears on the pending batch and in the Vendors list.","whenToUse":"Actor: Accounts Payable user","applicableStepIds":["new-ap","post","posted"]},{"id":"budget-warnings-calculations","title":"Budget control, warnings, and grid calculations","businessPurpose":"Use budget control and catch labour-line warnings before post.","description":"1. On subcontract-linked invoices, open Budget Control on New AP Invoice and Pending AP Invoices to compare lines to the budget.\n2. For cost-plus jobs, missing occupation, pay code, quantity, or unit of measure can show a warning on New, Pending, and Revise AP Invoice; you can still post when staging allows.\n3. Grid cells can recalculate numeric expressions; the same checks run on pending, approve, rejected, and revise screens after post.\n4. Remaining budget on a job should stay correct when you revise an invoice within budget.","whenToUse":"Actor: Accounts Payable user","applicableStepIds":["new-ap","posted","prep"]}],"explanations":[{"id":"e-prep","stepId":"prep","content":"Complete prerequisites (subcontract, PO, or job as needed)","sequence":1},{"id":"e-new-ap","stepId":"new-ap","content":"New AP Invoice — enter and link the invoice\n\nEnter vendor invoices in a batch. Link a subcontract or purchase order when the invoice should pull lines from those documents. Post when ready, or pay from here after posting.","sequence":2},{"id":"e-post","stepId":"post","content":"Post the batch","sequence":3},{"id":"e-audit","stepId":"audit","content":"Review the audit report","sequence":4},{"id":"e-posted","stepId":"posted","content":"Confirm on Posted AP Invoices\n\nConfirm posted or paid status, add credit or debit memos, change transaction dates, start a revise, or reverse when your process and payment status allow.","sequence":5}]}</script>
+  <script src="./pc-workflow-assets/sanitize.js"></script>
+  <script src="./pc-workflow-assets/adapter.js"></script>
+  <script src="./pc-workflow-assets/engine.js"></script>
+  <script src="./pc-workflow-assets/render.js"></script>
+  <script src="./pc-workflow-assets/workflow-template.js"></script>
+  <script>
+    (function () {
+      var root = document.getElementById("pc-workflow-root");
+      if (root) PremierWorkflow.mount(root);
+    })();
+  </script>
   
-    <section class="screen-panel" data-screen-index="0" >
-      <header><h2>New AP Invoice</h2></header>
-      <aside class="prereq"><h3>Prerequisites</h3><ul><li>Unknown — not found in Core/Phoenix/Staging</li></ul></aside>
-      <div class="form-mock">
-        <div class="control">
-          <label for="new-ap-invoice-field-0">vendor</label>
-          <input id="new-ap-invoice-field-0" type="text" readonly aria-describedby="tip-new-ap-invoice-field-0" />
-          <button type="button" class="tip-btn" aria-label="Info for vendor"
-            aria-controls="tip-new-ap-invoice-field-0" data-tip="Data source: Unknown — not found in Core/Phoenix/Staging | Prerequisites: (none cited) | Source: Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs">i</button>
-          <div id="tip-new-ap-invoice-field-0" class="tooltip" role="tooltip" hidden></div>
+  <section class="pc-screen-guide" id="pc-screen-guide" aria-labelledby="pc-screen-guide-title">
+    <p class="pc-screen-kicker">Screen guide</p>
+    <h2 id="pc-screen-guide-title">Premier screens and fields</h2>
+    <p class="pc-screen-lead">Wireframe-style reference for where to enter data. Tooltips describe what to prepare; they are not live Premier screens.</p>
+    <nav class="pc-screen-nav" aria-label="Screens"><button type="button" class="pc-screen-tab" data-goto="0" aria-current="step">New AP Invoice</button><button type="button" class="pc-screen-tab" data-goto="1" >Posted AP Invoices</button><button type="button" class="pc-screen-tab" data-goto="2" >Audit report</button></nav>
+    
+    <section class="pc-screen-panel" data-screen-index="0" >
+      <header><h3>New AP Invoice</h3></header>
+      <aside class="pc-prereq"><h4>Prerequisites (where to fill)</h4><ul><li>Approved subcontract on the Subcontract screen, or PO plus posted receipt, when you are linking.</li><li>Vendor and invoice details your company requires before post.</li></ul></aside>
+      <p class="pc-screen-narrative">Enter vendor invoices in a batch. Link a subcontract or purchase order when the invoice should pull lines from those documents. Post when ready, or pay from here after posting.</p>
+      
+      <div class="pc-form-mock">
+        <div class="pc-control">
+          <label for="vendor">Vendor</label>
+          <input id="vendor" type="text" readonly aria-describedby="tip-vendor" />
+          <button type="button" class="pc-tip-btn" aria-label="Info for Vendor"
+            aria-controls="tip-vendor" data-tip="Choose the payee. You can add a vendor from the lookup without posting the batch. Before you start: Use Vendors or Add Vendor on the lookup.">i</button>
+          <div id="tip-vendor" class="pc-tooltip" role="tooltip" hidden></div>
         </div>
 
-        <div class="control">
-          <label for="new-ap-invoice-field-1">Vendor</label>
-          <input id="new-ap-invoice-field-1" type="text" readonly aria-describedby="tip-new-ap-invoice-field-1" />
-          <button type="button" class="tip-btn" aria-label="Info for Vendor"
-            aria-controls="tip-new-ap-invoice-field-1" data-tip="Data source: Unknown — not found in Core/Phoenix/Staging | Prerequisites: (none cited) | Source: Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs">i</button>
-          <div id="tip-new-ap-invoice-field-1" class="tooltip" role="tooltip" hidden></div>
+        <div class="pc-control">
+          <label for="subcontract">Subcontract</label>
+          <input id="subcontract" type="text" readonly aria-describedby="tip-subcontract" />
+          <button type="button" class="pc-tip-btn" aria-label="Info for Subcontract"
+            aria-controls="tip-subcontract" data-tip="Link to an approved subcontract so lines and retainage can flow from it. Before you start: Create the subcontract first.">i</button>
+          <div id="tip-subcontract" class="pc-tooltip" role="tooltip" hidden></div>
         </div>
 
-        <div class="control">
-          <label for="new-ap-invoice-field-2">VENDOR</label>
-          <input id="new-ap-invoice-field-2" type="text" readonly aria-describedby="tip-new-ap-invoice-field-2" />
-          <button type="button" class="tip-btn" aria-label="Info for VENDOR"
-            aria-controls="tip-new-ap-invoice-field-2" data-tip="Data source: Unknown — not found in Core/Phoenix/Staging | Prerequisites: (none cited) | Source: Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs">i</button>
-          <div id="tip-new-ap-invoice-field-2" class="tooltip" role="tooltip" hidden></div>
+        <div class="pc-control">
+          <label for="po">Purchase order</label>
+          <input id="po" type="text" readonly aria-describedby="tip-po" />
+          <button type="button" class="pc-tip-btn" aria-label="Info for Purchase order"
+            aria-controls="tip-po" data-tip="Link to a PO after the PO receipt is posted. Before you start: Purchase order and PO receipt.">i</button>
+          <div id="tip-po" class="pc-tooltip" role="tooltip" hidden></div>
         </div>
 
-        <div class="control">
-          <label for="new-ap-invoice-field-3">Company</label>
-          <input id="new-ap-invoice-field-3" type="text" readonly aria-describedby="tip-new-ap-invoice-field-3" />
-          <button type="button" class="tip-btn" aria-label="Info for Company"
-            aria-controls="tip-new-ap-invoice-field-3" data-tip="Data source: Unknown — not found in Core/Phoenix/Staging | Prerequisites: (none cited) | Source: Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs">i</button>
-          <div id="tip-new-ap-invoice-field-3" class="tooltip" role="tooltip" hidden></div>
-        </div>
-
-        <div class="control">
-          <label for="new-ap-invoice-field-4">company</label>
-          <input id="new-ap-invoice-field-4" type="text" readonly aria-describedby="tip-new-ap-invoice-field-4" />
-          <button type="button" class="tip-btn" aria-label="Info for company"
-            aria-controls="tip-new-ap-invoice-field-4" data-tip="Data source: Unknown — not found in Core/Phoenix/Staging | Prerequisites: (none cited) | Source: Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs">i</button>
-          <div id="tip-new-ap-invoice-field-4" class="tooltip" role="tooltip" hidden></div>
-        </div>
-
-        <div class="control">
-          <label for="new-ap-invoice-field-5">Invoice</label>
-          <input id="new-ap-invoice-field-5" type="text" readonly aria-describedby="tip-new-ap-invoice-field-5" />
-          <button type="button" class="tip-btn" aria-label="Info for Invoice"
-            aria-controls="tip-new-ap-invoice-field-5" data-tip="Data source: Unknown — not found in Core/Phoenix/Staging | Prerequisites: (none cited) | Source: Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs">i</button>
-          <div id="tip-new-ap-invoice-field-5" class="tooltip" role="tooltip" hidden></div>
-        </div>
-
-        <div class="control">
-          <label for="new-ap-invoice-field-6">invoice</label>
-          <input id="new-ap-invoice-field-6" type="text" readonly aria-describedby="tip-new-ap-invoice-field-6" />
-          <button type="button" class="tip-btn" aria-label="Info for invoice"
-            aria-controls="tip-new-ap-invoice-field-6" data-tip="Data source: Unknown — not found in Core/Phoenix/Staging | Prerequisites: (none cited) | Source: Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs">i</button>
-          <div id="tip-new-ap-invoice-field-6" class="tooltip" role="tooltip" hidden></div>
-        </div>
-
-        <div class="control">
-          <label for="new-ap-invoice-field-7">INVOICE</label>
-          <input id="new-ap-invoice-field-7" type="text" readonly aria-describedby="tip-new-ap-invoice-field-7" />
-          <button type="button" class="tip-btn" aria-label="Info for INVOICE"
-            aria-controls="tip-new-ap-invoice-field-7" data-tip="Data source: Unknown — not found in Core/Phoenix/Staging | Prerequisites: (none cited) | Source: Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs">i</button>
-          <div id="tip-new-ap-invoice-field-7" class="tooltip" role="tooltip" hidden></div>
+        <div class="pc-control">
+          <label for="invoice-number">Invoice number</label>
+          <input id="invoice-number" type="text" readonly aria-describedby="tip-invoice-number" />
+          <button type="button" class="pc-tip-btn" aria-label="Info for Invoice number"
+            aria-controls="tip-invoice-number" data-tip="Must be unique per vendor; the system treats different letter casing as the same number.">i</button>
+          <div id="tip-invoice-number" class="pc-tooltip" role="tooltip" hidden></div>
         </div></div>
     </section>
-  <section id="scenarios">
-    <h2>Customer usage scenarios</h2>
-    
-      <article class="scenario">
-        <h3>AP Invoice — default path (New AP Invoice)</h3>
-        <p><strong>Actor:</strong> Unknown — not found in Core/Phoenix/Staging</p>
-        <p><strong>Goal:</strong> Exercise AP Invoice via New AP Invoice as covered by Automation tests.</p>
-        <ol><li>Open New AP Invoice (see test navigation in source).</li><li>Complete required fields per automation steps.</li><li>Submit/save per test assertions.</li></ol>
-        <p><strong>Outcome:</strong> Expected state asserted in automation tests (see Sources).</p>
-      </article>
+
+    <section class="pc-screen-panel" data-screen-index="1" hidden>
+      <header><h3>Posted AP Invoices</h3></header>
+      <aside class="pc-prereq"><h4>Prerequisites (where to fill)</h4><ul><li>Invoice must already be posted from New AP Invoice or approval path.</li></ul></aside>
+      <p class="pc-screen-narrative">Confirm posted or paid status, add credit or debit memos, change transaction dates, start a revise, or reverse when your process and payment status allow.</p>
+      
+      <div class="pc-form-mock"><p>See the usage scenarios in the workflow section above for fields and steps on this screen.</p></div>
+    </section>
+
+    <section class="pc-screen-panel" data-screen-index="2" hidden>
+      <header><h3>Audit report</h3></header>
+      <aside class="pc-prereq"><h4>Prerequisites (where to fill)</h4><ul><li>Batch or payment was just posted.</li></ul></aside>
+      <p class="pc-screen-narrative">After post or payment, review job and general-ledger transactions. Errors such as missing cost items or tax group mismatches appear here.</p>
+      
+      <div class="pc-form-mock"><p>See the usage scenarios in the workflow section above for fields and steps on this screen.</p></div>
+    </section>
   </section>
   <script>
-    const panels = [...document.querySelectorAll('.screen-panel')];
-    const navBtns = [...document.querySelectorAll('nav.steps button')];
-    function showScreen(i) {
-      panels.forEach((p, idx) => { p.hidden = idx !== i; });
-      navBtns.forEach((b, idx) => {
-        if (idx === i) b.setAttribute('aria-current', 'step');
-        else b.removeAttribute('aria-current');
+    (function () {
+      var panels = [].slice.call(document.querySelectorAll(".pc-screen-panel"));
+      var navBtns = [].slice.call(document.querySelectorAll(".pc-screen-tab"));
+      function showScreen(i) {
+        panels.forEach(function (p, idx) { p.hidden = idx !== i; });
+        navBtns.forEach(function (b, idx) {
+          if (idx === i) b.setAttribute("aria-current", "step");
+          else b.removeAttribute("aria-current");
+        });
+      }
+      navBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () { showScreen(Number(btn.dataset.goto)); });
       });
-    }
-    navBtns.forEach((btn) => btn.addEventListener('click', () => showScreen(Number(btn.dataset.goto))));
-    let openTip = null;
-    document.querySelectorAll('.tip-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('aria-controls');
-        const tip = document.getElementById(id);
-        if (!tip) return;
-        if (openTip && openTip !== tip) openTip.hidden = true;
-        tip.textContent = btn.dataset.tip || '';
-        const r = btn.getBoundingClientRect();
-        tip.style.left = Math.min(r.left, window.innerWidth - 440) + 'px';
-        tip.style.top = (r.bottom + 8) + 'px';
-        tip.hidden = !tip.hidden;
-        openTip = tip.hidden ? null : tip;
+      var openTip = null;
+      document.querySelectorAll(".pc-tip-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.getAttribute("aria-controls");
+          var tip = document.getElementById(id);
+          if (!tip) return;
+          if (openTip && openTip !== tip) openTip.hidden = true;
+          tip.textContent = btn.getAttribute("data-tip") || "";
+          var r = btn.getBoundingClientRect();
+          tip.style.left = Math.min(r.left, window.innerWidth - 440) + "px";
+          tip.style.top = r.bottom + 8 + "px";
+          tip.hidden = !tip.hidden;
+          openTip = tip.hidden ? null : tip;
+        });
       });
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && openTip) { openTip.hidden = true; openTip = null; }
-    });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && openTip) { openTip.hidden = true; openTip = null; }
+      });
+    })();
   </script>
 </body>
 </html>
