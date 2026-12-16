@@ -1,0 +1,28 @@
+Investigate all available knowledge sources in the existing project that can help an AI agent understand application features.
+
+Consider:
+
+Automation test cases
+Application source code
+API definitions
+Configuration files
+Database schemas and models
+Existing functional documentation
+Existing AI agents
+Business rules and validation logic
+Application metadata
+
+For each source, explain:
+
+What information it contains.
+How it can be accessed.
+How information can be extracted.
+How it can be associated with an application feature.
+Its reliability as a source of business knowledge.
+Its limitations.
+
+Identify existing utilities and components that can be reused.
+
+Do not create or modify any files.
+
+Provide a knowledge-source inventory with actual file paths.

@@ -1,0 +1,34 @@
+Design the functional documentation generation capability for the Feature Discovery Agent.
+
+When a user requests a feature, the agent should generate structured functional documentation.
+
+Use this documentation structure:
+
+Feature Overview
+Business Purpose
+Customer Usage Scenarios
+Prerequisites
+User Roles and Permissions
+Feature Configurations
+End-to-End Business Workflow
+Business Rules and Validations
+Alternative Scenarios
+Exception Handling
+Module Dependencies
+Related Automation Test Cases
+Known Limitations
+Frequently Asked Questions
+
+Define:
+
+Documentation generation workflow.
+Required information for each section.
+How information from different sources is consolidated.
+How source traceability is maintained.
+How missing information is represented.
+How generated documentation is structured.
+How documentation can be updated when source code or test cases change.
+
+Reuse existing project patterns and libraries.
+
+Do not implement anything.

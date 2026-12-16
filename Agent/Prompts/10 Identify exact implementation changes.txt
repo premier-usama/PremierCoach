@@ -1,0 +1,27 @@
+Based on all previous analysis and design, prepare a detailed implementation plan for the Feature Discovery & Business Flow Understanding Agent.
+
+Identify:
+
+Existing files that need modification.
+New files that need creation.
+Existing agents that can be reused.
+Existing services and utilities that can be reused.
+New components that are genuinely required.
+Required dependencies, if any.
+Integration points.
+Testing requirements.
+
+For every proposed file change, explain:
+
+File path.
+Purpose.
+Existing functionality.
+Proposed changes.
+Dependencies.
+Reason for the change.
+
+Organize the implementation into small, independently verifiable tasks.
+
+Do not modify or create any files.
+
+Do not duplicate existing functionality.

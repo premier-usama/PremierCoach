@@ -1,0 +1,20 @@
+Create a detailed, dependency-aware implementation roadmap for the Feature Discovery & Business Flow Understanding Agent.
+
+Break implementation into small phases:
+
+Phase 1: Foundation and agent integration. Phase 2: Feature identification. Phase 3: Automation test case knowledge extraction. Phase 4: Application and configuration analysis. Phase 5: Business workflow reconstruction. Phase 6: Business rules and dependency identification. Phase 7: Functional documentation generation. Phase 8: Interactive conversational experience. Phase 9: Testing and validation. Phase 10: Integration and rollout.
+
+For every phase provide:
+
+Objective.
+Tasks.
+Existing files to reuse.
+Files to create or modify.
+Dependencies on previous phases.
+Expected deliverables.
+Acceptance criteria.
+Unit and integration testing requirements.
+
+Prioritize an MVP that can successfully answer "Teach me AP Invoice" using existing automation test cases and available project knowledge.
+
+Do not write code or modify files.
