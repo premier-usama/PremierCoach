@@ -1,0 +1,22 @@
+Analyze all existing AI agents in this project in detail.
+
+For each agent, identify:
+
+Agent name and business purpose.
+Main responsibilities.
+Entry point and execution flow.
+Prompt structure and prompt location.
+LLM/model integration.
+Tools and functions used.
+Input and output formats.
+How context and conversation history are maintained.
+How errors and exceptions are handled.
+How the agent is tested.
+
+Identify common implementation patterns shared across agents.
+
+Determine which existing agents, services, tools, and utilities can be reused for the new Feature Discovery & Business Flow Understanding Agent.
+
+Do not modify any code or create files.
+
+Provide file paths and evidence for every finding.

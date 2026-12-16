@@ -1,0 +1,30 @@
+Design the business workflow understanding capability.
+
+Example request:
+
+"Teach me AP Invoice."
+
+The agent should discover the complete business process instead of simply summarizing automation test cases.
+
+Plan how to identify:
+
+Workflow initiation.
+Preconditions.
+User actions.
+System processing.
+Business validations.
+Approval and authorization.
+Workflow transitions.
+Successful completion.
+Alternative scenarios.
+Exception handling.
+Downstream dependencies.
+Customer-facing outcomes.
+
+Explain how information from multiple test cases can be combined to reconstruct an end-to-end workflow.
+
+Define how the agent should differentiate verified behavior from inferred business logic.
+
+Include an example AP Invoice workflow using only information supported by the existing project.
+
+Do not modify files.

@@ -1,0 +1,31 @@
+Design the technical architecture for the Feature Discovery & Business Flow Understanding Agent based on the actual existing project architecture.
+
+Requirements:
+
+Reuse existing agent implementation patterns.
+Reuse existing LLM integrations and configurations.
+Reuse existing prompt management patterns.
+Reuse existing tools and shared services.
+Reuse the automation test framework as a knowledge source.
+Avoid unnecessary new frameworks or dependencies.
+Maintain compatibility with existing agents.
+
+Define:
+
+Agent entry point.
+Agent execution flow.
+Knowledge retrieval approach.
+Test case analysis mechanism.
+Application source analysis mechanism.
+Configuration analysis mechanism.
+Business workflow understanding mechanism.
+Context management.
+Documentation generation.
+Conversation handling.
+Error handling.
+
+Explain whether the implementation should use one agent or multiple specialized agents based on the existing architecture.
+
+Provide an architecture diagram and component responsibilities.
+
+Do not modify code.
