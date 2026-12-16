@@ -26,7 +26,7 @@
 <body>
   <header class="page">
     <h1>AP Invoice</h1>
-    <p>Default path: <strong>New AP Invoice</strong>. Evidence from Automation Staging only.</p>
+    <p>Default path: <strong>New AP Invoice</strong>. Evidence from <strong>Core/Phoenix/Staging</strong> only.</p>
   </header>
   <nav class="steps" aria-label="Screens">
     <button type="button" data-goto="0" aria-current="step">New AP Invoice</button>
@@ -34,13 +34,13 @@
   
     <section class="screen-panel" data-screen-index="0" >
       <header><h2>New AP Invoice</h2></header>
-      <aside class="prereq"><h3>Prerequisites</h3><ul><li>Unknown — not found in Automation Staging</li></ul></aside>
+      <aside class="prereq"><h3>Prerequisites</h3><ul><li>Unknown — not found in Core/Phoenix/Staging</li></ul></aside>
       <div class="form-mock">
         <div class="control">
-          <label for="new-ap-invoice-field-0">InvoiceNumber</label>
+          <label for="new-ap-invoice-field-0">vendor</label>
           <input id="new-ap-invoice-field-0" type="text" readonly aria-describedby="tip-new-ap-invoice-field-0" />
-          <button type="button" class="tip-btn" aria-label="Info for InvoiceNumber"
-            aria-controls="tip-new-ap-invoice-field-0" data-tip="Data source: Unknown — not found in Automation Staging | Prerequisites: (none cited) | Source: Tests/AP/NewAPInvoiceTests.cs">i</button>
+          <button type="button" class="tip-btn" aria-label="Info for vendor"
+            aria-controls="tip-new-ap-invoice-field-0" data-tip="Data source: Unknown — not found in Core/Phoenix/Staging | Prerequisites: (none cited) | Source: Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs">i</button>
           <div id="tip-new-ap-invoice-field-0" class="tooltip" role="tooltip" hidden></div>
         </div>
 
@@ -48,24 +48,56 @@
           <label for="new-ap-invoice-field-1">Vendor</label>
           <input id="new-ap-invoice-field-1" type="text" readonly aria-describedby="tip-new-ap-invoice-field-1" />
           <button type="button" class="tip-btn" aria-label="Info for Vendor"
-            aria-controls="tip-new-ap-invoice-field-1" data-tip="Data source: Unknown — not found in Automation Staging | Prerequisites: (none cited) | Source: Tests/AP/NewAPInvoiceTests.cs">i</button>
+            aria-controls="tip-new-ap-invoice-field-1" data-tip="Data source: Unknown — not found in Core/Phoenix/Staging | Prerequisites: (none cited) | Source: Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs">i</button>
           <div id="tip-new-ap-invoice-field-1" class="tooltip" role="tooltip" hidden></div>
         </div>
 
         <div class="control">
-          <label for="new-ap-invoice-field-2">Invoice</label>
+          <label for="new-ap-invoice-field-2">VENDOR</label>
           <input id="new-ap-invoice-field-2" type="text" readonly aria-describedby="tip-new-ap-invoice-field-2" />
-          <button type="button" class="tip-btn" aria-label="Info for Invoice"
-            aria-controls="tip-new-ap-invoice-field-2" data-tip="Data source: Unknown — not found in Automation Staging | Prerequisites: (none cited) | Source: Tests/AP/NewAPInvoiceTests.cs">i</button>
+          <button type="button" class="tip-btn" aria-label="Info for VENDOR"
+            aria-controls="tip-new-ap-invoice-field-2" data-tip="Data source: Unknown — not found in Core/Phoenix/Staging | Prerequisites: (none cited) | Source: Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs">i</button>
           <div id="tip-new-ap-invoice-field-2" class="tooltip" role="tooltip" hidden></div>
         </div>
 
         <div class="control">
-          <label for="new-ap-invoice-field-3">invoice</label>
+          <label for="new-ap-invoice-field-3">Company</label>
           <input id="new-ap-invoice-field-3" type="text" readonly aria-describedby="tip-new-ap-invoice-field-3" />
-          <button type="button" class="tip-btn" aria-label="Info for invoice"
-            aria-controls="tip-new-ap-invoice-field-3" data-tip="Data source: Unknown — not found in Automation Staging | Prerequisites: (none cited) | Source: Tests/AP/NewAPInvoiceTests.cs">i</button>
+          <button type="button" class="tip-btn" aria-label="Info for Company"
+            aria-controls="tip-new-ap-invoice-field-3" data-tip="Data source: Unknown — not found in Core/Phoenix/Staging | Prerequisites: (none cited) | Source: Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs">i</button>
           <div id="tip-new-ap-invoice-field-3" class="tooltip" role="tooltip" hidden></div>
+        </div>
+
+        <div class="control">
+          <label for="new-ap-invoice-field-4">company</label>
+          <input id="new-ap-invoice-field-4" type="text" readonly aria-describedby="tip-new-ap-invoice-field-4" />
+          <button type="button" class="tip-btn" aria-label="Info for company"
+            aria-controls="tip-new-ap-invoice-field-4" data-tip="Data source: Unknown — not found in Core/Phoenix/Staging | Prerequisites: (none cited) | Source: Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs">i</button>
+          <div id="tip-new-ap-invoice-field-4" class="tooltip" role="tooltip" hidden></div>
+        </div>
+
+        <div class="control">
+          <label for="new-ap-invoice-field-5">Invoice</label>
+          <input id="new-ap-invoice-field-5" type="text" readonly aria-describedby="tip-new-ap-invoice-field-5" />
+          <button type="button" class="tip-btn" aria-label="Info for Invoice"
+            aria-controls="tip-new-ap-invoice-field-5" data-tip="Data source: Unknown — not found in Core/Phoenix/Staging | Prerequisites: (none cited) | Source: Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs">i</button>
+          <div id="tip-new-ap-invoice-field-5" class="tooltip" role="tooltip" hidden></div>
+        </div>
+
+        <div class="control">
+          <label for="new-ap-invoice-field-6">invoice</label>
+          <input id="new-ap-invoice-field-6" type="text" readonly aria-describedby="tip-new-ap-invoice-field-6" />
+          <button type="button" class="tip-btn" aria-label="Info for invoice"
+            aria-controls="tip-new-ap-invoice-field-6" data-tip="Data source: Unknown — not found in Core/Phoenix/Staging | Prerequisites: (none cited) | Source: Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs">i</button>
+          <div id="tip-new-ap-invoice-field-6" class="tooltip" role="tooltip" hidden></div>
+        </div>
+
+        <div class="control">
+          <label for="new-ap-invoice-field-7">INVOICE</label>
+          <input id="new-ap-invoice-field-7" type="text" readonly aria-describedby="tip-new-ap-invoice-field-7" />
+          <button type="button" class="tip-btn" aria-label="Info for INVOICE"
+            aria-controls="tip-new-ap-invoice-field-7" data-tip="Data source: Unknown — not found in Core/Phoenix/Staging | Prerequisites: (none cited) | Source: Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs">i</button>
+          <div id="tip-new-ap-invoice-field-7" class="tooltip" role="tooltip" hidden></div>
         </div></div>
     </section>
   <section id="scenarios">
@@ -73,7 +105,7 @@
     
       <article class="scenario">
         <h3>AP Invoice — default path (New AP Invoice)</h3>
-        <p><strong>Actor:</strong> Unknown — not found in Automation Staging</p>
+        <p><strong>Actor:</strong> Unknown — not found in Core/Phoenix/Staging</p>
         <p><strong>Goal:</strong> Exercise AP Invoice via New AP Invoice as covered by Automation tests.</p>
         <ol><li>Open New AP Invoice (see test navigation in source).</li><li>Complete required fields per automation steps.</li><li>Submit/save per test assertions.</li></ol>
         <p><strong>Outcome:</strong> Expected state asserted in automation tests (see Sources).</p>

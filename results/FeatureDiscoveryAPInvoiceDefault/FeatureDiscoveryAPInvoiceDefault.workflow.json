@@ -33,13 +33,13 @@
   ],
   "requiredData": [
     {
-      "field": "InvoiceNumber",
+      "field": "vendor",
       "required": true,
       "sources": [
         {
-          "path": "Tests/AP/NewAPInvoiceTests.cs",
+          "path": "Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs",
           "branch": "Staging",
-          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          "commit": "local"
         }
       ]
     },
@@ -48,31 +48,42 @@
       "required": true,
       "sources": [
         {
-          "path": "Tests/AP/NewAPInvoiceTests.cs",
+          "path": "Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs",
           "branch": "Staging",
-          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          "commit": "local"
         }
       ]
     },
     {
-      "field": "Invoice",
+      "field": "VENDOR",
       "required": true,
       "sources": [
         {
-          "path": "Tests/AP/NewAPInvoiceTests.cs",
+          "path": "Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs",
           "branch": "Staging",
-          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          "commit": "local"
         }
       ]
     },
     {
-      "field": "invoice",
+      "field": "Company",
       "required": true,
       "sources": [
         {
-          "path": "Tests/AP/NewAPInvoiceTests.cs",
+          "path": "Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs",
           "branch": "Staging",
-          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          "commit": "local"
+        }
+      ]
+    },
+    {
+      "field": "company",
+      "required": true,
+      "sources": [
+        {
+          "path": "Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs",
+          "branch": "Staging",
+          "commit": "local"
         }
       ]
     }
@@ -88,9 +99,19 @@
       ],
       "sources": [
         {
-          "path": "Tests/AP/NewAPInvoiceTests.cs",
+          "path": "Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs",
           "branch": "Staging",
-          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          "commit": "local"
+        },
+        {
+          "path": "Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgentContext.cs",
+          "branch": "Staging",
+          "commit": "local"
+        },
+        {
+          "path": "Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/RIAServicesServer/AP/APInvoiceAutomationRun.cs",
+          "branch": "Staging",
+          "commit": "local"
         }
       ]
     }
@@ -99,7 +120,7 @@
     {
       "id": "ap-invoice-default",
       "title": "AP Invoice — default path (New AP Invoice)",
-      "actor": "Unknown — not found in Automation Staging",
+      "actor": "Unknown — not found in Core/Phoenix/Staging",
       "goal": "Exercise AP Invoice via New AP Invoice as covered by Automation tests.",
       "steps": [
         "Open New AP Invoice (see test navigation in source).",
@@ -109,9 +130,19 @@
       "outcome": "Expected state asserted in automation tests (see Sources).",
       "sources": [
         {
-          "path": "Tests/AP/NewAPInvoiceTests.cs",
+          "path": "Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs",
           "branch": "Staging",
-          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          "commit": "local"
+        },
+        {
+          "path": "Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgentContext.cs",
+          "branch": "Staging",
+          "commit": "local"
+        },
+        {
+          "path": "Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/RIAServicesServer/AP/APInvoiceAutomationRun.cs",
+          "branch": "Staging",
+          "commit": "local"
         }
       ]
     }
@@ -123,12 +154,22 @@
       "order": 1,
       "prerequisites": [
         {
-          "text": "Unknown — not found in Automation Staging",
+          "text": "Unknown — not found in Core/Phoenix/Staging",
           "sources": [
             {
-              "path": "Tests/AP/NewAPInvoiceTests.cs",
+              "path": "Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs",
               "branch": "Staging",
-              "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              "commit": "local"
+            },
+            {
+              "path": "Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgentContext.cs",
+              "branch": "Staging",
+              "commit": "local"
+            },
+            {
+              "path": "Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/RIAServicesServer/AP/APInvoiceAutomationRun.cs",
+              "branch": "Staging",
+              "commit": "local"
             }
           ]
         }
@@ -136,53 +177,105 @@
       "controls": [
         {
           "id": "new-ap-invoice-field-0",
-          "label": "InvoiceNumber",
-          "dataSource": "Unknown — not found in Automation Staging",
+          "label": "vendor",
+          "dataSource": "Unknown — not found in Core/Phoenix/Staging",
           "prerequisites": [],
           "sources": [
             {
-              "path": "Tests/AP/NewAPInvoiceTests.cs",
+              "path": "Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs",
               "branch": "Staging",
-              "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              "commit": "local"
             }
           ]
         },
         {
           "id": "new-ap-invoice-field-1",
           "label": "Vendor",
-          "dataSource": "Unknown — not found in Automation Staging",
+          "dataSource": "Unknown — not found in Core/Phoenix/Staging",
           "prerequisites": [],
           "sources": [
             {
-              "path": "Tests/AP/NewAPInvoiceTests.cs",
+              "path": "Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs",
               "branch": "Staging",
-              "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              "commit": "local"
             }
           ]
         },
         {
           "id": "new-ap-invoice-field-2",
-          "label": "Invoice",
-          "dataSource": "Unknown — not found in Automation Staging",
+          "label": "VENDOR",
+          "dataSource": "Unknown — not found in Core/Phoenix/Staging",
           "prerequisites": [],
           "sources": [
             {
-              "path": "Tests/AP/NewAPInvoiceTests.cs",
+              "path": "Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs",
               "branch": "Staging",
-              "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              "commit": "local"
             }
           ]
         },
         {
           "id": "new-ap-invoice-field-3",
-          "label": "invoice",
-          "dataSource": "Unknown — not found in Automation Staging",
+          "label": "Company",
+          "dataSource": "Unknown — not found in Core/Phoenix/Staging",
           "prerequisites": [],
           "sources": [
             {
-              "path": "Tests/AP/NewAPInvoiceTests.cs",
+              "path": "Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs",
               "branch": "Staging",
-              "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              "commit": "local"
+            }
+          ]
+        },
+        {
+          "id": "new-ap-invoice-field-4",
+          "label": "company",
+          "dataSource": "Unknown — not found in Core/Phoenix/Staging",
+          "prerequisites": [],
+          "sources": [
+            {
+              "path": "Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs",
+              "branch": "Staging",
+              "commit": "local"
+            }
+          ]
+        },
+        {
+          "id": "new-ap-invoice-field-5",
+          "label": "Invoice",
+          "dataSource": "Unknown — not found in Core/Phoenix/Staging",
+          "prerequisites": [],
+          "sources": [
+            {
+              "path": "Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs",
+              "branch": "Staging",
+              "commit": "local"
+            }
+          ]
+        },
+        {
+          "id": "new-ap-invoice-field-6",
+          "label": "invoice",
+          "dataSource": "Unknown — not found in Core/Phoenix/Staging",
+          "prerequisites": [],
+          "sources": [
+            {
+              "path": "Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs",
+              "branch": "Staging",
+              "commit": "local"
+            }
+          ]
+        },
+        {
+          "id": "new-ap-invoice-field-7",
+          "label": "INVOICE",
+          "dataSource": "Unknown — not found in Core/Phoenix/Staging",
+          "prerequisites": [],
+          "sources": [
+            {
+              "path": "Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs",
+              "branch": "Staging",
+              "commit": "local"
             }
           ]
         }
@@ -191,9 +284,29 @@
   ],
   "sources": [
     {
-      "path": "Tests/AP/NewAPInvoiceTests.cs",
+      "path": "Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgent.cs",
       "branch": "Staging",
-      "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      "commit": "local"
+    },
+    {
+      "path": "Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/Premier.AI.Agents/APInvoiceAgent/APInvoiceAgentContext.cs",
+      "branch": "Staging",
+      "commit": "local"
+    },
+    {
+      "path": "Core/Phoenix/Staging/aidlc-workspaces/29115/.review-bridge/Application/RIAServicesServer/AP/APInvoiceAutomationRun.cs",
+      "branch": "Staging",
+      "commit": "local"
+    },
+    {
+      "path": "Core/Phoenix/Staging/Application/Launch.WebSite/AP/APInvoiceAutomationEditability.cs",
+      "branch": "Staging",
+      "commit": "local"
+    },
+    {
+      "path": "Core/Phoenix/Staging/Application/Launch.WebSite/App/Components/AP/APInvoice.ts",
+      "branch": "Staging",
+      "commit": "local"
     }
   ]
 }

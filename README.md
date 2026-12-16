@@ -1,6 +1,6 @@
 # PremierCoach
 
-Feature Discovery and teaching agent for Premier applications, backed by Automation test evidence on Azure DevOps (**Staging** branch).
+Feature Discovery and teaching agent for Premier applications, backed by TFVC **`$/Core/Phoenix/Staging`** on Azure DevOps (REST only).
 
 ## Cursor skill
 
