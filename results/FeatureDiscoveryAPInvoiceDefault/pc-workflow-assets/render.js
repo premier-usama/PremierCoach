@@ -134,7 +134,7 @@
 
     var prereqSection = buildPrerequisites(model, reduced, instance);
     var workflowUi = buildWorkflow(model, session, reduced, instance);
-    var scenarioUi = buildScenarios(model, session, workflowUi.section, reduced, instance);
+    var scenarioUi = buildScenariosSection(model, session, workflowUi.section, reduced, instance);
     shell.appendChild(prereqSection.section);
     shell.appendChild(workflowUi.section);
     shell.appendChild(scenarioUi.section);
@@ -146,7 +146,8 @@
     function paint() {
       var state = session.getState();
       paintWorkflow(workflowUi, model, state);
-      paintScenarios(scenarioUi, state);
+      if (scenarioUi.paint) scenarioUi.paint(state);
+      else paintScenarios(scenarioUi, state);
       if (zoom.mode === "follow") zoom.follow(workflowUi.lastLayout, state);
       else if (zoom.mode === "fit") zoom.fit(workflowUi.lastLayout);
       else zoom.reveal(workflowUi.lastLayout, state);
@@ -869,7 +870,14 @@
     container.appendChild(list);
   }
 
-  function buildScenarios(model, session, workflowSection, reduced, instance) {
+  function buildScenariosSection(model, session, workflowSection, reduced, instance) {
+    if (typeof api.buildUsageScenariosSection === "function") {
+      return api.buildUsageScenariosSection(model, session, workflowSection, reduced, instance);
+    }
+    return buildScenariosLegacy(model, session, workflowSection, reduced, instance);
+  }
+
+  function buildScenariosLegacy(model, session, workflowSection, reduced, instance) {
     var section = el("section", "pcw-section");
     section.id = "pcw" + instance + "-scenarios";
     section.setAttribute("data-section", "scenarios");

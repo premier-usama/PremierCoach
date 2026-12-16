@@ -49,6 +49,7 @@ export interface PremierWorkflowPayload {
     businessPurpose: string;
     description: string;
     whenToUse: string;
+    outcome: string;
     applicableStepIds: string[];
   }>;
   explanations: Array<{
@@ -220,6 +221,7 @@ export function toPremierWorkflowPayload(workflow: WorkflowDocument): PremierWor
     businessPurpose: s.goal,
     description: s.steps.map((st, i) => `${i + 1}. ${st}`).join("\n"),
     whenToUse: s.actor ? `Actor: ${s.actor}` : "",
+    outcome: s.outcome,
     applicableStepIds: inferApplicableStepIds(s.steps, steps, workflow.screens),
   }));
 

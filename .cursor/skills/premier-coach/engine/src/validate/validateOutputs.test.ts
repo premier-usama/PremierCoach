@@ -84,4 +84,5 @@ describe("validateFeatureFolder", () => {
     if (prev) process.env.PREMIER_COACH_REQUIRE_HTML = prev;
     expect(result.ok).toBe(true);
   });
+
 });

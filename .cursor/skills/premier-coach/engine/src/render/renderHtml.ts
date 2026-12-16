@@ -167,6 +167,7 @@ export async function renderHtml(
   <script src="./pc-workflow-assets/sanitize.js"></script>
   <script src="./pc-workflow-assets/adapter.js"></script>
   <script src="./pc-workflow-assets/engine.js"></script>
+  <script src="./pc-workflow-assets/scenario-walkthrough.js"></script>
   <script src="./pc-workflow-assets/render.js"></script>
   <script src="./pc-workflow-assets/workflow-template.js"></script>
   <script>

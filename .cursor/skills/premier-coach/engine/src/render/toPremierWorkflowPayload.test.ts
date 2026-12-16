@@ -56,6 +56,7 @@ describe("toPremierWorkflowPayload", () => {
     const scenarios = payload.scenarios[0]!;
     expect(scenarios.businessPurpose).toBe("Record a vendor bill");
     expect(scenarios.description).toContain("1. On New AP Invoice");
+    expect(scenarios.outcome).toBe("Invoice is posted.");
     expect(scenarios.applicableStepIds.length).toBeGreaterThan(0);
 
     const raw = JSON.stringify(payload);

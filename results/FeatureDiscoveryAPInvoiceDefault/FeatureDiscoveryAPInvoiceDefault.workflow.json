@@ -5,12 +5,10 @@
     "New AP Invoice",
     "Posted AP Invoices",
     "Audit Report",
-    "Revise AP Invoice",
-    "Pending AP Invoices",
-    "Approve AP Invoices",
-    "PO Receipt",
-    "Purchase Orders",
     "Subcontract",
+    "Purchase Orders",
+    "PO Receipt",
+    "Revise AP Invoice",
     "Print Check",
     "Direct Deposits"
   ],
@@ -22,12 +20,12 @@
     },
     {
       "id": "prep",
-      "label": "Complete prerequisites (subcontract, PO, or job as needed)",
+      "label": "Complete prerequisites on related screens",
       "type": "action"
     },
     {
-      "id": "new-ap",
-      "label": "New AP Invoice — enter and link the invoice",
+      "id": "new-ap-invoice",
+      "label": "New AP Invoice",
       "type": "screen"
     },
     {
@@ -36,18 +34,13 @@
       "type": "action"
     },
     {
-      "id": "audit",
-      "label": "Review the audit report",
+      "id": "verify",
+      "label": "Confirm on audit report and Posted AP Invoices",
       "type": "action"
     },
     {
-      "id": "posted",
-      "label": "Confirm on Posted AP Invoices",
-      "type": "screen"
-    },
-    {
       "id": "end",
-      "label": "Done",
+      "label": "Complete",
       "type": "end"
     }
   ],
@@ -58,51 +51,497 @@
     },
     {
       "from": "prep",
-      "to": "new-ap"
+      "to": "new-ap-invoice"
     },
     {
-      "from": "new-ap",
+      "from": "new-ap-invoice",
       "to": "post"
     },
     {
       "from": "post",
-      "to": "audit"
+      "to": "verify"
     },
     {
-      "from": "audit",
-      "to": "posted"
-    },
-    {
-      "from": "posted",
+      "from": "verify",
       "to": "end"
     }
   ],
   "requiredData": [
     {
-      "field": "Vendor",
+      "field": "Vendor, invoice number, invoice date, and line amounts on New AP Invoice",
       "required": true,
       "sources": [
         {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#ValidatePaymentTabOnNewAndPendingAPScreens",
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs",
           "branch": "Staging",
           "commit": "35305"
         }
       ]
     },
     {
-      "field": "Invoice number (unique per vendor, not case-sensitive)",
-      "required": true,
+      "field": "Subcontract or purchase order link when the invoice is not standalone",
+      "required": false,
       "sources": [
         {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#DuplicateInvoiceNumber",
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "The NewAPInvoice is created successfully",
+      "kind": "happy",
+      "steps": [
+        "Create and approve the subcontract on the Subcontract screen.",
+        "Enter the vendor invoice on the New AP Invoice screen and add it to the batch.",
+        "Open the audit report and confirm job and general-ledger transactions look correct.",
+        "Confirm the invoice on Posted AP Invoices shows as posted."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#CreateNewAPInvoiceLinkedWtihSubcontract",
           "branch": "Staging",
           "commit": "35305"
         }
       ]
     },
     {
-      "field": "Cost item on distribution lines",
-      "required": true,
+      "name": "AP Pay Invoices With CreditCard Using New AP Invoices Screen",
+      "kind": "happy",
+      "steps": [
+        "Enter the vendor invoice on the New AP Invoice screen and add it to the batch.",
+        "Open the audit report and confirm job and general-ledger transactions look correct.",
+        "Pay the invoice from New AP Invoice using a credit card.",
+        "Confirm the invoice on Posted AP Invoices shows as paid."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#PayInvoiceWithCreditCardUsingNewAPInvoice",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "The NewAPInvoice is created successfully",
+      "kind": "happy",
+      "steps": [
+        "Create the purchase order on the Purchase Orders screen.",
+        "Add Purchase Order.",
+        "Open the audit report and confirm job and general-ledger transactions look correct.",
+        "Record the PO receipt on the PO Receipt screen.",
+        "Verify PO receipt Status.",
+        "Enter the vendor invoice on the New AP Invoice screen and add it to the batch.",
+        "Confirm the invoice on Posted AP Invoices shows as posted."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#CreateNewAPInvoiceLinkedWtihPurchaseOrder",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "Create a CR/DR Memo",
+      "kind": "happy",
+      "steps": [
+        "Create and post an AP invoice linked to the subcontract.",
+        "Created CR/DR Memo.",
+        "Open the audit report and confirm job and general-ledger transactions look correct.",
+        "Open the posted screen again to verify new invoice."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#CreateCRDRMemo",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "Change Transaction Date",
+      "kind": "happy",
+      "steps": [
+        "Create and post an AP invoice linked to the subcontract.",
+        "Change the transaction date on the posted invoice."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#ChangeTransactionDate",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "Change Distribution using the Revise Invoice functionality",
+      "kind": "happy",
+      "steps": [
+        "Create and post an AP invoice linked to the subcontract.",
+        "As of Sprint86, Change Distribution functionality has been discontinued.",
+        "We now use Revise functionality for revising distribution.",
+        "Revise the invoice to change how costs are distributed.",
+        "Update Invoice in the Revise AP Invoice screen.",
+        "Open the audit report and confirm job and general-ledger transactions look correct.",
+        "April 27, 20220: Due to changes for 3606, AuditReport report no longer displays reversed  or negative transactions.",
+        "Hence, the Job Transactions below will no longer be verified (as they are not displayed)."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#ChangeDistribution",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "Reverse Invoice",
+      "kind": "happy",
+      "steps": [
+        "Create and post an AP invoice linked to the subcontract.",
+        "Reverse the invoice from Posted AP Invoices."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#ReverseInvoice",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "The test steps for this test case are similar to that of SmokeTC028",
+      "kind": "happy",
+      "steps": [
+        "The test steps for this test case are similar to that of SmokeTC028.",
+        "Enter the vendor invoice on the New AP Invoice screen and add it to the batch.",
+        "Open the audit report and confirm job and general-ledger transactions look correct.",
+        "Pay the invoice from New AP Invoice by cheque.",
+        "Print cheques on the Print Check screen and post the payment.",
+        "Confirm the invoice on Posted AP Invoices shows as paid."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#PayInvoiceWithChequeUsingNewAPInvoice",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "AP Pay Invoices With DirectDeposit Using New AP Invoices Screen And Validate BankFiles",
+      "kind": "happy",
+      "steps": [
+        "The test steps for this test case are similar to that of SmokeTC052 (which in turn is similar to SmokeTC028).",
+        "Enter the vendor invoice on the New AP Invoice screen and add it to the batch.",
+        "Open the audit report and confirm job and general-ledger transactions look correct.",
+        "PayInvoice using Direct Deposit.",
+        "Post Direct Deposit.",
+        "Generate CPA File.",
+        "Validate File.",
+        "Confirm the invoice on Posted AP Invoices shows as paid."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#PayInvoiceWithDirectDepositUsingNewAPInvoice",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "The test steps for this test case are similar to that of SmokeTC028",
+      "kind": "happy",
+      "steps": [
+        "The test steps for this test case are similar to that of SmokeTC028.",
+        "Enter the vendor invoice on the New AP Invoice screen and add it to the batch.",
+        "Open the audit report and confirm job and general-ledger transactions look correct.",
+        "PayInvoice using Manual Check.",
+        "Post Manual Cheques.",
+        "Confirm the invoice on Posted AP Invoices shows as paid."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#PayInvoiceWithManualPayMethodUsingNewAPInvoice",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "The test steps for this test case are similar to that of SmokeTC028",
+      "kind": "happy",
+      "steps": [
+        "The test steps for this test case are similar to that of SmokeTC028.",
+        "Enter the vendor invoice on the New AP Invoice screen and add it to the batch.",
+        "Open the audit report and confirm job and general-ledger transactions look correct.",
+        "PayInvoice using Online Payment.",
+        "Confirm the invoice on Posted AP Invoices shows as paid."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#PayInvoiceWithOnlinePaymentUsingNewAPInvoice",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "The test below added in response to a defect (please see 4114)",
+      "kind": "alternate",
+      "steps": [
+        "The test below added in response to a defect (please see 4114).",
+        "Create Invoice using Main Grid.",
+        "Click on the first invoice after typing in amount for the second invoice.",
+        "Open the audit report and confirm job and general-ledger transactions look correct.",
+        "First, we need to see the value of Tax1 that was entered as part of TDC.",
+        "Second, we need to see the Amount entered in the Invoice.",
+        "Verify Tax 1 and Tax 2 for AP Invoice 1.",
+        "Verify Tax 1 and Tax 2 for AP Invoice 2."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#VerifyTaxIsCalculatedDefect4114",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "The status of the AP Invoice, belonging to posted batch, is not set t…",
+      "kind": "alternate",
+      "steps": [
+        "The test below added in response to a defect (please see 4132).",
+        "Add 2 AP Invoices (as draft).",
+        "Post the Second AP Invoice and Verify audit report.",
+        "Create 1 more AP Invoice (as draft).",
+        "Post the First AP Invoice and Verify audit report.",
+        "Create a Payment Run and save it; do not post it.",
+        "Open Pending AP Invoices and Post the Batch (it has only one invoice in Pending status).",
+        "Also, verify audit report."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#Defect4132",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "The system does not display an error message if one invoice from a ba…",
+      "kind": "exception",
+      "steps": [
+        "Add Job.",
+        "Create 3 invoices, all of them linked with the same vendor, under a single batch.",
+        "Open the audit report and confirm job and general-ledger transactions look correct.",
+        "Pay the invoice from New AP Invoice using a credit card.",
+        "Verify APInvoice status is set to Paid (for all invoices).",
+        "Revise Invoice 1 and change Cost Code only.",
+        "Update Invoice in the Revise AP Invoice screen.",
+        "Verify no error message is displayed on audit report (mandatory step for automation)."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#ReviseInvoicePaidByOnePaymentForEachVendor",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "The Revision of negative AP invoices",
+      "kind": "alternate",
+      "steps": [
+        "Enter the vendor invoice on the New AP Invoice screen and add it to the batch.",
+        "Close audit report.",
+        "PayInvoice using Online Payment.",
+        "Confirm the invoice on Posted AP Invoices shows as paid.",
+        "Revise AP Invoice Screen.",
+        "Pending AP Invoice Screen.",
+        "Approve AP Invoice Screen.",
+        "Create New AP Invoice with negative amount."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#VerifyRevisionOfNegativeAPInvoices",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "User can process 50 invoices via new payment run smoothly",
+      "kind": "happy",
+      "steps": [
+        "Add Job.",
+        "Verify Job.",
+        "Create an AP invoice template.",
+        "Creating 50 invoices in 10 batches with 5 invoices under single batch.",
+        "Create Payment Run.",
+        "Verify total amount on new payment run screen.",
+        "Pay selected Invoice.",
+        "Print and post Cheques."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#Process50InvoicesusingNewPaymentRun",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "User can process 50 invoices via pending payment run smoothly",
+      "kind": "happy",
+      "steps": [
+        "Add Job.",
+        "Verify Job.",
+        "Create an AP invoice template.",
+        "Creating 50 invoices in 10 batches with 5 invoices under single batch.",
+        "Create Payment Run.",
+        "Verify total amount on new payment run screen.",
+        "Post pending payment run.",
+        "Print and post Cheques."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#Process50InvoicesusingPendingPaymentRun",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "User can process 25 invoices via pay invoice feature",
+      "kind": "happy",
+      "steps": [
+        "Add Job.",
+        "Verify Job.",
+        "Create an AP invoice template.",
+        "Creating 25 invoices in a single batch.",
+        "Print and post Cheques 1st batch.",
+        "Open the audit report and confirm job and general-ledger transactions look correct.",
+        "Posted AP invoice screen."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#Process25InvoicesusingPayInvoiceFeature",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "Check number is populated correctly on Cheque Number drop-down; also,…",
+      "kind": "alternate",
+      "steps": [
+        "Enter the vendor invoice on the New AP Invoice screen and add it to the batch.",
+        "Print cheques on the Print Check screen and post the payment.",
+        "Work Item 22481: A defect was recently found, whereby the Cheque number used to disappaear after clicking on the refresh drop-down button.",
+        "This additional step has been added to ensure that does not happen.",
+        "We first read the existing cheque number (populated by the system), refresh drop-down list, remove the default cheque number and then search for the cheque number.",
+        "that was originall populated by the system",
+        "Close audit report.",
+        "Verify status on Posted AP Invoices screen."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#RegTC0003",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "Add CR/DR Memo button is NOT disabled when the status of Invoice is P…",
+      "kind": "alternate",
+      "steps": [
+        "Enter the vendor invoice on the New AP Invoice screen and add it to the batch.",
+        "Close audit report.",
+        "Pay the invoice from New AP Invoice using a credit card.",
+        "Verify status on Posted AP Invoices screen.",
+        "Verify CRDRMemo button is Enabled.",
+        "This is mandatory step for automation of this defect."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#RegTC005",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "Retainage is not calculated when subcontract with retainage is linked…",
+      "kind": "alternate",
+      "steps": [
+        "Create Subcontract with Retainage.",
+        "Note: We can also fetch values from audit report, but we want to make sure we are able to verify values replying on audit report.",
+        "Enter the vendor invoice on the New AP Invoice screen and add it to the batch.",
+        "Verify Retainage Amount.",
+        "Necessary step for automation of defect.",
+        "Verify Retainage Percent.",
+        "Verify Invoice Total.",
+        "If all values are correct, post the invoice."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#RegTC006",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "Fields on the Lines grid are NOT disabled when All is selected from B…",
+      "kind": "alternate",
+      "steps": [
+        "Enter the vendor invoice on the New AP Invoice screen and add it to the batch.",
+        "Open Pending screen and search for 'ALL'.",
+        "Verified fields are Enabled.",
+        "3606: It was previously checking for disabled; after 3606, we expect controls to be enabled"
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#RegTC0008",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "Subcontract and PO drop-downs are reset when Vendor is changed (Defec…",
+      "kind": "alternate",
+      "steps": [
+        "First of all, we need to create a PO and a Subcontract.",
+        "Create and approve the subcontract on the Subcontract screen.",
+        "Create PO.",
+        "Enter the vendor invoice on the New AP Invoice screen and add it to the batch.",
+        "Verify whether subcontract was correctly selected.",
+        "Mandatory step for automation.",
+        "Update Vendor and the check whther subcontract value changes (notice that we are using a different XML file).",
+        "This is a mandatory step."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#RegTC0014",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "AP Invoice is not posted when Cost Item is not available (Defect 23565)",
+      "kind": "alternate",
+      "steps": [
+        "Enter the vendor invoice on the New AP Invoice screen and add it to the batch.",
+        "Verify Error Message."
+      ],
       "sources": [
         {
           "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#RegTC0018",
@@ -112,44 +551,581 @@
       ]
     },
     {
-      "field": "Subcontract (when invoice is subcontract-linked)",
-      "required": false,
+      "name": "PO is not removed when switching between two AP Invoices (Defect 23408)",
+      "kind": "alternate",
+      "steps": [
+        "Note: The steps mentioned in work item 23408 were not helpful in replicating the issue all the time.",
+        "Hence, a slightly different sequence of steps was used for replicating and automating the defect.",
+        "At the time of automating this defect, the issue was not fixed and this test was failing.",
+        "Create PO.",
+        "Enter the vendor invoice on the New AP Invoice screen and add it to the batch."
+      ],
       "sources": [
         {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#CreateNewAPInvoiceLinkedWtihSubcontract",
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#RegTC0020",
           "branch": "Staging",
           "commit": "35305"
         }
       ]
     },
     {
-      "field": "Purchase order and posted PO receipt (when PO-linked)",
-      "required": false,
+      "name": "That system does not automatically populate any value in the Job or P…",
+      "kind": "alternate",
+      "steps": [
+        "Verify that the Job and PO fields are blank.",
+        "This is a mandatory step for automation of the defect.",
+        "Create and approve the subcontract on the Subcontract screen.",
+        "Enter the vendor invoice on the New AP Invoice screen and add it to the batch.",
+        "Open the audit report and confirm job and general-ledger transactions look correct.",
+        "Confirm the invoice on Posted AP Invoices shows as posted."
+      ],
       "sources": [
         {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#CreateNewAPInvoiceLinkedWtihPurchaseOrder",
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#RegTC0033",
           "branch": "Staging",
           "commit": "35305"
         }
       ]
     },
     {
-      "field": "Job (when costs go to a job)",
-      "required": false,
+      "name": "Copy From new AP screen",
+      "kind": "happy",
+      "steps": [
+        "Create a AP Invoice and post it.",
+        "Verify AP Invoices has been posted successfully.",
+        "Open the New AP  screen, copy the invoice (using Add From feature) and then validate whethere values were populated correctly.",
+        "Enter the vendor invoice on the New AP Invoice screen and add it to the batch.",
+        "Open the audit report and confirm job and general-ledger transactions look correct.",
+        "Verify Posted AP One Invoice only."
+      ],
       "sources": [
         {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#ReviseInvoiceRemainingBudget",
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#CopyFromNewAPInvoice",
           "branch": "Staging",
           "commit": "35305"
         }
       ]
     },
     {
-      "field": "Invoice date and payment terms (due date is calculated)",
-      "required": true,
+      "name": "The invoice number is not case sensitive. That is, it should not cons…",
+      "kind": "alternate",
+      "steps": [
+        "Enter the vendor invoice on the New AP Invoice screen and add it to the batch.",
+        "Close Report.",
+        "Verify Posted AP Invoices.",
+        "Create NewAP Invoices with Uppercase letters and verify 'Duplicate Invoice Number' error message.",
+        "Verify 'Duplicate Invoice Number' error message on PendingAP Invoices screen."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#InvoiceCaseSensitivity1669",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "When a Discount Term whose Credit value is set to Expense/Revenue is …",
+      "kind": "alternate",
+      "steps": [
+        "The test steps for this test case are similar to that of SmokeTC028.",
+        "Enter the vendor invoice on the New AP Invoice screen and add it to the batch.",
+        "Open the audit report and confirm job and general-ledger transactions look correct.",
+        "Verify New AP Invoice Posted.",
+        "Go to Pending AP invoice.",
+        "Verify PendingAPInvoice Posted."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#Reg0062",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "The discount is considered in calcuation of tax for AP Invoices. That…",
+      "kind": "alternate",
+      "steps": [
+        "The test steps for this test case are similar to that of SmokeTC028.",
+        "Moreover, the discount part is similar to RegTC062.",
+        "Enter the vendor invoice on the New AP Invoice screen and add it to the batch.",
+        "Open the audit report and confirm job and general-ledger transactions look correct.",
+        "Verify PendingAPInvoice Posted."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#APDiscountIncludedInTax",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "The Paid AP Invoioce is successfully revised when the amount is incre…",
+      "kind": "alternate",
+      "steps": [
+        "Enter the vendor invoice on the New AP Invoice screen and add it to the batch.",
+        "Open the audit report and confirm job and general-ledger transactions look correct.",
+        "Pay the invoice from New AP Invoice using a credit card.",
+        "Confirm the invoice on Posted AP Invoices shows as paid.",
+        "Revise Invoice.",
+        "Update Invoice in the Revise AP Invoice screen.",
+        "Verify Revised AP Invoice posted successfully.",
+        "Verify Original Invoice is set to 'Void' (or reversed) successfully."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#ReviseFullyPaidAPInvoice",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "The system displays an error message in the audit report when the use…",
+      "kind": "exception",
+      "steps": [
+        "Enter the vendor invoice on the New AP Invoice screen and add it to the batch.",
+        "Open the audit report and confirm job and general-ledger transactions look correct.",
+        "Pay the invoice from New AP Invoice using a credit card.",
+        "Confirm the invoice on Posted AP Invoices shows as paid.",
+        "Revise Invoice.",
+        "Update Invoice in the Revise AP Invoice screen.",
+        "Verify Erro Message in audit report."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#ReviseFullyPaidAPInvoiceWithLessAmount",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "The system successully removed the Revised AP Invoice batch from Pend…",
+      "kind": "alternate",
+      "steps": [
+        "Create New AP Invoice.",
+        "Verify AP Invoice Posted successfully.",
+        "Revise Invoice.",
+        "Undo Revised Invoice and Verify that the Invoice is no longer appearing under Pending AP Invoices.",
+        "Verify that the Revised Invoice is not appearing on Pending AP Invoices screen.",
+        "Until the Revise AP Invoice is Posted or Undone, the Revised AP Invoice can be viewed using Pending AP invoices screem.",
+        "Hence, it's is necessary to check the status."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#UndoReviseAPInvoice",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "Create an AP Invoice with Location distribution only",
+      "kind": "alternate",
+      "steps": [
+        "Create New AP Invoice.",
+        "Open the audit report and confirm job and general-ledger transactions look correct.",
+        "Verify AP Invoice Posted successfully.",
+        "Verify that the Distribution includes all values."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#APInvoiceWithLocationDistribution",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "Create an AP Invoice with Department distribution only",
+      "kind": "alternate",
+      "steps": [
+        "Create New AP Invoice.",
+        "Open the audit report and confirm job and general-ledger transactions look correct.",
+        "Verify AP Invoice Posted successfully.",
+        "Verify that the Distribution includes all values."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#APInvoiceWithDepartmentDistribution",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "Create an AP Invoice with Department and Locations distributions",
+      "kind": "alternate",
+      "steps": [
+        "Create New AP Invoice.",
+        "Open the audit report and confirm job and general-ledger transactions look correct.",
+        "Verify AP Invoice Posted successfully.",
+        "Verify that the Distribution includes all values."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#APInvoiceWithDepartmentAndLocationDistributions",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "The user is able to pay 10 or more invoices linked to one vendor",
+      "kind": "alternate",
+      "steps": [
+        "Add Job (do not apply Copy From, as it has concurrency issue with SmokeTC161).",
+        "Create 10 invoices, all of them linked with the same vendor, under a single batch.",
+        "Pay the invoice from New AP Invoice by cheque.",
+        "Print cheques on the Print Check screen and post the payment.",
+        "Open the audit report and confirm job and general-ledger transactions look correct.",
+        "Verify APInvoice status is set to Paid.",
+        "Note: We are not checking the status of all 10 invoices (just one of them),.",
+        "as it's not mandated by the test steps provided in the spreadsheet"
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#PayTenInvoicesLinkedToOneVendor",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "The user is able to pay 10 or more invoices linked to ten unique vend…",
+      "kind": "alternate",
+      "steps": [
+        "Add Job.",
+        "Create 10 invoices, each linked to a unique vendor, under a single batch.",
+        "Pay the invoice from New AP Invoice by cheque.",
+        "Print cheques on the Print Check screen and post the payment.",
+        "Open the audit report and confirm job and general-ledger transactions look correct.",
+        "Verify APInvoice status is set to Paid.",
+        "Note: We are not checking the status of all 10 invoices (just one of them),.",
+        "as it's not mandated by the test steps provided in the spreadsheet"
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#PayTenInvoicesLinkedToTenVendors",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "Verfiy lines are updated in New AP Invoice screen when Subcontract is…",
+      "kind": "alternate",
+      "steps": [
+        "Create and approve the subcontract on the Subcontract screen.",
+        "Create New APInvoice linked with Subcontract.",
+        "Using a read-only XML for verifying values, so we can later on compare values after changes.",
+        "Revise Subcontract, updated Unit Price, Tax Group and Retainage, and post it.",
+        "Press Refresh Lines button and make sure values are updated in New AP Lines Grid.",
+        "Verify values in the Budget Control tab."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#RefreshLinesTestCase",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "Verfiy lines are updated in New AP Invoice screen when Subcontract Ch…",
+      "kind": "alternate",
+      "steps": [
+        "Create and approve the subcontract on the Subcontract screen.",
+        "Create ChangeOrder.",
+        "Approve SubCO.",
+        "Create New APInvoice linked with Subcontract and Subcontract Change Order.",
+        "Using a read-only XML for verifying values, so we can later on compare values after changes.",
+        "Revise SubCO.",
+        "Press Refresh Lines button and make sure values are updated in New AP Lines Grid."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#RefreshLinesTestCase4",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "Verfiy lines are updated in New AP Invoice screen when Purchase Order…",
+      "kind": "alternate",
+      "steps": [
+        "Create Purchase Order.",
+        "Create New APInvoice linked with PO.",
+        "Using a read-only XML for verifying values, so we can later on compare values after changes.",
+        "Revise PO using Change Order, updated Unit Price.",
+        "Revise Purchase Order.",
+        "Press Refresh Lines button and make sure values are updated in New AP Lines Grid."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#RefreshLinesTestCase7",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "User is not able to reverse the invoice for which payment run is alre…",
+      "kind": "alternate",
+      "steps": [
+        "Create and approve the subcontract on the Subcontract screen.",
+        "Create New AP Invoices and Verify Status ofInvoice on Posted AP Screen.",
+        "Create and Post Payment Run.",
+        "Verify System displays error message on reversing the Invoice."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#VerifySystemChecksInvoiceStatusBeforeInvoiceReversal",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "AP invoice budget control tab displays correct values",
+      "kind": "happy",
+      "steps": [
+        "Add Job.",
+        "Verify Job.",
+        "Create and approve the subcontract on the Subcontract screen.",
+        "Create an AP invoice template."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#VerifyInvoiceBudgetControl",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "AP invoice's due date is auto populated",
+      "kind": "alternate",
+      "steps": [
+        "Create new AP invoice with current date and 0 payment term.",
+        "Create new AP invoice with current date and 60 payment term.",
+        "Create new AP invoice with next  month date and 0 payment term.",
+        "Create new AP invoice with next month date and 60 payment term.",
+        "Create new AP invoice with 2 months prior date and 0 payment term.",
+        "Create new AP invoice with 2 months prior date and 60 payment term."
+      ],
       "sources": [
         {
           "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#VerifyInvoiceDueDateAutoPopulated",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "Validate duplicate invoice number within same batch for same vendor",
+      "kind": "exception",
+      "steps": [
+        "Create new AP invoices and verify duplicate invoice by changing vendor.",
+        "Verify duplicate invoice on pending ap invoice by changing vendor.",
+        "And send batch for approval.",
+        "Verify duplicate invoice on approve ap invoice by changing vendor.",
+        "Open pending AP and post 1st invoice.",
+        "Verify Revise AP invoice.",
+        "Verify duplicate invoice on revise ap invoice by changing vendor."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#DuplicateInvoiceNumber",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "The New Payment Run is created successfully",
+      "kind": "alternate",
+      "steps": [
+        "Add Job.",
+        "Enter the vendor invoice on the New AP Invoice screen and add it to the batch."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#CreateNewPaymentRunWithSubcontractAndPO",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "Lines are updated in New AP Invoice screen when Subcontract is updated",
+      "kind": "happy",
+      "steps": [
+        "Create Subcontract1.",
+        "Create Subcontract2.",
+        "Adress browser-crashing issuee.",
+        "Create New APInvoice linked with Subcontract.",
+        "Open APInvoice in Pending Ap screen and Update the Subcontract."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#ValidateSubcontractUpdateIsAllowedOnApScreens",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "Lines are updated in New AP Invoice screen when Subcontract is updated",
+      "kind": "happy",
+      "steps": [
+        "Create Subcontract1.",
+        "Get a Batch Number from Pending AP.",
+        "Open APInvoice in Pending Ap screen and Update the Subcontract."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#ValidateSubcontractUpdateIsNotAllowedForSubPayAppInvoicesOnApScreens",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "Message displays when using long invoice numbers on revise AP screen",
+      "kind": "happy",
+      "steps": [
+        "Create and approve the subcontract on the Subcontract screen.",
+        "Enter the vendor invoice on the New AP Invoice screen and add it to the batch.",
+        "Revise Invoice.",
+        "Update Invoice in the Revise AP Invoice screen."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#ValidateMessageForLongInvoiceNumbersOnReviseAPScreen",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "The system successully showing data of vendor in Payment tab",
+      "kind": "alternate",
+      "steps": [
+        "Create New AP Invoice."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#ValidatePaymentTabOnNewAndPendingAPScreens",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "Warning message on new ap and revise ap screens",
+      "kind": "alternate",
+      "steps": [
+        "Add Job.",
+        "Create New AP Invoice with missing Occupation, Pay Code, Quantity.",
+        "Create New AP Invoice with missing UofM, all field missing that could trigger error message.",
+        "Create New AP Invoice with job without costplus billing type, Cost Type = Labour and missing Qty, Occupation, Paycode and incorrect UofM."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#ValidateWarningMessageOnNewAPAndReviseAPScreens",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "Warning message on new ap and revise ap screens",
+      "kind": "alternate",
+      "steps": [
+        "Add Job.",
+        "Create New AP Invoice with missing Occupation, Pay Code, Quantity.",
+        "Create New AP Invoice with missing UofM, all field missing that could trigger error message.",
+        "Create New AP Invoice with job without costplus billing type, Cost Type = Labour and missing Qty, Occupation, Paycode and incorrect UofM."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#ValidateWarningMessageOnPendingAPScreens",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "Numeric calculations within grid cells on AP screens",
+      "kind": "happy",
+      "steps": [
+        "Add Job.",
+        "Verify Job.",
+        "Create New AP Invoice with missing Occupation, Pay Code, Quantity.",
+        "Rejected AP Invoices."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#ValidatNumricCalculations",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "AP Invoice gives error on the AuditReport when tax code (e.g Tax 1) i…",
+      "kind": "exception",
+      "steps": [
+        "Enter the vendor invoice on the New AP Invoice screen and add it to the batch.",
+        "Verify Error Message in audit report.",
+        "Retrieve and Post Batch from Pending AP Invoice."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#RegTC0123",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "Validate Subtotal, Invoice Total and Holdback when Amounts are manual…",
+      "kind": "happy",
+      "steps": [
+        "Add Job and verify.",
+        "Create Subcontracts.",
+        "Create New AP invoice.",
+        "Verify Retainage Amount, SubTotal And InvoiceTotal."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#ValidatCalculationsWhenAmountsAreEntered",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "name": "An authorized user can add a vendor from an AP invoice and the new ve…",
+      "kind": "alternate",
+      "steps": [
+        "A job is created through the External API.",
+        "An accounts payable user is on a new AP invoice for the AP subledger.",
+        "The vendor name and code do not already exist.",
+        "Click the vendor lookup and choose + Add Vendor.",
+        "Enter the vendor code, vendor name, purchase category, and address, then choose Add.",
+        "Closing the invoice and saving keeps the new vendor on the pending batch.",
+        "Vendors lists the new vendor when filtered by name.",
+        "Create a job through the External API."
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#VerifyAuthorizedUserCanAddVendorFromAnAPInvoiceWithoutPosting",
           "branch": "Staging",
           "commit": "35305"
         }
@@ -158,18 +1134,43 @@
   ],
   "customerUsageScenarios": [
     {
-      "id": "create-post-subcontract",
-      "title": "Create and post an invoice linked to a subcontract",
+      "id": "create-invoice-subcontract",
+      "title": "Create and post an AP invoice linked to a subcontract",
       "actor": "Accounts Payable user",
-      "goal": "Record a vendor invoice tied to an approved subcontract and post it.",
+      "goal": "Record a vendor invoice that pulls line detail from an approved subcontract.",
       "steps": [
-        "On Subcontract, create the subcontract and confirm it is approved.",
-        "On New AP Invoice, select that subcontract, enter the invoice, and add it to the batch.",
-        "Post the batch.",
-        "Review the audit report for job and general-ledger transactions.",
-        "On Posted AP Invoices, confirm the invoice shows as posted."
+        "Create and approve the subcontract on the Subcontract screen.",
+        "Enter the vendor invoice on the New AP Invoice screen and add it to the batch.",
+        "Open the audit report and confirm job and general-ledger transactions look correct.",
+        "Confirm the invoice on Posted AP Invoices shows as posted."
       ],
-      "outcome": "The invoice is posted with subcontract lines and matching audit entries.",
+      "outcome": "The invoice is posted; the audit report and Posted AP Invoices reflect the subcontract-linked invoice.",
+      "walkthrough": [
+        {
+          "title": "Open the screen",
+          "screen": "Subcontract",
+          "instruction": "Create and approve the subcontract on the Subcontract screen.",
+          "whatYouSee": "The fields and grids for this step become available."
+        },
+        {
+          "title": "Enter the vendor invoice on the",
+          "screen": "New AP Invoice",
+          "instruction": "Enter the vendor invoice on the New AP Invoice screen and add it to the batch.",
+          "whatYouSee": "The fields and grids for this step become available."
+        },
+        {
+          "title": "Open the audit report and confirm",
+          "screen": "Audit Report",
+          "instruction": "Open the audit report and confirm job and general-ledger transactions look correct.",
+          "whatYouSee": "Job and general ledger transactions for the batch you posted."
+        },
+        {
+          "title": "Confirm the invoice on Posted AP",
+          "screen": "Posted AP Invoices",
+          "instruction": "Confirm the invoice on Posted AP Invoices shows as posted.",
+          "whatYouSee": "Invoice status such as posted, paid, or void."
+        }
+      ],
       "sources": [
         {
           "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#CreateNewAPInvoiceLinkedWtihSubcontract",
@@ -179,17 +1180,58 @@
       ]
     },
     {
-      "id": "create-post-po",
-      "title": "Create and post an invoice linked to a purchase order",
+      "id": "create-invoice-po",
+      "title": "Create and post an AP invoice linked to a purchase order",
       "actor": "Accounts Payable user",
-      "goal": "Invoice against a purchase order after the material or service has been received.",
+      "goal": "Record a vendor invoice after the purchase order is received.",
       "steps": [
-        "Create the purchase order on Purchase Orders.",
-        "On PO Receipt, receive against that order and post the receipt.",
-        "On New AP Invoice, link the purchase order, enter the invoice, and post the batch.",
-        "Review the audit report, then confirm the invoice on Posted AP Invoices."
+        "Create the purchase order on the Purchase Orders screen.",
+        "Add Purchase Order.",
+        "Open the audit report and confirm job and general-ledger transactions look correct.",
+        "Record the PO receipt on the PO Receipt screen.",
+        "Verify PO receipt Status.",
+        "Enter the vendor invoice on the New AP Invoice screen and add it to the batch.",
+        "Confirm the invoice on Posted AP Invoices shows as posted."
       ],
-      "outcome": "The invoice is posted against the PO with receipt status already confirmed.",
+      "outcome": "The PO-linked invoice is posted and appears on Posted AP Invoices with amounts consistent with the PO and receipt.",
+      "walkthrough": [
+        {
+          "title": "Open the screen",
+          "screen": "Purchase Orders",
+          "instruction": "Create the purchase order on the Purchase Orders screen.",
+          "whatYouSee": "The fields and grids for this step become available."
+        },
+        {
+          "title": "Add Purchase Order",
+          "screen": "Purchase Orders",
+          "instruction": "Add Purchase Order.",
+          "whatYouSee": "The fields and grids for this step become available."
+        },
+        {
+          "title": "Open the audit report and confirm",
+          "screen": "Audit Report",
+          "instruction": "Open the audit report and confirm job and general-ledger transactions look correct.",
+          "whatYouSee": "Job and general ledger transactions for the batch you posted."
+        },
+        {
+          "title": "Record the PO receipt on the",
+          "screen": "PO Receipt",
+          "instruction": "Record the PO receipt on the PO Receipt screen.",
+          "whatYouSee": "The fields and grids for this step become available."
+        },
+        {
+          "title": "Verify PO receipt Status",
+          "screen": "PO Receipt",
+          "instruction": "Verify PO receipt Status.",
+          "whatYouSee": "The fields and grids for this step become available."
+        },
+        {
+          "title": "Enter the vendor invoice on the",
+          "screen": "New AP Invoice",
+          "instruction": "Enter the vendor invoice on the New AP Invoice screen and add it to the batch.",
+          "whatYouSee": "The fields and grids for this step become available."
+        }
+      ],
       "sources": [
         {
           "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#CreateNewAPInvoiceLinkedWtihPurchaseOrder",
@@ -199,18 +1241,59 @@
       ]
     },
     {
-      "id": "pay-invoice",
-      "title": "Pay a posted invoice from New AP Invoice",
+      "id": "pay-invoices-from-new-ap",
+      "title": "Pay vendor invoices from New AP Invoice",
       "actor": "Accounts Payable user",
-      "goal": "Pay vendor invoices using the payment method your company uses.",
+      "goal": "Pay one or more posted invoices using the payment method your company configured.",
       "steps": [
-        "Create and post the invoice on New AP Invoice if it is not already posted.",
-        "From New AP Invoice, open Pay Invoices and choose a method: credit card, cheque, direct deposit, manual cheque, or online payment.",
-        "For cheque payments, print and post cheques on Print Check when prompted.",
-        "For direct deposit, complete the direct deposit screen and, where your bank requires it, generate and validate the payment file (CPA, NACHA, ABA, or ANZ formats are exercised in staging).",
-        "Confirm the audit report for the payment, then verify the invoice shows as paid on Posted AP Invoices."
+        "Enter the vendor invoice on the New AP Invoice screen and post the batch.",
+        "Open the audit report and confirm job and general-ledger transactions look correct.",
+        "From New AP Invoice, open Pay Invoices and select the invoices to pay.",
+        "Choose a payment method: credit card, cheque, direct deposit, manual cheque, or online payment.",
+        "For cheque payments, print cheques on the Print Check screen and post the payment.",
+        "For direct deposit, post the deposit, then generate and validate the bank file your company uses.",
+        "For manual cheque, post manual cheques after recording the payment.",
+        "Confirm on Posted AP Invoices that each invoice shows as paid."
       ],
-      "outcome": "The invoice status becomes paid and payment transactions appear on the audit report.",
+      "outcome": "Invoices show as paid on Posted AP Invoices, and the audit report reflects payment transactions where scenarios verify them.",
+      "walkthrough": [
+        {
+          "title": "Open the screen",
+          "screen": "New AP Invoice",
+          "instruction": "Enter the vendor invoice on the New AP Invoice screen and post the batch.",
+          "whatYouSee": "The fields and grids for this step become available."
+        },
+        {
+          "title": "Open the audit report and confirm",
+          "screen": "Audit Report",
+          "instruction": "Open the audit report and confirm job and general-ledger transactions look correct.",
+          "whatYouSee": "Job and general ledger transactions for the batch you posted."
+        },
+        {
+          "title": "From New AP Invoice, open Pay",
+          "screen": "New AP Invoice",
+          "instruction": "From New AP Invoice, open Pay Invoices and select the invoices to pay.",
+          "whatYouSee": "The fields and grids for this step become available."
+        },
+        {
+          "title": "Choose a payment method: credit card,...",
+          "screen": "Print Check",
+          "instruction": "Choose a payment method: credit card, cheque, direct deposit, manual cheque, or online payment.",
+          "whatYouSee": "The fields and grids for this step become available."
+        },
+        {
+          "title": "For cheque payments, print cheques on...",
+          "screen": "Print Check",
+          "instruction": "For cheque payments, print cheques on the Print Check screen and post the payment.",
+          "whatYouSee": "The fields and grids for this step become available."
+        },
+        {
+          "title": "For direct deposit, post the deposit,...",
+          "screen": "Direct Deposits",
+          "instruction": "For direct deposit, post the deposit, then generate and validate the bank file your company uses.",
+          "whatYouSee": "The fields and grids for this step become available."
+        }
+      ],
       "sources": [
         {
           "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#PayInvoiceWithCreditCardUsingNewAPInvoice",
@@ -240,58 +1323,39 @@
       ]
     },
     {
-      "id": "pay-many-invoices",
-      "title": "Pay many invoices in one batch or payment run",
+      "id": "posted-invoice-adjustments",
+      "title": "Work with posted invoices: memos, dates, revise, reverse",
       "actor": "Accounts Payable user",
-      "goal": "Settle large volumes without paying invoices one at a time.",
+      "goal": "Correct or void posted invoices using the screens Premier provides after posting.",
       "steps": [
-        "Enter multiple invoices in one or more batches on New AP Invoice (staging covers batches of 25 to 50 invoices).",
-        "Either use Pay Invoices from New AP Invoice, or create a payment run on New Payment Proposal and post it (or post through Pending Payment Proposal).",
-        "Print and post cheques when paying by cheque.",
-        "Review the audit report and spot-check paid status on Posted AP Invoices."
+        "Create and post an AP invoice linked to a subcontract.",
+        "To add a credit or debit memo, create the memo from Posted AP Invoices and confirm the new invoice on the audit report.",
+        "To change the accounting date, update the transaction date on the posted invoice.",
+        "To change cost distribution, use Revise AP Invoice and update the invoice, then confirm results on the audit report.",
+        "To remove the invoice effect entirely, reverse the invoice from Posted AP Invoices.",
+        "Paid invoices can be revised when scenarios allow increased amounts; decreasing below the paid amount may show an error."
       ],
-      "outcome": "High-volume batches and payment runs complete without errors in staging.",
-      "sources": [
+      "outcome": "Posted invoices reflect memos, revised distributions, new dates, reversals, or void status as exercised in staging scenarios.",
+      "walkthrough": [
         {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#Process25InvoicesusingPayInvoiceFeature",
-          "branch": "Staging",
-          "commit": "35305"
+          "title": "Open the screen",
+          "screen": "Posted AP Invoices",
+          "instruction": "Open Posted AP Invoices and locate the invoice.",
+          "whatYouSee": "Invoice status such as posted, paid, or void."
         },
         {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#Process50InvoicesusingNewPaymentRun",
-          "branch": "Staging",
-          "commit": "35305"
+          "title": "Choose memo, change date, revise, or",
+          "screen": "Revise AP Invoice",
+          "instruction": "Choose memo, change date, revise, or reverse as needed.",
+          "whatYouSee": "The fields and grids for this step become available."
         },
         {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#Process50InvoicesusingPendingPaymentRun",
-          "branch": "Staging",
-          "commit": "35305"
-        },
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#PayTenInvoicesLinkedToOneVendor",
-          "branch": "Staging",
-          "commit": "35305"
-        },
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#PayTenInvoicesLinkedToTenVendors",
-          "branch": "Staging",
-          "commit": "35305"
+          "title": "Review the audit report when the",
+          "screen": "Audit Report",
+          "instruction": "Review the audit report when the scenario confirms transactions.",
+          "whatYouSee": "Job and general ledger transactions for the batch you posted."
         }
-      ]
-    },
-    {
-      "id": "adjust-posted",
-      "title": "Adjust a posted invoice (memo, date, revise, reverse)",
-      "actor": "Accounts Payable user",
-      "goal": "Correct or undo posted invoices after the fact.",
-      "steps": [
-        "Start from a posted subcontract-linked invoice.",
-        "Credit or debit memo: on Posted AP Invoices, add a memo, adjust the line amount on New AP Invoice, and post.",
-        "Transaction date: change the date on the posted invoice when your process allows.",
-        "Revise: open Revise AP Invoice to change distribution or amounts; post the revision and confirm the original invoice is voided or reversed as expected.",
-        "Reverse: reverse the invoice from Posted AP Invoices when no blocking payment run exists."
       ],
-      "outcome": "Memos post, dates update, revisions replace or adjust the original, or the invoice reverses when allowed.",
       "sources": [
         {
           "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#CreateCRDRMemo",
@@ -314,30 +1378,161 @@
           "commit": "35305"
         },
         {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#UndoReviseAPInvoice",
+          "branch": "Staging",
+          "commit": "35305"
+        },
+        {
           "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#ReviseFullyPaidAPInvoice",
           "branch": "Staging",
           "commit": "35305"
         },
         {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#UndoReviseAPInvoice",
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#ReviseFullyPaidAPInvoiceWithLessAmount",
+          "branch": "Staging",
+          "commit": "35305"
+        },
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#VerifyRevisionOfNegativeAPInvoices",
           "branch": "Staging",
           "commit": "35305"
         }
       ]
     },
     {
-      "id": "refresh-linked-lines",
-      "title": "Refresh invoice lines when the subcontract, change order, or PO changes",
+      "id": "bulk-and-payment-runs",
+      "title": "Pay many invoices or use payment runs",
       "actor": "Accounts Payable user",
-      "goal": "Pick up new prices or quantities from the linked document before posting.",
+      "goal": "Pay a large set of invoices in one session or through a payment run workflow.",
       "steps": [
-        "Create the invoice linked to a subcontract, subcontract change order, or purchase order.",
-        "After the linked document is revised and posted, return to New AP Invoice.",
-        "Use Refresh Lines so the grid matches the updated subcontract, change order, or PO.",
-        "Post when the lines and budget control look correct."
+        "Post multiple vendor invoices on New AP Invoice.",
+        "Use Pay Invoices to pay several invoices for one vendor or many vendors in one action.",
+        "Alternatively, process a batch through a new or pending payment run when your company uses that workflow.",
+        "Confirm paid status on Posted AP Invoices."
       ],
-      "outcome": "Line amounts and retainage reflect the latest linked document.",
+      "outcome": "Staging scenarios confirm that large pay sets and payment runs complete without errors.",
+      "walkthrough": [
+        {
+          "title": "Open the screen",
+          "screen": "New AP Invoice",
+          "instruction": "Select multiple invoices on New AP Invoice or in the payment run.",
+          "whatYouSee": "The fields and grids for this step become available."
+        },
+        {
+          "title": "Complete pay or run posting steps",
+          "screen": "New AP Invoice",
+          "instruction": "Complete pay or run posting steps.",
+          "whatYouSee": "The fields and grids for this step become available."
+        },
+        {
+          "title": "Verify status on Posted AP Invoices",
+          "screen": "Posted AP Invoices",
+          "instruction": "Verify status on Posted AP Invoices.",
+          "whatYouSee": "Invoice status such as posted, paid, or void."
+        }
+      ],
       "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#Process50InvoicesusingNewPaymentRun",
+          "branch": "Staging",
+          "commit": "35305"
+        },
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#Process50InvoicesusingPendingPaymentRun",
+          "branch": "Staging",
+          "commit": "35305"
+        },
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#Process25InvoicesusingPayInvoiceFeature",
+          "branch": "Staging",
+          "commit": "35305"
+        },
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#PayTenInvoicesLinkedToOneVendor",
+          "branch": "Staging",
+          "commit": "35305"
+        },
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#PayTenInvoicesLinkedToTenVendors",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "id": "tax-discount-distribution",
+      "title": "Tax, discount, and cost distribution behavior",
+      "actor": "Accounts Payable user",
+      "goal": "Enter invoices where tax, discount terms, or department and location distribution affect amounts.",
+      "steps": [
+        "Enter one or more invoices on New AP Invoice, including multiple lines on the main grid when needed.",
+        "Confirm tax amounts stay correct when switching between invoices on the grid.",
+        "Use discount terms configured as expense or revenue and confirm discount posting behavior on the audit report.",
+        "Create invoices with location only, department only, or combined department and location distribution."
+      ],
+      "outcome": "Tax, discount, and distribution amounts match what staging scenarios assert on the invoice and audit report.",
+      "walkthrough": [
+        {
+          "title": "Open the screen",
+          "screen": "New AP Invoice",
+          "instruction": "Enter invoice headers and lines on New AP Invoice.",
+          "whatYouSee": "The fields and grids for this step become available."
+        },
+        {
+          "title": "Post and open the audit report",
+          "screen": "Audit Report",
+          "instruction": "Post and open the audit report to confirm tax and discount.",
+          "whatYouSee": "Job and general ledger transactions for the batch you posted."
+        }
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#VerifyTaxIsCalculatedDefect4114",
+          "branch": "Staging",
+          "commit": "35305"
+        },
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#InvoiceCaseSensitivity1669",
+          "branch": "Staging",
+          "commit": "35305"
+        },
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#APDiscountIncludedInTax",
+          "branch": "Staging",
+          "commit": "35305"
+        }
+      ]
+    },
+    {
+      "id": "copy-refresh-lines",
+      "title": "Copy invoices and refresh subcontract lines",
+      "actor": "Accounts Payable user",
+      "goal": "Reuse an existing invoice or refresh lines after subcontract changes.",
+      "steps": [
+        "Use copy from New AP Invoice to start from an existing invoice when your company allows it.",
+        "When a subcontract or change order changes after you linked it, use refresh lines on New AP Invoice to pull updated subcontract lines."
+      ],
+      "outcome": "Copied invoices and refreshed lines match subcontract data per staging scenarios.",
+      "walkthrough": [
+        {
+          "title": "Open the screen",
+          "screen": "Subcontract",
+          "instruction": "Open New AP Invoice with a linked subcontract.",
+          "whatYouSee": "The fields and grids for this step become available."
+        },
+        {
+          "title": "Run copy or refresh lines, then",
+          "screen": "New AP Invoice",
+          "instruction": "Run copy or refresh lines, then post if required.",
+          "whatYouSee": "The fields and grids for this step become available."
+        }
+      ],
+      "sources": [
+        {
+          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#CopyFromNewAPInvoice",
+          "branch": "Staging",
+          "commit": "35305"
+        },
         {
           "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#RefreshLinesTestCase",
           "branch": "Staging",
@@ -354,263 +1549,6 @@
           "commit": "35305"
         }
       ]
-    },
-    {
-      "id": "copy-and-add-from",
-      "title": "Copy an existing invoice with Add From",
-      "actor": "Accounts Payable user",
-      "goal": "Start a new invoice from one that was already posted.",
-      "steps": [
-        "Post an invoice on New AP Invoice.",
-        "Open a new invoice on New AP Invoice and use Add From to copy the prior invoice.",
-        "Confirm vendor, amounts, and distributions copied correctly before posting."
-      ],
-      "outcome": "The new invoice carries over the expected values from the source invoice.",
-      "sources": [
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#CopyFromNewAPInvoice",
-          "branch": "Staging",
-          "commit": "35305"
-        }
-      ]
-    },
-    {
-      "id": "vendor-job-po-rules",
-      "title": "Vendor, job, purchase order, and duplicate-number rules",
-      "actor": "Accounts Payable user",
-      "goal": "Avoid data-entry mistakes the system is designed to catch.",
-      "steps": [
-        "Changing the vendor clears subcontract and purchase order selections on New AP Invoice and Pending AP Invoices.",
-        "Job and purchase order are not filled in for you until you choose them.",
-        "Posting stops if a required cost item is missing on a line.",
-        "The same invoice number for the same vendor is rejected even if the letters differ only by case; duplicates are also caught on pending, approval, and revise screens.",
-        "Due date follows the invoice date and payment terms you select."
-      ],
-      "outcome": "Users get clear validation instead of silent wrong links or duplicate vendor invoices.",
-      "sources": [
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#RegTC0014",
-          "branch": "Staging",
-          "commit": "35305"
-        },
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#RegTC0033",
-          "branch": "Staging",
-          "commit": "35305"
-        },
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#RegTC0018",
-          "branch": "Staging",
-          "commit": "35305"
-        },
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#InvoiceCaseSensitivity1669",
-          "branch": "Staging",
-          "commit": "35305"
-        },
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#DuplicateInvoiceNumber",
-          "branch": "Staging",
-          "commit": "35305"
-        },
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#VerifyInvoiceDueDateAutoPopulated",
-          "branch": "Staging",
-          "commit": "35305"
-        }
-      ]
-    },
-    {
-      "id": "retainage-tax-discount",
-      "title": "Retainage, tax, and discount on the invoice",
-      "actor": "Accounts Payable user",
-      "goal": "Understand calculated amounts on linked subcontracts and discounted lines.",
-      "steps": [
-        "When the subcontract uses retainage, retainage amount, percent, and invoice total should calculate before you post.",
-        "Tax on multiple lines on the main grid should recalculate when you add or edit lines.",
-        "When a discount term credits expense or revenue, the expense column should reflect the discount and the discount should not post as a separate general-ledger account.",
-        "Tax should apply to the discounted amount, not the pre-discount total.",
-        "A discounted purchase order line can default unit cost on the first and later AP invoices, including while an earlier invoice is still pending."
-      ],
-      "outcome": "Totals, retainage, tax, and PO unit costs match what staging scenarios expect before and after post.",
-      "sources": [
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#RegTC006",
-          "branch": "Staging",
-          "commit": "35305"
-        },
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#VerifyTaxIsCalculatedDefect4114",
-          "branch": "Staging",
-          "commit": "35305"
-        },
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#Reg0062",
-          "branch": "Staging",
-          "commit": "35305"
-        },
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#APDiscountIncludedInTax",
-          "branch": "Staging",
-          "commit": "35305"
-        },
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#VerifyDiscountedPOUnitCostOnFirstAndLaterInvoice",
-          "branch": "Staging",
-          "commit": "35305"
-        },
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#VerifyDiscountedPOUnitCostWhenEarlierInvoiceIsPending",
-          "branch": "Staging",
-          "commit": "35305"
-        }
-      ]
-    },
-    {
-      "id": "approval-and-subcontract-on-later-screens",
-      "title": "Approvals and changing the subcontract on later screens",
-      "actor": "Accounts Payable user",
-      "goal": "Move invoices through pending and approval and know when subcontract can change.",
-      "steps": [
-        "Save batches to Pending AP Invoices; send for approval and post from Pending or Approve AP Invoices as your process requires.",
-        "On a normal invoice you can update the subcontract on Pending, Approve, Rejected, and Revise screens.",
-        "Invoices created from Sub Pay App keep the subcontract locked on those screens.",
-        "If a pending payment run is deleted, invoices that were marked ready to pay should return to outstanding; invoices already paid stay paid.",
-        "You cannot reverse an invoice when its payment run has already posted."
-      ],
-      "outcome": "Approval paths and subcontract edits behave consistently; payment and reversal guards protect posted payments.",
-      "sources": [
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#ValidateSubcontractUpdateIsAllowedOnApScreens",
-          "branch": "Staging",
-          "commit": "35305"
-        },
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#ValidateSubcontractUpdateIsNotAllowedForSubPayAppInvoicesOnApScreens",
-          "branch": "Staging",
-          "commit": "35305"
-        },
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#Defect4132",
-          "branch": "Staging",
-          "commit": "35305"
-        },
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#VerifySystemChecksInvoiceStatusBeforeInvoiceReversal",
-          "branch": "Staging",
-          "commit": "35305"
-        }
-      ]
-    },
-    {
-      "id": "quick-add-vendor",
-      "title": "Add a new vendor from the invoice without posting",
-      "actor": "Accounts Payable user",
-      "goal": "Create a vendor in the moment and keep working on an unposted batch.",
-      "steps": [
-        "On New AP Invoice, open the vendor lookup and choose Add Vendor.",
-        "Enter vendor code, name, purchase category, and address, then save.",
-        "Add the invoice line but leave the batch unposted; close and save.",
-        "Confirm the vendor appears on the pending batch and in the Vendors list."
-      ],
-      "outcome": "The new vendor is available immediately without posting the invoice first.",
-      "sources": [
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#VerifyAuthorizedUserCanAddVendorFromAnAPInvoiceWithoutPosting",
-          "branch": "Staging",
-          "commit": "35305"
-        }
-      ]
-    },
-    {
-      "id": "budget-warnings-calculations",
-      "title": "Budget control, warnings, and grid calculations",
-      "actor": "Accounts Payable user",
-      "goal": "Use budget control and catch labour-line warnings before post.",
-      "steps": [
-        "On subcontract-linked invoices, open Budget Control on New AP Invoice and Pending AP Invoices to compare lines to the budget.",
-        "For cost-plus jobs, missing occupation, pay code, quantity, or unit of measure can show a warning on New, Pending, and Revise AP Invoice; you can still post when staging allows.",
-        "Grid cells can recalculate numeric expressions; the same checks run on pending, approve, rejected, and revise screens after post.",
-        "Remaining budget on a job should stay correct when you revise an invoice within budget."
-      ],
-      "outcome": "Budget and warning messages align with job setup; calculations stay consistent across screens.",
-      "sources": [
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#VerifyInvoiceBudgetControl",
-          "branch": "Staging",
-          "commit": "35305"
-        },
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#ValidateWarningMessageOnNewAPAndReviseAPScreens",
-          "branch": "Staging",
-          "commit": "35305"
-        },
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#ValidateWarningMessageOnPendingAPScreens",
-          "branch": "Staging",
-          "commit": "35305"
-        },
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#ValidatNumricCalculations",
-          "branch": "Staging",
-          "commit": "35305"
-        },
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#ReviseInvoiceRemainingBudget",
-          "branch": "Staging",
-          "commit": "35305"
-        }
-      ]
-    }
-  ],
-  "scenarios": [
-    {
-      "name": "Vendor change clears subcontract and PO",
-      "kind": "exception",
-      "steps": [
-        "Change vendor on New AP Invoice or Pending AP Invoices after linking subcontract or PO."
-      ],
-      "sources": [
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#RegTC0014",
-          "branch": "Staging",
-          "commit": "35305"
-        }
-      ]
-    },
-    {
-      "name": "Paid invoice revise — increase allowed, decrease blocked",
-      "kind": "alternate",
-      "steps": [
-        "Pay the invoice, then revise to a higher amount and post.",
-        "Attempt revise to a lower amount and read the error on the audit report."
-      ],
-      "sources": [
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#ReviseFullyPaidAPInvoice",
-          "branch": "Staging",
-          "commit": "35305"
-        },
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#ReviseFullyPaidAPInvoiceWithLessAmount",
-          "branch": "Staging",
-          "commit": "35305"
-        }
-      ]
-    },
-    {
-      "name": "Tax code must match tax group",
-      "kind": "exception",
-      "steps": [
-        "Post when the selected tax code is not in the tax group; audit report shows an error."
-      ],
-      "sources": [
-        {
-          "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#RegTC0123",
-          "branch": "Staging",
-          "commit": "35305"
-        }
-      ]
     }
   ],
   "mockupScreens": [
@@ -618,23 +1556,53 @@
       "id": "new-ap-invoice",
       "title": "New AP Invoice",
       "order": 1,
-      "narrative": "Enter vendor invoices in a batch. Link a subcontract or purchase order when the invoice should pull lines from those documents. Post when ready, or pay from here after posting.",
+      "narrative": "On New AP Invoice you enter vendor invoices, link subcontracts or purchase orders when needed, and post a batch. After posting, review the audit report, then confirm the invoice on Posted AP Invoices. You can pay from New AP Invoice or follow up on Posted AP Invoices for memos, revisions, and reversals.",
       "prerequisites": [
         {
-          "text": "Approved subcontract on the Subcontract screen, or PO plus posted receipt, when you are linking.",
+          "text": "Subcontract must exist — create on Subcontract screen before linking to AP Invoice (see scenario precondition steps).",
           "sources": [
             {
-              "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#CreateNewAPInvoiceLinkedWtihSubcontract",
+              "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs",
               "branch": "Staging",
               "commit": "35305"
             }
           ]
         },
         {
-          "text": "Vendor and invoice details your company requires before post.",
+          "text": "Subcontract — create and approve on Subcontract screens, then reference on New AP Invoice.",
           "sources": [
             {
-              "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#RegTC0018",
+              "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs",
+              "branch": "Staging",
+              "commit": "35305"
+            }
+          ]
+        },
+        {
+          "text": "AP Invoice test data — Use vendor, company, and batch values from loads vendor, company, and batch fields from your test company setup (staging).",
+          "sources": [
+            {
+              "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs",
+              "branch": "Staging",
+              "commit": "35305"
+            }
+          ]
+        },
+        {
+          "text": "Purchase Order (and often PO Receipt) must exist — filled on PO / PO Receipt screens before AP Invoice.",
+          "sources": [
+            {
+              "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs",
+              "branch": "Staging",
+              "commit": "35305"
+            }
+          ]
+        },
+        {
+          "text": "Purchase Order and PO Receipt — created/posted before linking to New AP Invoice.",
+          "sources": [
+            {
+              "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs",
               "branch": "Staging",
               "commit": "35305"
             }
@@ -645,60 +1613,39 @@
         {
           "id": "vendor",
           "label": "Vendor",
-          "controlType": "lookup",
-          "dataSource": "Choose the payee. You can add a vendor from the lookup without posting the batch.",
-          "prerequisites": [
-            "Use Vendors or Add Vendor on the lookup."
-          ],
-          "sources": [
-            {
-              "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#VerifyAuthorizedUserCanAddVendorFromAnAPInvoiceWithoutPosting",
-              "branch": "Staging",
-              "commit": "35305"
-            }
-          ]
-        },
-        {
-          "id": "subcontract",
-          "label": "Subcontract",
-          "controlType": "lookup",
-          "dataSource": "Link to an approved subcontract so lines and retainage can flow from it.",
-          "prerequisites": [
-            "Create the subcontract first."
-          ],
-          "sources": [
-            {
-              "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#CreateNewAPInvoiceLinkedWtihSubcontract",
-              "branch": "Staging",
-              "commit": "35305"
-            }
-          ]
-        },
-        {
-          "id": "po",
-          "label": "Purchase order",
-          "controlType": "lookup",
-          "dataSource": "Link to a PO after the PO receipt is posted.",
-          "prerequisites": [
-            "Purchase order and PO receipt."
-          ],
-          "sources": [
-            {
-              "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#CreateNewAPInvoiceLinkedWtihPurchaseOrder",
-              "branch": "Staging",
-              "commit": "35305"
-            }
-          ]
-        },
-        {
-          "id": "invoice-number",
-          "label": "Invoice number",
-          "controlType": "text",
-          "dataSource": "Must be unique per vendor; the system treats different letter casing as the same number.",
+          "dataSource": "Select the vendor who sent the invoice.",
           "prerequisites": [],
           "sources": [
             {
-              "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#InvoiceCaseSensitivity1669",
+              "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs",
+              "branch": "Staging",
+              "commit": "35305"
+            }
+          ]
+        },
+        {
+          "id": "batch",
+          "label": "Batch",
+          "dataSource": "Batch groups invoices you post together.",
+          "prerequisites": [],
+          "sources": [
+            {
+              "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs",
+              "branch": "Staging",
+              "commit": "35305"
+            }
+          ]
+        },
+        {
+          "id": "subcontract-po",
+          "label": "Subcontract or PO link",
+          "dataSource": "Optional link when the invoice belongs to a job commitment or purchase order.",
+          "prerequisites": [
+            "Approved subcontract or posted PO receipt when linking."
+          ],
+          "sources": [
+            {
+              "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs",
               "branch": "Staging",
               "commit": "35305"
             }
@@ -707,47 +1654,87 @@
       ]
     },
     {
-      "id": "posted-ap",
+      "id": "posted-ap-invoices",
       "title": "Posted AP Invoices",
       "order": 2,
-      "narrative": "Confirm posted or paid status, add credit or debit memos, change transaction dates, start a revise, or reverse when your process and payment status allow.",
-      "prerequisites": [
-        {
-          "text": "Invoice must already be posted from New AP Invoice or approval path.",
-          "sources": [
-            {
-              "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#CreateNewAPInvoiceLinkedWtihSubcontract",
-              "branch": "Staging",
-              "commit": "35305"
-            }
-          ]
-        }
-      ],
-      "controls": []
-    },
-    {
-      "id": "audit",
-      "title": "Audit report",
-      "order": 3,
-      "narrative": "After post or payment, review job and general-ledger transactions. Errors such as missing cost items or tax group mismatches appear here.",
-      "prerequisites": [
-        {
-          "text": "Batch or payment was just posted.",
-          "sources": [
-            {
-              "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs#CreateNewAPInvoiceLinkedWtihSubcontract",
-              "branch": "Staging",
-              "commit": "35305"
-            }
-          ]
-        }
-      ],
+      "narrative": "Use Posted AP Invoices to confirm status, pay invoices, add memos, revise distribution, change dates, or reverse an invoice.",
+      "prerequisites": [],
       "controls": []
     }
   ],
   "sources": [
     {
       "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/NewAPInvoicesScenario.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/AgedPayableReportsScenario.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/APAutomationScenario.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/APInvoiceRegistryReportScenario.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/APInvoiceScenario.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/APSubledgersScenario.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/HoldbackPayableReportScenario.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestScenarios/AP/InvoiceInquiryReportScenario.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/Contracts/TestData/Subcontract/ISubcontractChangeOrdersTestData.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/TestData/Subcontract/SubcontractChangeOrdersTestData.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/Contracts/TestData/Subcontract/I1099ReportCriteriaTestData.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/Contracts/TestData/Subcontract/IComplianceReportCriteriaTestData.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/Contracts/TestData/Subcontract/ILienWaiverTestData.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/Contracts/TestData/Subcontract/ICompliancesTestData.cs",
+      "branch": "Staging",
+      "commit": "35305"
+    },
+    {
+      "path": "$/Automation/Staging/PhoenixAutomation/PoC/Contracts/TestData/Subcontract/ISubcontractReportSummaryTestData.cs",
       "branch": "Staging",
       "commit": "35305"
     }

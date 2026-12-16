@@ -8,7 +8,8 @@ The Feature Discoverability Agent can keep generating feature explanations. This
 - `Templates/js/sanitize.js` — plain-text coercion
 - `Templates/js/adapter.js` — maps agent JSON onto the normalized document
 - `Templates/js/engine.js` — playback, branching, and diagram layout
-- `Templates/js/render.js` — cards, diagram, and scenarios
+- `Templates/js/scenario-walkthrough.js` — collapsible usage scenarios and guided walkthrough
+- `Templates/js/render.js` — cards, diagram, and section shell
 - `Templates/js/workflow-template.js` — `PremierWorkflow.mount`
 - `Templates/schema/workflow.schema.json` — canonical document
 - `Templates/samples/` — evaluation data
@@ -27,6 +28,7 @@ Point the mount element at the JSON file the agent wrote next to the HTML:
 <script src="../Templates/js/sanitize.js"></script>
 <script src="../Templates/js/adapter.js"></script>
 <script src="../Templates/js/engine.js"></script>
+<script src="../Templates/js/scenario-walkthrough.js"></script>
 <script src="../Templates/js/render.js"></script>
 <script src="../Templates/js/workflow-template.js"></script>
 <script>
@@ -68,7 +70,7 @@ Author the canonical shape in `Templates/schema/workflow.schema.json`:
 - `feature` — module, feature name, description, business purpose, related modules
 - `prerequisites[]` — id, name, classification (`mandatory`, `optional`, `conditional`), dependencies
 - `workflow.steps[]` and `workflow.connections[]` — node type (`start`, `action`, `decision`, `optional`, `end`) and connection kind (`primary`, `alternate`, `loop`, `optional`)
-- `scenarios[]` — business context plus `applicableStepIds` for the steps that scenario uses
+- `scenarios[]` — business context, `description` (numbered steps as plain text), optional `outcome`, plus `applicableStepIds` for the steps that scenario uses. The Usage Scenarios UI splits `description` into a guided walkthrough without changing the underlying data.
 - `explanations[]` — `sequence` controls the step-by-step tour; omit `sequence` for branch detail that appears when that step is selected
 
 `meta.dataStatus` may be `illustrative`, `verified`, or `unknown`. Illustrative data shows a banner. Use `meta.sourceNote` for the wording. Do not put product rules in the template.

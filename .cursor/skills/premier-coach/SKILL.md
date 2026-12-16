@@ -111,7 +111,7 @@ PREMIER_COACH_REQUIRE_HTML=1 npx tsx src/cli.ts validate --dir <folder>
 npx tsx src/cli.ts render-html --dir <folder>
 ```
 
-`render-html` builds `index.html` using the shared workflow viewer from repo `Templates/` (same pattern as `Templates/demo/ap-invoice.html`): prerequisites, interactive workflow diagram, and usage scenarios from converted workflow JSON embedded on the page (works on `file://` without a web server). Each results folder also gets `pc-workflow-assets/` (copied CSS/JS). Below the viewer, a **Screen guide** section renders `mockupScreens` (fields, tooltips, optional screenshots). Traceability `sources` stay in `.workflow.json` only; they are not embedded in HTML.
+`render-html` builds `index.html` using the shared workflow viewer from repo `Templates/` (same pattern as `Templates/demo/ap-invoice.html`): prerequisites, interactive workflow diagram, and collapsible **Usage Scenarios** with a guided step-by-step UI built from existing scenario `steps[]` (works on `file://` without a web server). Each results folder also gets `pc-workflow-assets/` (copied CSS/JS, including `scenario-walkthrough.js`). Below the viewer, a **Screen guide** section renders `mockupScreens` (fields, tooltips, optional screenshots). Traceability `sources` stay in `.workflow.json` only; they are not embedded in HTML.
 
 Optional Step 5 enrichment: add `explanations[]` to workflow JSON (`stepId`, `content`, `sequence`) for a richer step tour; the engine auto-generates explanations when omitted. Fix validation errors before finishing.
 

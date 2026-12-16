@@ -5,6 +5,7 @@ const JS_FILES = [
   "sanitize.js",
   "adapter.js",
   "engine.js",
+  "scenario-walkthrough.js",
   "render.js",
   "workflow-template.js",
 ] as const;

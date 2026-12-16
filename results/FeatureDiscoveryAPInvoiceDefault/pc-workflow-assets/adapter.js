@@ -353,6 +353,7 @@
         title: asText(record.title || record.name).trim() || "Untitled scenario",
         businessPurpose: asText(record.businessPurpose || record.purpose).trim(),
         description: asText(record.description || record.summary).trim(),
+        outcome: asText(record.outcome).trim(),
         whenToUse: asText(record.whenToUse || record.when || record.appliesWhen).trim(),
         whyItApplies: asText(record.whyItApplies || record.why).trim(),
         relatedModules: asStringList(record.relatedModules || record.modules),

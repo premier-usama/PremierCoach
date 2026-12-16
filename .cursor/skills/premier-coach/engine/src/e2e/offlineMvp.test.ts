@@ -95,5 +95,7 @@ describe("offline MVP pipeline", () => {
     expect(html).not.toContain("Smoke_0017_AP_APInvoice");
     expect(html).not.toContain("TestScenarios");
     await fs.access(path.join(dir, "pc-workflow-assets", "workflow-template.js"));
+    await fs.access(path.join(dir, "pc-workflow-assets", "scenario-walkthrough.js"));
+    expect(html).toContain("scenario-walkthrough.js");
   });
 });
