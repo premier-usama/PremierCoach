@@ -1,0 +1,4 @@
+Agent/local-pat.txt
+*.pat
+.env
+.env.*

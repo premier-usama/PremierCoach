@@ -1,0 +1,22 @@
+Analyze the existing automation test framework and all relevant automation test case patterns.
+
+My objective is to reuse existing automation test cases as a knowledge source for the Feature Discovery & Business Flow Understanding Agent.
+
+Investigate:
+
+Automation framework and test architecture.
+Test case organization and naming conventions.
+How application features are represented in test cases.
+How test steps and expected results are defined.
+How preconditions and postconditions are represented.
+How positive and negative scenarios are implemented.
+How test data and configurations are maintained.
+How tests represent business workflows.
+How related test cases can be grouped by application feature.
+Whether test cases contain sufficient information to identify business rules and dependencies.
+
+Identify reusable parsers, utilities, test metadata, and existing reporting mechanisms.
+
+Do not modify files.
+
+Provide actual examples from existing test cases and identify limitations in using them as business knowledge.

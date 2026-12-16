@@ -1,0 +1,24 @@
+Design the knowledge extraction strategy for the Feature Discovery Agent.
+
+The agent must be able to identify a requested feature, such as AP Invoice, and collect all relevant information from existing project knowledge sources.
+
+Plan the following:
+
+Feature identification and classification.
+Mapping automation test cases to features.
+Grouping related test cases.
+Extracting test steps and expected results.
+Identifying business rules and validations.
+Identifying application configurations.
+Identifying dependencies between modules.
+Identifying alternative and exception scenarios.
+Extracting information from application source code.
+Linking extracted knowledge to its original source.
+
+Define the proposed knowledge representation and relationships between features, workflows, business rules, configurations, and test cases.
+
+Explain how the agent should handle missing, conflicting, or incomplete information.
+
+Reuse existing project components.
+
+Do not implement anything.

@@ -1,0 +1,28 @@
+Review the complete proposed architecture and implementation roadmap for the Feature Discovery & Business Flow Understanding Agent.
+
+Perform a critical review:
+
+Check whether the design follows existing project architecture.
+Identify unnecessary new components.
+Identify duplicated functionality.
+Check whether existing agents can be reused effectively.
+Verify that automation test cases can support the proposed knowledge extraction.
+Identify missing dependencies and integration risks.
+Identify potential performance and scalability issues.
+Check source traceability and knowledge accuracy.
+Verify that the MVP is achievable incrementally.
+Identify any assumptions that need confirmation.
+
+Produce the final implementation blueprint with:
+
+Approved architecture.
+Component responsibilities.
+Data and knowledge flow.
+Agent execution flow.
+Exact file-level implementation plan.
+Ordered development tasks.
+Testing strategy.
+MVP acceptance criteria.
+Future enhancements.
+
+Important: Do not modify any project files. Do not start implementation. Wait for explicit approval before proceeding.

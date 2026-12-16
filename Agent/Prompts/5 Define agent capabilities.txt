@@ -1,0 +1,35 @@
+Based on the previous project analysis, define the functional capabilities of the new Feature Discovery & Business Flow Understanding Agent.
+
+Business objective:
+
+A user should be able to ask questions such as:
+
+"Teach me AP Invoice."
+
+The agent should discover and explain the feature end-to-end, including:
+
+Feature overview and business purpose.
+Customer usage scenarios.
+End-to-end business workflows.
+User roles and responsibilities.
+Prerequisites.
+Configurations and settings.
+Business rules and validations.
+Dependencies on other features or modules.
+Alternative workflows and exception scenarios.
+Related automation test cases.
+Expected application behavior.
+Frequently asked questions.
+
+Also define:
+
+Agent responsibilities.
+Functional requirements.
+Non-functional requirements.
+Expected inputs and outputs.
+Supported user interactions.
+Knowledge gaps and limitations.
+
+Reuse existing project capabilities wherever possible.
+
+Do not implement anything. Provide a detailed functional specification.

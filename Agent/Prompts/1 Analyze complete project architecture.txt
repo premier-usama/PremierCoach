@@ -1,0 +1,23 @@
+I want to implement a new AI agent called "Feature Discovery & Business Flow Understanding Agent" in this existing project.
+
+Before implementation, analyze the complete project architecture.
+
+Tasks:
+
+Identify the technology stack, frameworks, and libraries.
+Analyze the folder and file structure.
+Identify existing AI agents and their responsibilities.
+Understand the agent execution and orchestration mechanism.
+Identify LLM integrations, model configurations, and prompt management.
+Identify existing tools, services, utilities, and shared components.
+Understand how agents receive inputs and return outputs.
+Identify logging, exception handling, and testing patterns.
+
+Important:
+
+Do not modify any files.
+Do not create any files.
+Do not suggest a completely new architecture without first understanding the existing one.
+Provide actual file paths and code references for your findings.
+
+Output a structured architecture analysis with reusable components and potential integration points.
