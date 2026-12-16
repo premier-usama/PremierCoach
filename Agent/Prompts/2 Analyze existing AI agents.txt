@@ -1,22 +1,33 @@
-Analyze all existing AI agents in this project in detail.
+Analyze the review-lens-agent Cursor skill as the primary existing agent pattern for PremierCoach.
 
-For each agent, identify:
+Path to study: D:\Core\Phoenix\Staging\.cursor\skills\review-lens-agent\SKILL.md and its engine folder (.cursor\skills\review-lens-agent\engine).
+
+For review-lens-agent, identify:
 
 Agent name and business purpose.
-Main responsibilities.
-Entry point and execution flow.
-Prompt structure and prompt location.
-LLM/model integration.
-Tools and functions used.
-Input and output formats.
-How context and conversation history are maintained.
-How errors and exceptions are handled.
-How the agent is tested.
+Main responsibilities and use cases (pending, shelveset, changeset, ticket).
+Entry point and ordered step protocol (do not skip or merge steps).
+How setup is validated (PAT or local-pat.txt at branch root, engine node_modules, branch root resolution).
+Prompt / instruction structure and where instructions live (SKILL.md vs engine).
+How the engine is invoked (CLI, batch prompts, answer paths).
+Input and output formats (reports under results/, what must never appear in chat).
+Error handling and STOP conditions (401, missing PAT, missing artifacts).
+Guard rails: never print PAT, never check in, limited writes, progress messages in chat.
 
-Identify common implementation patterns shared across agents.
+Identify common implementation patterns PremierCoach should reuse:
 
-Determine which existing agents, services, tools, and utilities can be reused for the new Feature Discovery & Business Flow Understanding Agent.
+Ordered steps with explicit STOP rules.
+Setup gate before any external access.
+Separation of skill orchestration vs engine mechanics.
+Source traceability in written outputs.
+Never guess missing identifiers or credentials.
+
+Determine what PremierCoach should adopt vs what differs:
+
+review-lens uses TFVC (shelvesets/changesets); PremierCoach uses Git REST on Automation Staging.
+review-lens PAT at Phoenix branch root; PremierCoach PAT at Agent/local-pat.txt.
+PremierCoach outputs FeatureDiscovery markdown and workflow JSON, not review findings.
 
 Do not modify any code or create files.
 
-Provide file paths and evidence for every finding.
+Provide file paths and evidence for every finding. End with a reuse matrix: pattern, review-lens location, PremierCoach application.

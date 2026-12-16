@@ -1,34 +1,92 @@
-Design the functional documentation generation capability for the Feature Discovery Agent.
+Design the documentation and interactive teaching outputs for PremierCoach.
 
-When a user requests a feature, the agent should generate structured functional documentation.
+When a user requests a feature (for example "Teach me AP Invoice"), the future agent writes three deliverable types under results/FeatureDiscovery{FeatureOrScreen}/:
 
-Use this documentation structure:
+1. FeatureDiscovery{FeatureOrScreen}.md — comprehensive functional documentation
+2. FeatureDiscovery{FeatureOrScreen}.workflow.json — diagram + scenarios + mockup metadata
+3. index.html — interactive mockup screens with tooltip icons (data source screen + prerequisites per control)
+
+Use this markdown structure:
 
 Feature Overview
 Business Purpose
-Customer Usage Scenarios
+Customer Usage Scenarios (required section; at least one scenario for the default path when Staging tests exist)
+For each scenario use this markdown substructure:
+  ### {Title}
+  - **Actor:** {role or Unknown — not found in Automation Staging}
+  - **Goal:** {business outcome}
+  - **Steps:** {numbered high-level user journey}
+  - **Outcome:** {expected result from tests}
+  - **Sources:** {Automation Staging paths}
 Prerequisites
 User Roles and Permissions
 Feature Configurations
-End-to-End Business Workflow
+End-to-End Business Workflow (default path: New AP Invoice when unspecified)
 Business Rules and Validations
-Alternative Scenarios
+Alternative Scenarios (other creation paths found on Staging)
 Exception Handling
 Module Dependencies
-Related Automation Test Cases
+Related Automation Test Cases (paths on branch Staging)
+Required Test Data / Required Fields
 Known Limitations
 Frequently Asked Questions
 
+Workflow JSON (diagram-ready) must support:
+
+feature — feature name
+defaultPath — screen or method used for deep-dive
+screens — list of screen identifiers/names from tests
+nodes — id, label, type (start | screen | action | decision | end)
+edges — from, to, label optional
+requiredData — field or entity, required, source path
+scenarios — technical test flows for diagrams: name, kind (happy | alternate | exception), steps[]
+customerUsageScenarios — array separate from scenarios[]:
+  id — stable slug (for example ap-clerk-new-invoice)
+  title — short customer-facing title
+  actor — role or user type from tests, else Unknown
+  goal — business outcome the tests exercise
+  steps — string array, high-level user journey
+  outcome — expected customer-visible result from assertions
+  sources — array of { path, branch (Staging), commit or objectId optional }
+sources — path, branch (Staging), commit or objectId when known (repo-level trace for the feature)
+
+Require at least one customerUsageScenarios entry for the default deep-dive path when Automation Staging contains supporting tests.
+
+mockupScreens[] in workflow JSON (feeds HTML tooltips):
+
+- id, title — screen identifier from tests
+- order — sequence in default workflow
+- prerequisites — screen-level list with Staging sources
+- controls[] — id, label, controlType optional
+  - dataSource — description of originating screen, lookup, or setup (Unknown if not in tests)
+  - prerequisites — control-level list
+  - sources — Staging paths
+
+Interactive HTML generation (plan only):
+
+- One HTML page per workflow screen or single-page app with step navigation; match mockupScreens order.
+- Wireframe layout: header (screen name), prerequisite callout, main form/grid mock, tooltip icons on each control.
+- Tooltip UI: click or hover on icon shows data source, prerequisites, and "Source: {Automation path}".
+- Link back to markdown doc section for the same screen (anchor) when both exist.
+- Include customer usage scenario summary on first screen or dedicated tab when scenarios exist.
+- Accessibility: keyboard-focusable tooltips, readable contrast; no dependency on live Premier.
+
 Define:
 
-Documentation generation workflow.
-Required information for each section.
-How information from different sources is consolidated.
-How source traceability is maintained.
-How missing information is represented.
-How generated documentation is structured.
-How documentation can be updated when source code or test cases change.
+Documentation generation workflow from extracted knowledge.
+Required information for each markdown section (Customer Usage Scenarios must mirror customerUsageScenarios[] in JSON).
+How Automation Staging content is consolidated across files.
+How source traceability is maintained (inline citations or footnotes with repo paths).
+How missing information is represented ("Unknown — not found in Automation Staging" plus search terms).
+How outputs are named (FeatureDiscovery prefix + sanitized feature/screen name).
+How documentation and HTML would be refreshed when Staging tests change (re-run discover on same feature).
+How the three deliverables stay consistent (same screen names, prerequisites, and sources across md, JSON, and HTML).
 
-Reuse existing project patterns and libraries.
+Rules:
 
-Do not implement anything.
+No content without a Staging source except section headers and explicit Unknown labels.
+Do not print PAT or full test file bodies in chat; full content belongs in result files.
+
+Reuse review-lens discipline for where results are written and what appears in chat.
+
+Do not implement anything. Planning only.

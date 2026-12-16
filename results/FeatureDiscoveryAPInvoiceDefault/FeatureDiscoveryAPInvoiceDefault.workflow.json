@@ -1,0 +1,199 @@
+{
+  "feature": "AP Invoice",
+  "defaultPath": "New AP Invoice",
+  "screens": [
+    "New AP Invoice"
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "label": "Start",
+      "type": "start"
+    },
+    {
+      "id": "new-ap-invoice",
+      "label": "New AP Invoice",
+      "type": "screen"
+    },
+    {
+      "id": "end",
+      "label": "Complete",
+      "type": "end"
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "new-ap-invoice"
+    },
+    {
+      "from": "new-ap-invoice",
+      "to": "end"
+    }
+  ],
+  "requiredData": [
+    {
+      "field": "InvoiceNumber",
+      "required": true,
+      "sources": [
+        {
+          "path": "Tests/AP/NewAPInvoiceTests.cs",
+          "branch": "Staging",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    {
+      "field": "Vendor",
+      "required": true,
+      "sources": [
+        {
+          "path": "Tests/AP/NewAPInvoiceTests.cs",
+          "branch": "Staging",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    {
+      "field": "Invoice",
+      "required": true,
+      "sources": [
+        {
+          "path": "Tests/AP/NewAPInvoiceTests.cs",
+          "branch": "Staging",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    {
+      "field": "invoice",
+      "required": true,
+      "sources": [
+        {
+          "path": "Tests/AP/NewAPInvoiceTests.cs",
+          "branch": "Staging",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "happy-path-from-staging",
+      "kind": "happy",
+      "steps": [
+        "Open New AP Invoice (see test navigation in source).",
+        "Complete required fields per automation steps.",
+        "Submit/save per test assertions."
+      ],
+      "sources": [
+        {
+          "path": "Tests/AP/NewAPInvoiceTests.cs",
+          "branch": "Staging",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    }
+  ],
+  "customerUsageScenarios": [
+    {
+      "id": "ap-invoice-default",
+      "title": "AP Invoice — default path (New AP Invoice)",
+      "actor": "Unknown — not found in Automation Staging",
+      "goal": "Exercise AP Invoice via New AP Invoice as covered by Automation tests.",
+      "steps": [
+        "Open New AP Invoice (see test navigation in source).",
+        "Complete required fields per automation steps.",
+        "Submit/save per test assertions."
+      ],
+      "outcome": "Expected state asserted in automation tests (see Sources).",
+      "sources": [
+        {
+          "path": "Tests/AP/NewAPInvoiceTests.cs",
+          "branch": "Staging",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    }
+  ],
+  "mockupScreens": [
+    {
+      "id": "new-ap-invoice",
+      "title": "New AP Invoice",
+      "order": 1,
+      "prerequisites": [
+        {
+          "text": "Unknown — not found in Automation Staging",
+          "sources": [
+            {
+              "path": "Tests/AP/NewAPInvoiceTests.cs",
+              "branch": "Staging",
+              "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "new-ap-invoice-field-0",
+          "label": "InvoiceNumber",
+          "dataSource": "Unknown — not found in Automation Staging",
+          "prerequisites": [],
+          "sources": [
+            {
+              "path": "Tests/AP/NewAPInvoiceTests.cs",
+              "branch": "Staging",
+              "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ]
+        },
+        {
+          "id": "new-ap-invoice-field-1",
+          "label": "Vendor",
+          "dataSource": "Unknown — not found in Automation Staging",
+          "prerequisites": [],
+          "sources": [
+            {
+              "path": "Tests/AP/NewAPInvoiceTests.cs",
+              "branch": "Staging",
+              "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ]
+        },
+        {
+          "id": "new-ap-invoice-field-2",
+          "label": "Invoice",
+          "dataSource": "Unknown — not found in Automation Staging",
+          "prerequisites": [],
+          "sources": [
+            {
+              "path": "Tests/AP/NewAPInvoiceTests.cs",
+              "branch": "Staging",
+              "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ]
+        },
+        {
+          "id": "new-ap-invoice-field-3",
+          "label": "invoice",
+          "dataSource": "Unknown — not found in Automation Staging",
+          "prerequisites": [],
+          "sources": [
+            {
+              "path": "Tests/AP/NewAPInvoiceTests.cs",
+              "branch": "Staging",
+              "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "Tests/AP/NewAPInvoiceTests.cs",
+      "branch": "Staging",
+      "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ]
+}

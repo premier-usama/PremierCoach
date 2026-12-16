@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AP Invoice — PremierCoach</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #111; background: #f6f6f8; }
+    body { margin: 0; padding: 1rem 1.5rem 3rem; max-width: 960px; }
+    header.page { margin-bottom: 1rem; }
+    nav.steps { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  nav.steps button { padding: .4rem .8rem; border: 1px solid #444; background: #fff; cursor: pointer; }
+    nav.steps button[aria-current="step"] { background: #1a4; color: #fff; border-color: #1a4; }
+    .screen-panel { background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 1rem; }
+    .prereq { background: #f0f4ff; padding: .75rem; border-radius: 6px; margin-bottom: 1rem; }
+    .control { display: grid; grid-template-columns: 1fr auto; gap: .5rem; margin: .5rem 0; align-items: center; }
+    .control label { grid-column: 1 / -1; font-weight: 600; }
+    .control input { padding: .4rem; border: 1px solid #999; border-radius: 4px; }
+    .tip-btn { width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid #333; background: #eef; cursor: pointer; font-weight: bold; }
+    .tip-btn:focus-visible { outline: 2px solid #06c; outline-offset: 2px; }
+    .tooltip { position: fixed; max-width:  min(420px, 90vw); background: #222; color: #fff; padding: .75rem; border-radius: 6px; z-index: 10; font-size: .9rem; }
+    #scenarios { margin-top: 2rem; }
+    .scenario { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <header class="page">
+    <h1>AP Invoice</h1>
+    <p>Default path: <strong>New AP Invoice</strong>. Evidence from Automation Staging only.</p>
+  </header>
+  <nav class="steps" aria-label="Screens">
+    <button type="button" data-goto="0" aria-current="step">New AP Invoice</button>
+  </nav>
+  
+    <section class="screen-panel" data-screen-index="0" >
+      <header><h2>New AP Invoice</h2></header>
+      <aside class="prereq"><h3>Prerequisites</h3><ul><li>Unknown — not found in Automation Staging</li></ul></aside>
+      <div class="form-mock">
+        <div class="control">
+          <label for="new-ap-invoice-field-0">InvoiceNumber</label>
+          <input id="new-ap-invoice-field-0" type="text" readonly aria-describedby="tip-new-ap-invoice-field-0" />
+          <button type="button" class="tip-btn" aria-label="Info for InvoiceNumber"
+            aria-controls="tip-new-ap-invoice-field-0" data-tip="Data source: Unknown — not found in Automation Staging | Prerequisites: (none cited) | Source: Tests/AP/NewAPInvoiceTests.cs">i</button>
+          <div id="tip-new-ap-invoice-field-0" class="tooltip" role="tooltip" hidden></div>
+        </div>
+
+        <div class="control">
+          <label for="new-ap-invoice-field-1">Vendor</label>
+          <input id="new-ap-invoice-field-1" type="text" readonly aria-describedby="tip-new-ap-invoice-field-1" />
+          <button type="button" class="tip-btn" aria-label="Info for Vendor"
+            aria-controls="tip-new-ap-invoice-field-1" data-tip="Data source: Unknown — not found in Automation Staging | Prerequisites: (none cited) | Source: Tests/AP/NewAPInvoiceTests.cs">i</button>
+          <div id="tip-new-ap-invoice-field-1" class="tooltip" role="tooltip" hidden></div>
+        </div>
+
+        <div class="control">
+          <label for="new-ap-invoice-field-2">Invoice</label>
+          <input id="new-ap-invoice-field-2" type="text" readonly aria-describedby="tip-new-ap-invoice-field-2" />
+          <button type="button" class="tip-btn" aria-label="Info for Invoice"
+            aria-controls="tip-new-ap-invoice-field-2" data-tip="Data source: Unknown — not found in Automation Staging | Prerequisites: (none cited) | Source: Tests/AP/NewAPInvoiceTests.cs">i</button>
+          <div id="tip-new-ap-invoice-field-2" class="tooltip" role="tooltip" hidden></div>
+        </div>
+
+        <div class="control">
+          <label for="new-ap-invoice-field-3">invoice</label>
+          <input id="new-ap-invoice-field-3" type="text" readonly aria-describedby="tip-new-ap-invoice-field-3" />
+          <button type="button" class="tip-btn" aria-label="Info for invoice"
+            aria-controls="tip-new-ap-invoice-field-3" data-tip="Data source: Unknown — not found in Automation Staging | Prerequisites: (none cited) | Source: Tests/AP/NewAPInvoiceTests.cs">i</button>
+          <div id="tip-new-ap-invoice-field-3" class="tooltip" role="tooltip" hidden></div>
+        </div></div>
+    </section>
+  <section id="scenarios">
+    <h2>Customer usage scenarios</h2>
+    
+      <article class="scenario">
+        <h3>AP Invoice — default path (New AP Invoice)</h3>
+        <p><strong>Actor:</strong> Unknown — not found in Automation Staging</p>
+        <p><strong>Goal:</strong> Exercise AP Invoice via New AP Invoice as covered by Automation tests.</p>
+        <ol><li>Open New AP Invoice (see test navigation in source).</li><li>Complete required fields per automation steps.</li><li>Submit/save per test assertions.</li></ol>
+        <p><strong>Outcome:</strong> Expected state asserted in automation tests (see Sources).</p>
+      </article>
+  </section>
+  <script>
+    const panels = [...document.querySelectorAll('.screen-panel')];
+    const navBtns = [...document.querySelectorAll('nav.steps button')];
+    function showScreen(i) {
+      panels.forEach((p, idx) => { p.hidden = idx !== i; });
+      navBtns.forEach((b, idx) => {
+        if (idx === i) b.setAttribute('aria-current', 'step');
+        else b.removeAttribute('aria-current');
+      });
+    }
+    navBtns.forEach((btn) => btn.addEventListener('click', () => showScreen(Number(btn.dataset.goto))));
+    let openTip = null;
+    document.querySelectorAll('.tip-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('aria-controls');
+        const tip = document.getElementById(id);
+        if (!tip) return;
+        if (openTip && openTip !== tip) openTip.hidden = true;
+        tip.textContent = btn.dataset.tip || '';
+        const r = btn.getBoundingClientRect();
+        tip.style.left = Math.min(r.left, window.innerWidth - 440) + 'px';
+        tip.style.top = (r.bottom + 8) + 'px';
+        tip.hidden = !tip.hidden;
+        openTip = tip.hidden ? null : tip;
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && openTip) { openTip.hidden = true; openTip = null; }
+    });
+  </script>
+</body>
+</html>

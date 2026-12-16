@@ -1,27 +1,43 @@
-Based on all previous analysis and design, prepare a detailed implementation plan for the Feature Discovery & Business Flow Understanding Agent.
+Based on all previous planning for PremierCoach, prepare a detailed implementation plan for a later build phase.
+
+This prompt does not authorize creating or modifying files now. List what would change when implementation is approved.
 
 Identify:
 
-Existing files that need modification.
-New files that need creation.
-Existing agents that can be reused.
-Existing services and utilities that can be reused.
-New components that are genuinely required.
-Required dependencies, if any.
-Integration points.
-Testing requirements.
+New files to create under the PremierCoach repository (proposed paths).
+Existing files in this repo that might change (.gitignore, Templates/Templates.txt, README if added later).
+Files that must not be edited (Phoenix, Automation remote repo).
 
-For every proposed file change, explain:
+Proposed structure (for planning):
 
-File path.
+.cursor/skills/premier-coach/SKILL.md — ordered steps, guard rails, STOP rules
+.cursor/skills/premier-coach/docs/README.md — PAT setup, usage
+.cursor/skills/premier-coach/templates/FeatureDiscovery.md — comprehensive functional doc template including Customer Usage Scenarios
+.cursor/skills/premier-coach/templates/mockup.html.template — interactive screen mockup with tooltip icons (data source + prerequisites)
+.cursor/skills/premier-coach/templates/workflow.schema.json — customerUsageScenarios[], mockupScreens[], technical scenarios[]
+.cursor/skills/premier-coach/engine/ — connect, search, fetch, discover, render-html CLI (if used)
+results/FeatureDiscovery{FeatureOrScreen}/ — index.html, FeatureDiscovery.md, workflow.json, optional assets/
+Agent/local-pat.txt — local credential (gitignored; never commit)
+
+For every proposed file or folder, explain:
+
+Path.
 Purpose.
-Existing functionality.
-Proposed changes.
-Dependencies.
-Reason for the change.
+Dependencies (PAT, Node engine, Azure DevOps APIs).
+Reason it is needed.
+What review-lens pattern it mirrors, if any.
 
-Organize the implementation into small, independently verifiable tasks.
+Integration points:
 
-Do not modify or create any files.
+Automation: JonasPremier/Core/Automation, branch Staging, REST only, no clone.
+review-lens-agent: step protocol, PAT gate, engine layout.
 
-Do not duplicate existing functionality.
+Testing requirements for a later phase:
+
+Connect with valid PAT; STOP behavior with missing/401 PAT.
+Discover AP Invoice / New AP Invoice produces comprehensive md, workflow JSON, interactive HTML with tooltips, and cited sources.
+No token in logs or chat.
+
+Organize work into small, independently verifiable tasks.
+
+Do not modify or create any files in this planning step.
